@@ -89,11 +89,14 @@ button[aria-pressed=true] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--t
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+.grid2 > *, .card { min-width: 0; }  /* grid/flex children may shrink below their content width */
+.card-head > div:first-child { flex: 1; min-width: 0; }  /* caption wraps beside the buttons */
+.legend { flex-wrap: wrap; }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
 .card h2 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
 .card .cap { color: var(--text-secondary); font-size: 12px; margin: 0 0 8px; }
 .plot { position: relative; height: 380px; }
-.plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }  /* let the page scroll */
 #mapWrap { height: 440px; border-radius: 8px; overflow: hidden; isolation: isolate; }  /* keep Leaflet z-indexes (400+) inside the map */
 #leaf { position: absolute; inset: 0; background: var(--surface-1); }
 #mapWrap canvas { z-index: 450; pointer-events: none; touch-action: auto; }  /* data layer above tiles; the map handles input */
@@ -148,6 +151,27 @@ tbody tr.sel { box-shadow: inset 3px 0 0 var(--text-primary); }
   padding: 8px 12px; margin: 0 0 12px; font-size: 13px; max-width: 880px; }
 .callout b { font-weight: 600; }
 .note { margin-top: 24px; color: var(--text-secondary); font-size: 12px; max-width: 880px; }
+/* phone layout: last so it overrides the base rules above */
+@media (max-width: 640px) {
+  .viz-root { padding: 14px 12px 32px; }
+  header { flex-wrap: wrap; gap: 8px; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .filters .combo, .filters .fgroup:has(#crumbs) { grid-column: 1 / -1; }
+  .filters input[type=search], .filters select, .filters input[type=number] { width: 100%; box-sizing: border-box; }
+  .combo-list { width: calc(100vw - 24px); max-width: none; }
+  .count { grid-column: 1 / -1; margin-left: 0; }
+  .card { padding: 14px 12px; }
+  .plot { height: 300px; }
+  #mapWrap { height: 360px; }
+  .detail-head, .card-head { flex-wrap: wrap; }
+  .tiles { gap: 14px 22px; }
+  .tile .val { font-size: 19px; }
+  button, select, input { min-height: 40px; }   /* finger-sized targets */
+  .seg button { padding: 6px 12px; }
+  /* tables: keep the key columns; the rest are in the detail panel */
+  #table[data-tab=problems] :is(th, td):is(:nth-child(4), :nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10)),
+  #table[data-tab=areas] :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6)) { display: none; }
+}
 </style>
 </head>
 <body>
@@ -600,17 +624,20 @@ function drawForest() {
   const rowH = 24, top = 4, axisH = 34, H = top + shown.length * rowH + axisH;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
   const longest = Math.max(...shown.filter(Boolean).map((r) => NAME[r.node].length + (r.nsub ? 2 : 0)));
-  const labelW = Math.min(340, W * 0.34, longest * 7.2 + 16), countW = 84, x0 = labelW + countW, x1 = W - 12;
+  const labelW = Math.min(340, W * 0.34, longest * 7.2 + 16), countW = W < 500 ? 62 : 84, x0 = labelW + countW, x1 = W - 12;
   let dom = 1;
   for (const r of rows) dom = Math.max(dom, Math.abs(r.mean) + 1.96 * r.se);
   dom = Math.min(4, Math.ceil(dom * 2) / 2);
   const X = (v) => x0 + (Math.max(-dom, Math.min(dom, v)) + dom) / (2 * dom) * (x1 - x0);
-  const step = dom > 2 ? 1 : 0.5, yb = top + shown.length * rowH;
-  for (let v = -dom; v <= dom + 1e-9; v += step) {
+  // tick spacing from the room available: at least ~38 px between labels
+  const pxPer = (x1 - x0) / (2 * dom), step = [0.5, 1, 2].find((st) => st * pxPer >= 38) || 2;
+  const yb = top + shown.length * rowH;
+  for (let v = -Math.floor(dom / step + 1e-9) * step; v <= dom + 1e-9; v += step) {  // ticks centered on 0
     mk("line", { x1: X(v), x2: X(v), y1: top, y2: yb, stroke: Math.abs(v) < 1e-9 ? css("--axis") : css("--grid"), "stroke-width": 1 });
     mk("text", { x: X(v), y: yb + 16, "text-anchor": "middle", fill: tc, "font-size": 11 }).textContent = Math.abs(v) < 1e-9 ? "0" : fmtSoft(v);
   }
-  mk("text", { x: X(0), y: yb + 31, "text-anchor": "middle", fill: tc, "font-size": 11 }).textContent = "← stiffer than graded · softer than graded →";
+  mk("text", { x: X(0), y: yb + 31, "text-anchor": "middle", fill: tc, "font-size": 11 }).textContent =
+    x1 - x0 < 280 ? "← stiffer · softer →" : "← stiffer than graded · softer than graded →";
   const maxChars = Math.floor(labelW / 7.2);
   shown.forEach((r, j) => {
     const y = top + j * rowH + rowH / 2;
@@ -662,10 +689,10 @@ function makeHit(points) {  // points: [x, y, i]
 const HIT = {};
 let hover = -1;
 function attachHover(cv, name, target = cv) {
-  let down = null;
-  target.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+  let down = null, touch = false;
+  target.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; touch = e.pointerType !== "mouse"; });
   target.addEventListener("pointermove", (e) => {
-    if (e.buttons) return;  // dragging the map
+    if (e.buttons || e.pointerType === "touch") return;  // dragging, or a finger (no hover on touch screens)
     const r = cv.getBoundingClientRect();
     if (name === "map" && S.mapMode === "areas") {
       const a = HIT.mapAreas ? HIT.mapAreas(e.clientX - r.left, e.clientY - r.top) : null;
@@ -682,11 +709,18 @@ function attachHover(cv, name, target = cv) {
     target.style.cursor = i >= 0 ? "pointer" : "";
   });
   target.addEventListener("pointerleave", () => { hover = -1; hoverArea = -1; hideTip(); drawScatter(); drawMap(); });
+  // Hit-test at the click position itself: a tap has no hover before it. Fingers get a bigger radius.
   target.addEventListener("click", (e) => {
-    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;  // end of a pan, not a click
+    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;  // end of a pan, not a click
     if (e.target.closest && e.target.closest(".leaflet-control")) return;
-    if (name === "map" && S.mapMode === "areas") { if (hoverArea >= 0) { hideTip(); setScope(hoverArea); } return; }
-    if (hover >= 0) select(hover);
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (name === "map" && S.mapMode === "areas") {
+      const a = HIT.mapAreas && HIT.mapAreas(x, y, touch ? 12 : 0);
+      if (a) { hideTip(); setScope(a.node); }
+      return;
+    }
+    const p = HIT[name] && HIT[name](x, y, touch ? 24 : 14);
+    if (p) { hideTip(); select(p[2]); }
   });
 }
 
@@ -710,14 +744,15 @@ function ring(ctx, x, y, r, color, width = 2) {
 }
 
 // ---------- scatter: softness vs consensus grade
+const TAP_HINT = matchMedia("(pointer: coarse)").matches ? "Tap a dot for details." : "Hover for details, click to select.";
 function drawScatter() {
   const cv = $("scatter"), { ctx, w, h } = setupCanvas(cv);
   const like = S.scMode === "like";
   const m = { l: 44, r: 12, t: 12, b: 34 };
   $("scTitle").textContent = like ? "Climbs like vs. listed grade" : "Softness by grade";
   $("scCap").textContent = like
-    ? "Each dot is a problem (jittered horizontally). On the diagonal = climbs its grade; band = within 1 grade. Hover for details, click to select."
-    : "Each dot is a problem (jittered horizontally). Hover for details, click to select.";
+    ? `Each dot is a problem (jittered horizontally). On the diagonal = climbs its grade; band = within 1 grade. ${TAP_HINT}`
+    : `Each dot is a problem (jittered horizontally). ${TAP_HINT}`;
   let gx0 = Infinity, gx1 = -Infinity, ymax = 1.5;
   for (const i of idx) { gx0 = Math.min(gx0, C.g[i]); gx1 = Math.max(gx1, C.g[i]); ymax = Math.max(ymax, Math.abs(C.soft[i])); }
   if (!idx.length) { gx0 = 0; gx1 = 10; }
@@ -788,14 +823,15 @@ function drawScatter() {
     ctx.textAlign = align; ctx.textBaseline = base; ctx.strokeText(t, x, y); ctx.fillText(t, x, y);
   };
   ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = css("--surface-1"); ctx.fillStyle = css("--text-secondary");
-  if (nAbove) halo(`▲ ${nAbove} beyond ${fmtY(y1)} (drawn at edge)`, w - m.r - 4, m.t + 4, "right", "top");
-  if (nBelow) halo(`▼ ${nBelow} beyond ${fmtY(y0)} (drawn at edge)`, w - m.r - 4, h - m.b - 4, "right", "bottom");
+  const narrow = w < 480;  // phones: short edge notes so they don't collide with the corner labels
+  if (nAbove) halo(narrow ? `▲ ${nAbove} off chart` : `▲ ${nAbove} beyond ${fmtY(y1)} (drawn at edge)`, w - m.r - 4, m.t + 4, "right", "top");
+  if (nBelow) halo(narrow ? `▼ ${nBelow} off chart` : `▼ ${nBelow} beyond ${fmtY(y0)} (drawn at edge)`, w - m.r - 4, h - m.b - 4, "right", "bottom");
   if (like) {
-    halo("↖ above the line: climbs harder than graded (stiff)", m.l + 6, m.t + 4, "left", "top");
-    halo("below: climbs easier (soft) ↘", w - m.r - 4, h - m.b - (nBelow ? 22 : 4), "right", "bottom");
+    halo(narrow ? "↖ above: stiff" : "↖ above the line: climbs harder than graded (stiff)", m.l + 6, m.t + 4, "left", "top");
+    halo(narrow ? "below: soft ↘" : "below: climbs easier (soft) ↘", w - m.r - 4, h - m.b - (nBelow ? 22 : 4), "right", "bottom");
   } else {
-    halo("↑ softer than its grade", m.l + 6, m.t + 4, "left", "top");
-    halo("↓ stiffer than its grade", m.l + 6, h - m.b - 4, "left", "bottom");
+    halo(narrow ? "↑ softer" : "↑ softer than its grade", m.l + 6, m.t + 4, "left", "top");
+    halo(narrow ? "↓ stiffer" : "↓ stiffer than its grade", m.l + 6, h - m.b - 4, "left", "bottom");
   }
   HIT.scatter = makeHit(pts);
   for (const [i, col] of [[hover, css("--text-secondary")], [S.sel, css("--text-primary")]]) {
@@ -815,7 +851,10 @@ const isDark = () => {
 function initMap() {
   if (!window.L) return;  // Leaflet failed to load: drawMap shows a message
   // zoomAnimation off: the data canvas redraws per move, and animated zooms would leave it a frame behind
-  LMAP = L.map("leaf", { zoomAnimation: false, minZoom: 2, maxZoom: 16, worldCopyJump: true }).setView([39, -97], 4);
+  // On touch screens one finger scrolls the page; two fingers pinch and move the map.
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  LMAP = L.map("leaf", { zoomAnimation: false, minZoom: 2, maxZoom: 16, worldCopyJump: true, dragging: !coarse })
+    .setView([39, -97], 4);
   LMAP.on("move zoom resize", () => drawMap());
   setTiles();
 }
@@ -853,6 +892,7 @@ function fitMap() {
   const pad = S.mapMode === "areas" ? 48 : 24;
   LMAP.fitBounds([[la0, lo0], [la1, lo1]], { padding: [pad, pad], maxZoom: 14, animate: false });
 }
+const PAN_HINT = matchMedia("(pointer: coarse)").matches ? "Use two fingers to move and zoom the map." : "Drag to pan, scroll to zoom.";
 function drawMap() {
   const cv = $("map"), { ctx, w, h } = setupCanvas(cv);
   ctx.font = "12px system-ui, -apple-system, sans-serif";
@@ -867,8 +907,8 @@ function drawMap() {
   const onScreen = (x, y, m) => x > -m && y > -m && x < w + m && y < h + m;
   const surface = css("--surface-1");
   $("mapcap").textContent = S.mapMode === "areas"
-    ? `Sub-areas of ${scopeName()}: bubble at the problems' centroid, size = number of problems, color = mean softness. Click to drill in; drag to pan, scroll to zoom.`
-    : "Problem locations (parent-area coordinates). Strongest signals drawn on top. Drag to pan, scroll to zoom.";
+    ? `Sub-areas of ${scopeName()}: bubble at the problems' centroid, size = number of problems, color = mean softness. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} to drill in. ${PAN_HINT}`
+    : `Problem locations (parent-area coordinates). Strongest signals drawn on top. ${PAN_HINT}`;
   if (S.mapMode === "areas") {
     const bub = AREAS.filter((a) => a.lat && a.lon).map((a) => { const [x, y] = P(a.lat, a.lon); return { a, x, y }; });
     const maxN = Math.max(1, ...bub.map((b) => b.a.members.length));
@@ -895,9 +935,9 @@ function drawMap() {
       placed.push(box);
       ctx.strokeText(text, lx, b.y); ctx.fillText(text, lx, b.y);
     }
-    HIT.mapAreas = (x, y) => {
+    HIT.mapAreas = (x, y, slack = 0) => {
       let best = null, bd = Infinity;
-      for (const b of bub) { const d = Math.hypot(b.x - x, b.y - y); if (d <= Math.max(b.r, 10) && d - b.r < bd) { bd = d - b.r; best = b.a; } }
+      for (const b of bub) { const d = Math.hypot(b.x - x, b.y - y); if (d <= Math.max(b.r, 10) + slack && d - b.r < bd) { bd = d - b.r; best = b.a; } }
       return best;
     };
     if (!bub.length) msg(`No sub-areas with ≥ ${S.minp} matching problems`);
@@ -949,6 +989,7 @@ function sortProblems() {
 function renderTable() {
   const thead = $("table").tHead, tbody = $("table").tBodies[0];
   thead.replaceChildren(); tbody.replaceChildren();
+  $("table").dataset.tab = S.tab;  // phone CSS hides secondary columns per tab
   if (S.tab === "areas") return renderAreas(thead, tbody);
   const cols = [["Problem", ""], ["Grade", ""], ["Climbs like", "num"], ["Voters say", "num"], ["Softness", "num"],
                 ["Climbers", "num"], ["Flash %", "num"], ["Stars", "num"], ["Area", ""], ["State", ""], ["", ""]];
