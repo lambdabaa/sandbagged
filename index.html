@@ -320,7 +320,15 @@ const pathOf = (k) => { const p = []; while (k >= 0) { p.push(k); k = PARENT[k];
 const ANC = C.node.map(pathOf);  // top-down ancestor chain of each problem's parent area
 const inScope = (i) => S.scope < 0 || ANC[i][DEPTH[S.scope]] === S.scope;
 const childUnder = (i) => ANC[i][S.scope < 0 ? 0 : DEPTH[S.scope] + 1];  // undefined = directly in scope
-const scopeName = () => (S.scope < 0 ? "the US" : NAME[S.scope]);
+// Bouldering destinations (build_site.find_destinations): the MP areas climbers actually name, like
+// Leavenworth or Red Rock, with cleaned-up names. Area views group by destination until you're inside one.
+const DEST_LABEL = new Map((D.dests || []).map(([k, name, st]) => [k, [name, st]]));
+const DEST = C.dest || new Array(N).fill(-1);
+const label = (k) => (DEST_LABEL.has(k) ? DEST_LABEL.get(k)[0] : NAME[k]);
+const labelFull = (k) => (DEST_LABEL.has(k) && DEST_LABEL.get(k)[1] ? `${DEST_LABEL.get(k)[0]}, ${DEST_LABEL.get(k)[1]}` : label(k));
+const inDestination = (k) => k >= 0 && pathOf(k).some((x) => DEST_LABEL.has(x));
+let BY_DEST = true, AREA_OMIT = 0;
+const scopeName = () => (S.scope < 0 ? "the US" : label(S.scope));
 const jitter = (i) => (((C.id[i] * 2654435761) >>> 0) % 1000 / 1000 - 0.5) * 0.36;
 const css = (name) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(name).trim();
 
@@ -412,7 +420,8 @@ function initControls() {
 
 // ---------- typeahead: jump to an area of the location tree (same as drilling down) or to a problem
 const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const NAME_F = NAME.map(fold);
+// destinations match on their cleaned name first ("Red Rock"), then MP's ("Red Rock Boulders")
+const NAME_F = NAME.map((n, k) => fold(DEST_LABEL.has(k) ? `${label(k)} ${n}` : n));
 let PNAME_F = null;
 // 0 exact, 1 prefix, 2 a word starts with the query, 3 contains every word of the query, -1 no match
 function matchRank(name, q, words) {
@@ -434,7 +443,7 @@ function suggestions(text) {
     const r = matchRank(NAME_F[k], q, words);
     if (r >= 0) areas.push({ k, r, n: cnt[k] });
   }
-  areas.sort((a, b) => a.r - b.r || b.n - a.n);
+  areas.sort((a, b) => a.r - b.r || DEST_LABEL.has(b.k) - DEST_LABEL.has(a.k) || b.n - a.n);
   PNAME_F ||= C.name.map(fold);
   const probs = [];
   for (let i = 0; i < N; i++) {
@@ -475,7 +484,7 @@ function initTypeahead() {
     if (areas.length) {
       list.append(el("div", { class: "grp", text: nAreas > areas.length ? `Areas (top ${areas.length} of ${nAreas})` : "Areas" }));
       for (const a of areas)
-        add({ area: a.k }, NAME[a.k], pathOf(a.k).slice(0, -1).map((k) => NAME[k]).join(" › ") || "Top level",
+        add({ area: a.k }, DEST_LABEL.has(a.k) ? `${label(a.k)} · bouldering destination` : label(a.k), pathOf(a.k).slice(0, -1).map((k) => label(k)).join(" › ") || "Top level",
             `${a.n.toLocaleString()} problem${a.n === 1 ? "" : "s"}`);
     }
     if (probs.length) {
@@ -532,12 +541,19 @@ function redrawAll() { buildRamp(); setTiles(); drawScatter(); drawMap(); drawFo
 
 // ---------- areas: aggregate filtered problems by the sub-area of the current scope
 function computeAreas() {
+  // navigation (sub-area menu) always follows MP's tree
+  const kids = new Map();
+  for (const i of idx) { const c = childUnder(i); if (c !== undefined) kids.set(c, (kids.get(c) || 0) + 1); }
+  CHILD_COUNTS = kids;
+  // area views: destinations while above them, the destination's own sub-areas once inside one
+  BY_DEST = !inDestination(S.scope) && DEST_LABEL.size > 0;
   const groups = new Map();
+  AREA_OMIT = 0;
   for (const i of idx) {
-    const c = childUnder(i);
+    const c = BY_DEST ? (DEST[i] >= 0 ? DEST[i] : undefined) : childUnder(i);
     if (c !== undefined) (groups.get(c) || groups.set(c, []).get(c)).push(i);
+    else if (BY_DEST) AREA_OMIT++;
   }
-  CHILD_COUNTS = new Map([...groups].map(([k, m]) => [k, m.length]));
   AREAS = [];
   for (const [node, members] of groups) {
     const cnt = members.length;
@@ -570,7 +586,7 @@ function renderCrumbs() {
   chain.forEach((k, j) => {
     if (j) nav.append(el("span", { class: "sepc", text: "›", "aria-hidden": "true" }));
     const cur = j === chain.length - 1;
-    const b = el("button", { text: k < 0 ? "All US" : NAME[k] });
+    const b = el("button", { text: k < 0 ? "All US" : label(k) });
     if (cur) b.setAttribute("aria-current", "page"); else b.onclick = () => setScope(k);
     nav.append(b);
   });
@@ -578,7 +594,7 @@ function renderCrumbs() {
   const kids = (S.scope < 0 ? ROOTS : CHILDREN[S.scope]).filter((k) => CHILD_COUNTS.get(k));
   sel.append(el("option", { value: "", text: kids.length ? `Choose (${kids.length})…` : "No sub-areas" }));
   for (const k of kids.sort((a, b) => NAME[a].localeCompare(NAME[b])))
-    sel.append(el("option", { value: k, text: `${NAME[k]} (${CHILD_COUNTS.get(k)})` }));
+    sel.append(el("option", { value: k, text: `${label(k)} (${CHILD_COUNTS.get(k)})` }));
   sel.disabled = !kids.length;
 }
 
@@ -586,7 +602,7 @@ function areaTipRows(r) {
   return [
     el("div", { class: "v" }, el("span", { class: "key", style: `background:${areaColor(r.mean)}` }),
       document.createTextNode(`${fmtSoft(r.mean)} ± ${(1.96 * r.se).toFixed(1)} mean softness`)),
-    el("div", { text: NAME[r.node] }),
+    el("div", { text: labelFull(r.node) }),
     el("div", { class: "muted", text: `${r.members.length} problems · ${r.climbers.toLocaleString()} climber-ticks${r.nsub ? ` · ${r.nsub} sub-areas` : ""}` }),
     el("div", { class: "muted", text: `Softest: ${C.name[r.best]} (${C.grade[r.best]}, ${fmtSoft(C.soft[r.best])})` }),
     el("div", { class: "muted", text: `Stiffest: ${C.name[r.worst]} (${C.grade[r.worst]}, ${fmtSoft(C.soft[r.worst])})` }),
@@ -605,9 +621,13 @@ function drawForest() {
   const svg = $("forest"), NS = "http://www.w3.org/2000/svg";
   svg.replaceChildren();
   const rows = AREAS.slice().sort((a, b) => b.mean - a.mean);
-  $("areasTitle").textContent = `How soft are the areas in ${scopeName()}?`;
+  const MAXR = 30, half = MAXR / 2;
+  const unit = BY_DEST ? "bouldering destination" : "sub-area";
+  $("areasTitle").textContent = `How soft are the ${BY_DEST ? "bouldering destinations" : "areas"} in ${scopeName()}?`;
   $("areasCap").textContent = rows.length
-    ? `${rows.length} sub-area${rows.length === 1 ? "" : "s"} with ≥ ${S.minp} matching problems. Dot = mean softness of their problems; line = 95% interval. Click an area to drill in.`
+    ? `${rows.length} ${unit}${rows.length === 1 ? "" : "s"} with ≥ ${S.minp} matching problems. Dot = mean softness of their problems; line = 95% interval. Click one to drill in.`
+      + (rows.length > MAXR ? ` Showing the ${MAXR / 2} most clearly soft and most clearly stiff (accounting for uncertainty).` : "")
+      + (BY_DEST && AREA_OMIT ? ` ${AREA_OMIT.toLocaleString()} problems at smaller, scattered crags aren't in a destination and aren't shown here.` : "")
     : "";
   const W = svg.getBoundingClientRect().width || 1000;
   const mk = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.append(e); return e; };
@@ -616,14 +636,22 @@ function drawForest() {
     svg.setAttribute("viewBox", `0 0 ${W} 48`); svg.style.height = "48px";
     mk("text", { x: 0, y: 28, fill: tc, "font-size": 13 }).textContent = (S.scope >= 0 && !CHILDREN[S.scope].length)
       ? "This is a leaf area (no sub-areas). Its problems are in the scatter, map, and table."
-      : `No sub-areas with ≥ ${S.minp} matching problems. Lower "Min problems per area" or widen the filters.`;
+      : `No ${unit}s with ≥ ${S.minp} matching problems. Lower "Min problems per area" or widen the filters.`;
     return;
   }
-  const MAXR = 30, half = MAXR / 2;
-  const shown = rows.length > MAXR ? [...rows.slice(0, half), null, ...rows.slice(-half)] : rows;
+  // Too many to show: pick the ends conservatively (soft by the low end of the 95% interval, stiff by the
+  // high end), so a well-measured area beats an equally extreme one with a handful of problems.
+  let shown = rows;
+  if (rows.length > MAXR) {
+    const soft = rows.slice().sort((a, b) => (b.mean - 1.96 * b.se) - (a.mean - 1.96 * a.se)).slice(0, half);
+    const stiffSet = new Set(rows.slice().sort((a, b) => (a.mean + 1.96 * a.se) - (b.mean + 1.96 * b.se))
+      .filter((r) => !soft.includes(r)).slice(0, half));
+    const byMean = (a, b) => b.mean - a.mean;
+    shown = [...soft.sort(byMean), null, ...[...stiffSet].sort(byMean)];
+  }
   const rowH = 24, top = 4, axisH = 34, H = top + shown.length * rowH + axisH;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
-  const longest = Math.max(...shown.filter(Boolean).map((r) => NAME[r.node].length + (r.nsub ? 2 : 0)));
+  const longest = Math.max(...shown.filter(Boolean).map((r) => labelFull(r.node).length + (r.nsub ? 2 : 0)));
   const labelW = Math.min(340, W * 0.34, longest * 7.2 + 16), countW = W < 500 ? 62 : 84, x0 = labelW + countW, x1 = W - 12;
   let dom = 1;
   for (const r of rows) dom = Math.max(dom, Math.abs(r.mean) + 1.96 * r.se);
@@ -642,13 +670,13 @@ function drawForest() {
   shown.forEach((r, j) => {
     const y = top + j * rowH + rowH / 2;
     if (!r) {
-      mk("text", { x: 0, y: y + 4, fill: tc, "font-size": 12 }).textContent = `… ${rows.length - MAXR} more areas in between (all listed in the Areas table)`;
+      mk("text", { x: 0, y: y + 4, fill: tc, "font-size": 12 }).textContent = `… ${rows.length - MAXR} more ${BY_DEST ? "destinations" : "areas"} (all listed in the Areas table)`;
       return;
     }
     const g = mk("g", { class: "row", tabindex: 0, role: "button",
-      "aria-label": `${NAME[r.node]}: mean softness ${fmtSoft(r.mean)}, ${r.members.length} problems. Drill in.` });
+      "aria-label": `${labelFull(r.node)}: mean softness ${fmtSoft(r.mean)}, ${r.members.length} problems. Drill in.` });
     mk("rect", { class: "hl", x: 0, y: y - rowH / 2, width: W, height: rowH, rx: 4 }, g);
-    const nm = NAME[r.node].length > maxChars ? NAME[r.node].slice(0, maxChars - 1) + "…" : NAME[r.node];
+    const full = labelFull(r.node), nm = full.length > maxChars ? full.slice(0, maxChars - 1) + "…" : full;
     mk("text", { x: 4, y: y + 4, fill: tp, "font-size": 13 }, g).textContent = nm + (r.nsub ? " ›" : "");
     mk("text", { x: x0 - 12, y: y + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, g).textContent = `${r.members.length} prob.`;
     mk("line", { x1: X(r.mean - 1.96 * r.se), x2: X(r.mean + 1.96 * r.se), y1: y, y2: y, stroke: tc, "stroke-width": 2, "stroke-linecap": "round" }, g);
@@ -907,7 +935,7 @@ function drawMap() {
   const onScreen = (x, y, m) => x > -m && y > -m && x < w + m && y < h + m;
   const surface = css("--surface-1");
   $("mapcap").textContent = S.mapMode === "areas"
-    ? `Sub-areas of ${scopeName()}: bubble at the problems' centroid, size = number of problems, color = mean softness. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} to drill in. ${PAN_HINT}`
+    ? `${BY_DEST ? "Bouldering destinations in" : "Sub-areas of"} ${scopeName()}: bubble at the problems' centroid, size = number of problems, color = mean softness. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} to drill in. ${PAN_HINT}`
     : `Problem locations (parent-area coordinates). Strongest signals drawn on top. ${PAN_HINT}`;
   if (S.mapMode === "areas") {
     const bub = AREAS.filter((a) => a.lat && a.lon).map((a) => { const [x, y] = P(a.lat, a.lon); return { a, x, y }; });
@@ -926,7 +954,7 @@ function drawMap() {
     ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = surface; ctx.fillStyle = css("--text-primary");
     const placed = [];
     for (const b of bub.filter((b) => onScreen(b.x, b.y, 0)).slice(0, 12)) {
-      const text = NAME[b.a.node], tw = ctx.measureText(text).width;
+      const text = label(b.a.node), tw = ctx.measureText(text).width;
       let lx = b.x + b.r + 4;
       if (lx + tw > w - 4) lx = b.x - b.r - 4 - tw;
       const box = [lx - 2, b.y - 8, lx + tw + 2, b.y + 8];
@@ -940,7 +968,7 @@ function drawMap() {
       for (const b of bub) { const d = Math.hypot(b.x - x, b.y - y); if (d <= Math.max(b.r, 10) + slack && d - b.r < bd) { bd = d - b.r; best = b.a; } }
       return best;
     };
-    if (!bub.length) msg(`No sub-areas with ≥ ${S.minp} matching problems`);
+    if (!bub.length) msg(`No ${BY_DEST ? "destinations" : "sub-areas"} with ≥ ${S.minp} matching problems`);
     return;
   }
   if (mapOrderFor !== idx) {  // sort once per filter change, not on every pan frame
@@ -1024,11 +1052,11 @@ function renderAreas(thead, tbody) {
   if (S.sort === "softest") rows.sort((a, b) => (b.mean - b.se) - (a.mean - a.se));
   else if (S.sort === "stiffest") rows.sort((a, b) => (a.mean + a.se) - (b.mean + b.se));
   else rows.sort((a, b) => b.climbers - a.climbers);
-  const cols = [["Area", ""], ["Problems", "num"], ["Mean softness (95%)", "num"], ["Sub-areas", "num"], ["Softest problem", ""], ["Stiffest problem", ""]];
+  const cols = [[BY_DEST ? "Destination" : "Area", ""], ["Problems", "num"], ["Mean softness (95%)", "num"], ["Sub-areas", "num"], ["Softest problem", ""], ["Stiffest problem", ""]];
   thead.append(el("tr", {}, ...cols.map(([t, c]) => el("th", { class: c, text: t, scope: "col" }))));
   for (const r of rows.slice(0, S.limit)) {
     const tr = el("tr", { tabindex: "0" },
-      el("td", { class: "wrap" }, el("span", { class: "swatch", style: `background:${areaColor(r.mean)}` }), document.createTextNode(NAME[r.node])),
+      el("td", { class: "wrap" }, el("span", { class: "swatch", style: `background:${areaColor(r.mean)}` }), document.createTextNode(labelFull(r.node))),
       el("td", { class: "num", text: r.members.length }),
       el("td", { class: "num", text: `${fmtSoft(r.mean)} ± ${(1.96 * r.se).toFixed(1)}` }),
       el("td", { class: "num", text: r.nsub || "–" }),
