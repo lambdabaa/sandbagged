@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft &amp; sandbagged boulders</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --wash: rgba(11,11,11,0.04);
+  --series-1: #257de0;
+  --soft: #2370cd;          /* diverging pole: softer than grade */
+  --stiff: #ec4647;         /* diverging pole: stiffer than grade */
+  --mid: #c2c2c2;           /* diverging neutral (dot-visible gray) */
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+    --series-1: #338ced; --soft: #338ced; --stiff: #eb6263; --mid: #555555;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+  --series-1: #338ced; --soft: #338ced; --stiff: #eb6263; --mid: #555555;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) body { background: #0b0b0b; } }
+:root[data-theme="dark"] body { background: #0b0b0b; }
+.viz-root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--page); color: var(--text-primary);
+  min-height: 100vh; padding: 24px 28px 48px; font-size: 14px; line-height: 1.4;
+}
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+.sub { color: var(--text-secondary); max-width: 880px; margin: 0; }
+.muted { color: var(--text-secondary); }
+a { color: var(--series-1); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 16px 0; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+input, select, button {
+  font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; height: 34px;
+}
+input[type=search] { width: 260px; }
+.combo { position: relative; }
+.says { margin: 6px 0 14px; }
+.says h3 { font-size: 13px; margin: 0 0 4px; }
+.says .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.says .badge { font-size: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 2px 10px; color: var(--text-primary); }
+.says ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+.says li { font-size: 13px; padding: 6px 10px; border-left: 3px solid var(--border); background: var(--wash); border-radius: 0 6px 6px 0; }
+.says li .lab { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; color: var(--text-secondary); }
+.combo-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; width: 420px; max-height: 420px;
+  overflow-y: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 4px; font-size: 14px; color: var(--text-primary); }
+.combo-list .grp { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary);
+  padding: 8px 8px 2px; }
+.combo-list [role=option] { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.combo-list [role=option][aria-selected=true] { background: var(--wash); }
+.combo-list .nm { font-weight: 600; }
+.combo-list .ctx { display: block; font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 300px; }
+.combo-list .n { font-size: 12px; color: var(--text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.combo-list .empty { padding: 8px; color: var(--text-secondary); }
+input[type=number] { width: 90px; }
+button { cursor: pointer; }
+button:hover { background: var(--wash); }
+button[aria-pressed=true] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 6px 0 12px;
+  border: 1px solid var(--border); border-radius: 17px; background: var(--surface-1); }
+.chip button { border: 0; height: 24px; width: 24px; padding: 0; border-radius: 12px; }
+.count { margin-left: auto; color: var(--text-secondary); font-variant-numeric: tabular-nums; align-self: center; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+.card .cap { color: var(--text-secondary); font-size: 12px; margin: 0 0 8px; }
+.plot { position: relative; height: 380px; }
+.plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#mapWrap { height: 440px; border-radius: 8px; overflow: hidden; isolation: isolate; }  /* keep Leaflet z-indexes (400+) inside the map */
+#leaf { position: absolute; inset: 0; background: var(--surface-1); }
+#mapWrap canvas { z-index: 450; pointer-events: none; touch-action: auto; }  /* data layer above tiles; the map handles input */
+#mapWrap .leaflet-control-attribution { font-size: 10px; background: color-mix(in srgb, var(--surface-1) 80%, transparent);
+  color: var(--text-secondary); }
+#mapWrap .leaflet-control-attribution a { color: var(--text-secondary); }
+#mapWrap .leaflet-bar a { background: var(--surface-1); color: var(--text-primary); border-color: var(--border); }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.legend .bar { width: 160px; height: 8px; border-radius: 4px; }
+
+.tooltip { position: fixed; pointer-events: none; z-index: 2000; background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); max-width: 300px; display: none; }
+.tooltip .v { font-size: 14px; font-weight: 600; }
+.tooltip .key { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 6px; }
+
+#detail { margin-top: 16px; display: none; }
+.detail-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.tiles { display: flex; flex-wrap: wrap; gap: 24px; margin: 12px 0; }
+.tile .k { font-size: 12px; color: var(--text-secondary); }
+.tile .val { font-size: 22px; font-weight: 600; }
+.tile .val small { font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+#years { width: 100%; height: 160px; display: block; }
+
+.tabs { display: flex; gap: 8px; align-items: center; margin: 24px 0 8px; flex-wrap: wrap; }
+.tabs .sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+td.wrap { white-space: normal; }
+th { font-size: 12px; font-weight: 600; color: var(--text-secondary); position: sticky; top: 0; background: var(--surface-1); }
+th.num, td.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr:focus { background: var(--wash); outline: none; }
+tbody tr.sel { box-shadow: inset 3px 0 0 var(--text-primary); }
+.swatch { display: inline-block; width: 8px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+.more { margin-top: 12px; }
+.filters .fgroup { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; min-height: 34px; font-size: 14px; }
+.crumbs button { border: 0; background: transparent; padding: 4px 6px; height: auto; color: var(--series-1); border-radius: 6px; }
+.crumbs button[aria-current=page] { color: var(--text-primary); font-weight: 600; cursor: default; }
+.crumbs .sepc { color: var(--text-secondary); padding: 0 2px; }
+.seg { display: inline-flex; gap: 4px; flex-shrink: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+#areasCard { margin-top: 16px; }
+#forest { width: 100%; display: block; }
+#forest .row { cursor: pointer; outline: none; }
+#forest .row .hl { fill: transparent; }
+#forest .row:hover .hl, #forest .row:focus .hl { fill: var(--wash); }
+.flag { display: inline-block; font-size: 11px; line-height: 16px; border: 1px solid var(--border); border-radius: 9px;
+  padding: 0 7px; margin-left: 8px; color: var(--text-secondary); white-space: nowrap; vertical-align: 1px; }
+.callout { border-left: 3px solid var(--text-secondary); background: var(--wash); border-radius: 4px;
+  padding: 8px 12px; margin: 0 0 12px; font-size: 13px; max-width: 880px; }
+.callout b { font-weight: 600; }
+.note { margin-top: 24px; color: var(--text-secondary); font-size: 12px; max-width: 880px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <div>
+      <h1>Soft &amp; sandbagged boulders</h1>
+      <p class="sub">Difficulty estimated from who sends, flashes, and fails each problem on Mountain Project,
+        compared with its consensus grade. <b>Softness</b> is in V grades: +1 means it climbs about a grade
+        easier than typical problems of its grade; −1 means a grade stiffer.</p>
+      <p class="sub" id="meta"></p>
+    </div>
+    <label class="muted" style="font-size:12px;display:flex;flex-direction:column;gap:4px">Theme
+      <select id="theme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+  </header>
+
+  <div class="filters" role="search">
+    <div class="fgroup combo"><label for="q">Find an area or problem</label>
+      <input type="search" id="q" placeholder="e.g. Leavenworth, Midnight Lightning" autocomplete="off" role="combobox"
+        aria-autocomplete="list" aria-expanded="false" aria-controls="qlist">
+      <div class="combo-list" id="qlist" role="listbox" aria-label="Matching areas and problems" hidden></div></div>
+    <div class="fgroup">Area<nav class="crumbs" id="crumbs" aria-label="Area breadcrumb"></nav></div>
+    <label>Sub-area<select id="subarea"></select></label>
+    <label>Grade from<select id="gmin"></select></label>
+    <label>to<select id="gmax"></select></label>
+    <label>Min climbers<input type="number" id="minn" min="1" value="10"></label>
+    <label>Min problems per area<input type="number" id="minp" min="2" value="5"></label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head">
+        <div><h2 id="scTitle">Softness by grade</h2><p class="cap" id="scCap"></p></div>
+        <div class="seg" role="group" aria-label="Scatter y-axis">
+          <button id="scSoft" aria-pressed="true">Softness</button>
+          <button id="scLike" aria-pressed="false">Climbs like</button>
+        </div>
+      </div>
+      <div class="plot" id="scatterWrap"><canvas id="scatter" tabindex="0" aria-label="Scatter plot of problems by listed grade; the table below lists the same problems"></canvas></div>
+      <div class="legend" id="legend1"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Map</h2><p class="cap" id="mapcap"></p></div>
+        <div class="seg" role="group" aria-label="Map shows">
+          <button id="mapProblems" aria-pressed="true">Problems</button>
+          <button id="mapAreas" aria-pressed="false">Areas</button>
+        </div>
+      </div>
+      <div class="plot" id="mapWrap"><div id="leaf"></div><canvas id="map" aria-hidden="true"></canvas></div>
+      <div class="legend" id="legend2"></div>
+    </section>
+  </div>
+
+  <section class="card" id="detail" aria-live="polite"></section>
+
+  <section class="card" id="areasCard">
+    <h2 id="areasTitle">Areas</h2>
+    <p class="cap" id="areasCap"></p>
+    <svg id="forest" role="img" aria-label="Sub-areas ranked by mean softness; the Areas table below lists the same values"></svg>
+    <div class="legend" id="legend3"></div>
+  </section>
+
+  <div class="tabs">
+    <button id="tabProblems" aria-pressed="true">Problems</button>
+    <button id="tabAreas" aria-pressed="false">Areas</button>
+    <span class="sep"></span>
+    <span class="muted" style="font-size:12px">Sort:</span>
+    <button data-sort="softest" aria-pressed="true">Softest</button>
+    <button data-sort="stiffest" aria-pressed="false">Most sandbagged</button>
+    <button data-sort="popular" aria-pressed="false">Most climbers</button>
+  </div>
+  <section class="card" style="padding:0;overflow:auto;max-height:640px">
+    <table id="table"><thead></thead><tbody></tbody></table>
+  </section>
+  <button class="more" id="more">Show more</button>
+
+  <p class="note"><b>How it works.</b> A statistical model gives every climber an ability (allowed to change
+    year to year) and every problem a difficulty, fitted to who sends, flashes, and fails what. It also learns
+    how hard a typical problem of each grade is; “climbs like” is the grade whose typical difficulty matches
+    this problem, and softness is the listed grade minus that. Grading disagreement of about a grade either way
+    is normal at every level; ⚑ marks problems off by far more than that, which often means the listed grade
+    is simply wrong. Above V10 the spacing between grades is assumed rather than measured, so exact values there
+    are approximate.</p>
+  <p class="note"><b>What climbers say.</b> Tick notes were read by a language model (GLM 5.3) that labels each
+    one soft, stiff, right on, or no opinion, and flags reach, broken holds and beta. Easier variations (stand
+    starts, eliminates) and one-day conditions don't count as soft. Single labels are noisy, but they add up: on
+    problems with 10+ notes giving an opinion, the notes' verdict agrees with the tick-based softness at a rank
+    correlation of 0.76. Notes are not used in the estimate itself, so they act as an independent check.<span id="quoteNote"> Quotes
+    show note text only, without names.</span></p>
+  <p class="note"><b>Grade votes.</b> For problems with at least 10 climbers, climbers' own grade votes are
+    part of the estimate too. Voters stay close to the listed grade: on average they move only about an eighth
+    of the way toward how a problem actually climbs, so even hundreds of votes nudge the estimate by a fraction of a
+    grade. “Voters say” shows their average (number of votes in brackets) next to the model's “climbs like”.</p>
+  <p class="note">“Softest” / “Most sandbagged” rank conservatively: softness shrunk toward zero by one
+    standard deviation, so problems with little data don't dominate. Unlabeled ticks are treated as sends;
+    repeat ticks in later years don't count as failed flashes. Tick data skews toward people who log ticks, and
+    toward sends over failures; treat any single problem's estimate (± shown) as evidence, not a verdict.</p>
+  <div class="tooltip" id="tip" role="tooltip"></div>
+</div>
+
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.DATA, C = D.cols, N = C.id.length;
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "text") e.textContent = v;
+    else if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids) e.append(k);
+  return e;
+};
+
+// ---------- helpers
+const gradeLabel = (g) => (g <= -1 ? "VB" : "V" + Math.round(g));
+const MIN_VOTES = 3;
+const hasVotes = (i) => C.nv && C.nv[i] >= MIN_VOTES && C.vm[i] != null;
+const fmtVotes = (i) => (hasVotes(i) ? `${fmtModel(C.vm[i])} (${C.nv[i]})` : "–");
+const fmtModel = (m) => (m < -1.25 ? "< VB" : m < -0.5 ? "VB" : "V" + Math.max(0, m).toFixed(1));
+const fmtSoft = (s) => (s > 0 ? "+" : s < 0 ? "−" : "") + Math.abs(s).toFixed(1);
+const softWords = (s) => Math.abs(s) < 0.25 ? "about as graded"
+  : `${Math.abs(s).toFixed(1)} grade${Math.abs(s) >= 1.05 ? "s" : ""} ${s > 0 ? "softer" : "stiffer"}`;
+// Off by >= 3 grades and still >= 2 grades off at 2 sd: more likely a wrong/joke grade than a soft/stiff problem.
+const misgraded = (i) => Math.abs(C.soft[i]) >= 3 && Math.abs(C.soft[i]) - 2 * C.sd[i] >= 2 && C.n[i] >= 15;
+// Above V10 the grade curve's spacing is assumed (floored), not measured.
+const highEnd = (i) => Math.max(C.g[i], C.model[i]) > 10;
+const lo = (i) => C.soft[i] - C.sd[i];
+const hi = (i) => C.soft[i] + C.sd[i];
+// ---------- area tree: D.nodes[k] = [name, parent]; parents always precede children
+const NN = D.nodes.length, NAME = D.nodes.map((n) => n[0]), PARENT = D.nodes.map((n) => n[1]);
+const DEPTH = new Int16Array(NN), CHILDREN = Array.from({ length: NN }, () => []), ROOTS = [];
+for (let k = 0; k < NN; k++) {
+  DEPTH[k] = PARENT[k] < 0 ? 0 : DEPTH[PARENT[k]] + 1;
+  (PARENT[k] < 0 ? ROOTS : CHILDREN[PARENT[k]]).push(k);
+}
+const pathOf = (k) => { const p = []; while (k >= 0) { p.push(k); k = PARENT[k]; } return p.reverse(); };
+const ANC = C.node.map(pathOf);  // top-down ancestor chain of each problem's parent area
+const inScope = (i) => S.scope < 0 || ANC[i][DEPTH[S.scope]] === S.scope;
+const childUnder = (i) => ANC[i][S.scope < 0 ? 0 : DEPTH[S.scope] + 1];  // undefined = directly in scope
+const scopeName = () => (S.scope < 0 ? "the US" : NAME[S.scope]);
+const jitter = (i) => (((C.id[i] * 2654435761) >>> 0) % 1000 / 1000 - 0.5) * 0.36;
+const css = (name) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(name).trim();
+
+// OKLab interpolation for the diverging scale
+function hex2rgb(h) { h = h.replace("#", ""); return [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16) / 255); }
+const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const toSrgb = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+function rgb2lab([r, g, b]) {
+  [r, g, b] = [r, g, b].map(toLin);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+          1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+          0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+function lab2hex([L, a, b]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+               -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+               -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  return "#" + rgb.map((c) => Math.round(Math.min(1, Math.max(0, toSrgb(c))) * 255).toString(16).padStart(2, "0")).join("");
+}
+let RAMP = [];  // 41 steps from -2 (stiff) to +2 (soft)
+function buildRamp() {
+  const s = rgb2lab(hex2rgb(css("--stiff"))), m = rgb2lab(hex2rgb(css("--mid"))), p = rgb2lab(hex2rgb(css("--soft")));
+  RAMP = [];
+  for (let k = 0; k <= 40; k++) {
+    const t = k / 20 - 1;  // -1..1
+    const [A, B, u] = t < 0 ? [m, s, -t] : [m, p, t];
+    RAMP.push(lab2hex(A.map((v, j) => v + (B[j] - v) * u)));
+  }
+}
+const colorOf = (soft) => RAMP[Math.round((Math.max(-2, Math.min(2, soft)) + 2) * 10)];
+// Area means span a much narrower range than single problems, so area views use a ±1 scale
+// (stated in their legends) instead of washing out in the middle of the ±2 problem scale.
+const AREA_SCALE = 1;
+const areaColor = (mean) => colorOf(mean * 2 / AREA_SCALE);
+
+// ---------- state
+const S = { scope: -1, gmin: -1, gmax: 17, minn: 10, minp: 5, sel: -1, tab: "problems", sort: "softest",
+            limit: 100, mapMode: "problems", scMode: "soft" };
+let idx = [], AREAS = [], CHILD_COUNTS = new Map(), hoverArea = -1;
+
+function initControls() {
+  $("meta").textContent = `${N.toLocaleString()} problems · ${D.climbers.toLocaleString()} climbers in data · `
+    + (D.voted ? `grade votes on ${D.voted.toLocaleString()} problems · ` : "")
+    + `model output ${D.source} · built ${D.generated}`;
+  for (let g = -1; g <= 17; g++) {
+    $("gmin").append(el("option", { value: g, text: gradeLabel(g) }));
+    $("gmax").append(el("option", { value: g, text: gradeLabel(g) }));
+  }
+  $("gmin").value = -1; $("gmax").value = 17;
+  let t;
+  initTypeahead();
+  $("subarea").addEventListener("change", () => { if ($("subarea").value !== "") setScope(+$("subarea").value); });
+  $("minp").addEventListener("change", () => { S.minp = Math.max(2, +$("minp").value || 2); update(); });
+  for (const [id, mode] of [["scSoft", "soft"], ["scLike", "like"]]) $(id).onclick = () => {
+    S.scMode = mode;
+    $("scSoft").setAttribute("aria-pressed", mode === "soft"); $("scLike").setAttribute("aria-pressed", mode === "like");
+    drawScatter();
+  };
+  for (const [id, mode] of [["mapProblems", "problems"], ["mapAreas", "areas"]]) $(id).onclick = () => {
+    S.mapMode = mode; hoverArea = -1; hover = -1;
+    $("mapProblems").setAttribute("aria-pressed", mode === "problems"); $("mapAreas").setAttribute("aria-pressed", mode === "areas");
+    fitMap(); drawMap(); drawLegends();
+  };
+  $("gmin").addEventListener("change", () => { S.gmin = +$("gmin").value; update(); });
+  $("gmax").addEventListener("change", () => { S.gmax = +$("gmax").value; update(); });
+  $("minn").addEventListener("change", () => { S.minn = Math.max(1, +$("minn").value || 1); update(); });
+  $("theme").addEventListener("change", () => {
+    const v = $("theme").value;
+    if (v) document.documentElement.setAttribute("data-theme", v); else document.documentElement.removeAttribute("data-theme");
+    redrawAll();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+  $("tabProblems").onclick = () => setTab("problems");
+  $("tabAreas").onclick = () => setTab("areas");
+  document.querySelectorAll("[data-sort]").forEach((b) => b.onclick = () => {
+    S.sort = b.dataset.sort; S.limit = 100;
+    document.querySelectorAll("[data-sort]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    renderTable();
+  });
+  $("more").onclick = () => { S.limit += 200; renderTable(); };
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(redrawAll, 100); });
+}
+
+// ---------- typeahead: jump to an area of the location tree (same as drilling down) or to a problem
+const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const NAME_F = NAME.map(fold);
+let PNAME_F = null;
+// 0 exact, 1 prefix, 2 a word starts with the query, 3 contains every word of the query, -1 no match
+function matchRank(name, q, words) {
+  if (name === q) return 0;
+  if (name.startsWith(q)) return 1;
+  if (name.includes(" " + q) || name.includes("(" + q)) return 2;
+  return words.every((w) => name.includes(w)) ? 3 : -1;
+}
+const passesFilters = (i) => C.n[i] >= S.minn && C.g[i] >= S.gmin - 0.3 && C.g[i] <= S.gmax + 0.6;
+function suggestions(text) {
+  const q = fold(text.trim()), words = q.split(/\s+/).filter(Boolean);
+  if (!q) return { areas: [], probs: [] };
+  // problems under each area with the current grade / climber filters, ignoring the current area scope
+  const cnt = new Int32Array(NN);
+  for (let i = 0; i < N; i++) if (passesFilters(i)) for (const k of ANC[i]) cnt[k]++;
+  const areas = [];
+  for (let k = 0; k < NN; k++) {
+    if (!cnt[k]) continue;
+    const r = matchRank(NAME_F[k], q, words);
+    if (r >= 0) areas.push({ k, r, n: cnt[k] });
+  }
+  areas.sort((a, b) => a.r - b.r || b.n - a.n);
+  PNAME_F ||= C.name.map(fold);
+  const probs = [];
+  for (let i = 0; i < N; i++) {
+    if (!passesFilters(i)) continue;
+    const r = matchRank(PNAME_F[i], q, words);
+    if (r >= 0) probs.push({ i, r });
+  }
+  probs.sort((a, b) => a.r - b.r || C.n[b.i] - C.n[a.i]);
+  return { areas: areas.slice(0, 8), probs: probs.slice(0, 6), nAreas: areas.length, nProbs: probs.length };
+}
+function initTypeahead() {
+  const input = $("q"), list = $("qlist");
+  let opts = [], active = -1, t;
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
+  const setActive = (j) => {
+    active = j;
+    opts.forEach((o, m) => o.el.setAttribute("aria-selected", m === j));
+    if (j >= 0) { input.setAttribute("aria-activedescendant", opts[j].el.id); opts[j].el.scrollIntoView({ block: "nearest" }); }
+  };
+  const pick = (o) => {
+    input.value = ""; close();
+    if (o.area !== undefined) { setScope(o.area); return; }
+    if (S.scope >= 0 && !inScope(o.prob)) setScope(-1);
+    select(o.prob);
+  };
+  const render = () => {
+    const { areas, probs, nAreas, nProbs } = suggestions(input.value);
+    list.replaceChildren(); opts = [];
+    if (!input.value.trim()) { close(); return; }
+    const add = (o, main, ctx, right) => {
+      const e = el("div", { role: "option", id: `qopt${opts.length}`, "aria-selected": "false" },
+        el("div", {}, el("span", { class: "nm", text: main }), el("span", { class: "ctx", text: ctx })),
+        el("span", { class: "n", text: right }));
+      e.addEventListener("mousedown", (ev) => { ev.preventDefault(); pick(o); });  // before the input blurs
+      e.addEventListener("mousemove", () => setActive(opts.indexOf(o)));
+      o.el = e; opts.push(o); list.append(e);
+    };
+    if (areas.length) {
+      list.append(el("div", { class: "grp", text: nAreas > areas.length ? `Areas (top ${areas.length} of ${nAreas})` : "Areas" }));
+      for (const a of areas)
+        add({ area: a.k }, NAME[a.k], pathOf(a.k).slice(0, -1).map((k) => NAME[k]).join(" › ") || "Top level",
+            `${a.n.toLocaleString()} problem${a.n === 1 ? "" : "s"}`);
+    }
+    if (probs.length) {
+      list.append(el("div", { class: "grp", text: nProbs > probs.length ? `Problems (top ${probs.length} of ${nProbs})` : "Problems" }));
+      for (const p of probs)
+        add({ prob: p.i }, `${C.name[p.i]}  ${C.grade[p.i]}`, pathOf(C.node[p.i]).map((k) => NAME[k]).join(" › "),
+            `${C.n[p.i].toLocaleString()} climbers`);
+    }
+    if (!opts.length) list.append(el("div", { class: "empty", text: "No areas or problems match (with the current grade and climber filters)." }));
+    list.hidden = false; input.setAttribute("aria-expanded", "true");
+    setActive(opts.length ? 0 : -1);
+  };
+  input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 80); });
+  input.addEventListener("focus", () => { if (input.value.trim()) render(); });
+  input.addEventListener("blur", close);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (list.hidden) { render(); return; }
+      e.preventDefault();
+      if (opts.length) setActive((active + (e.key === "ArrowDown" ? 1 : opts.length - 1)) % opts.length);
+    } else if (e.key === "Enter") {
+      if (!list.hidden && active >= 0) { e.preventDefault(); pick(opts[active]); }
+    } else if (e.key === "Escape") { close(); }
+  });
+}
+
+function setTab(tab) {
+  S.tab = tab; S.limit = 100;
+  $("tabProblems").setAttribute("aria-pressed", tab === "problems");
+  $("tabAreas").setAttribute("aria-pressed", tab === "areas");
+  renderTable();
+}
+
+function filter() {
+  idx = [];
+  for (let i = 0; i < N; i++) {
+    if (C.n[i] < S.minn || C.g[i] < S.gmin - 0.3 || C.g[i] > S.gmax + 0.6) continue;
+    if (!inScope(i)) continue;
+    idx.push(i);
+  }
+}
+
+function update() {
+  filter();
+  S.limit = 100;
+  $("count").textContent = `${idx.length.toLocaleString()} problems match`;
+  computeAreas();
+  renderCrumbs();
+  fitMap();
+  redrawAll();
+}
+
+function redrawAll() { buildRamp(); setTiles(); drawScatter(); drawMap(); drawForest(); drawLegends(); renderTable(); renderDetail(); }
+
+// ---------- areas: aggregate filtered problems by the sub-area of the current scope
+function computeAreas() {
+  const groups = new Map();
+  for (const i of idx) {
+    const c = childUnder(i);
+    if (c !== undefined) (groups.get(c) || groups.set(c, []).get(c)).push(i);
+  }
+  CHILD_COUNTS = new Map([...groups].map(([k, m]) => [k, m.length]));
+  AREAS = [];
+  for (const [node, members] of groups) {
+    const cnt = members.length;
+    if (cnt < S.minp) continue;
+    // Plain mean; SE from the between-problem spread (problems within an area genuinely differ,
+    // so per-problem sds alone would make the area look far too certain).
+    const mean = members.reduce((a, i) => a + C.soft[i], 0) / cnt;
+    const se = Math.sqrt(members.reduce((a, i) => a + (C.soft[i] - mean) ** 2, 0) / (cnt - 1) / cnt);
+    const geo = members.filter((i) => C.lat[i] && C.lon[i]);
+    AREAS.push({
+      node, members, mean, se, nsub: CHILDREN[node].length,
+      best: members.reduce((a, b) => (lo(b) > lo(a) ? b : a)),
+      worst: members.reduce((a, b) => (hi(b) < hi(a) ? b : a)),
+      climbers: members.reduce((a, i) => a + C.n[i], 0),
+      lat: geo.length ? geo.reduce((a, i) => a + C.lat[i], 0) / geo.length : 0,
+      lon: geo.length ? geo.reduce((a, i) => a + C.lon[i], 0) / geo.length : 0,
+    });
+  }
+}
+
+function setScope(k) {
+  S.scope = k; hoverArea = -1;
+  if (S.sel >= 0 && !(k < 0 || ANC[S.sel][DEPTH[k]] === k)) S.sel = -1;
+  writeHash(); update();
+}
+
+function renderCrumbs() {
+  const nav = $("crumbs"); nav.replaceChildren();
+  const chain = [-1, ...(S.scope >= 0 ? pathOf(S.scope) : [])];
+  chain.forEach((k, j) => {
+    if (j) nav.append(el("span", { class: "sepc", text: "›", "aria-hidden": "true" }));
+    const cur = j === chain.length - 1;
+    const b = el("button", { text: k < 0 ? "All US" : NAME[k] });
+    if (cur) b.setAttribute("aria-current", "page"); else b.onclick = () => setScope(k);
+    nav.append(b);
+  });
+  const sel = $("subarea"); sel.replaceChildren();
+  const kids = (S.scope < 0 ? ROOTS : CHILDREN[S.scope]).filter((k) => CHILD_COUNTS.get(k));
+  sel.append(el("option", { value: "", text: kids.length ? `Choose (${kids.length})…` : "No sub-areas" }));
+  for (const k of kids.sort((a, b) => NAME[a].localeCompare(NAME[b])))
+    sel.append(el("option", { value: k, text: `${NAME[k]} (${CHILD_COUNTS.get(k)})` }));
+  sel.disabled = !kids.length;
+}
+
+function areaTipRows(r) {
+  return [
+    el("div", { class: "v" }, el("span", { class: "key", style: `background:${areaColor(r.mean)}` }),
+      document.createTextNode(`${fmtSoft(r.mean)} ± ${(1.96 * r.se).toFixed(1)} mean softness`)),
+    el("div", { text: NAME[r.node] }),
+    el("div", { class: "muted", text: `${r.members.length} problems · ${r.climbers.toLocaleString()} climber-ticks${r.nsub ? ` · ${r.nsub} sub-areas` : ""}` }),
+    el("div", { class: "muted", text: `Softest: ${C.name[r.best]} (${C.grade[r.best]}, ${fmtSoft(C.soft[r.best])})` }),
+    el("div", { class: "muted", text: `Stiffest: ${C.name[r.worst]} (${C.grade[r.worst]}, ${fmtSoft(C.soft[r.worst])})` }),
+    el("div", { class: "muted", text: "Click to drill in" }),
+  ];
+}
+function showAreaTip(x, y, r) {
+  const t = $("tip"); t.replaceChildren(...areaTipRows(r)); t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.min(x + 14, innerWidth - w - 8) + "px";
+  t.style.top = (y + 14 + h > innerHeight ? y - h - 10 : y + 14) + "px";
+}
+
+// Forest plot: mean softness ± 95% interval per sub-area, softest at top.
+function drawForest() {
+  const svg = $("forest"), NS = "http://www.w3.org/2000/svg";
+  svg.replaceChildren();
+  const rows = AREAS.slice().sort((a, b) => b.mean - a.mean);
+  $("areasTitle").textContent = `How soft are the areas in ${scopeName()}?`;
+  $("areasCap").textContent = rows.length
+    ? `${rows.length} sub-area${rows.length === 1 ? "" : "s"} with ≥ ${S.minp} matching problems. Dot = mean softness of their problems; line = 95% interval. Click an area to drill in.`
+    : "";
+  const W = svg.getBoundingClientRect().width || 1000;
+  const mk = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.append(e); return e; };
+  const tc = css("--text-secondary"), tp = css("--text-primary");
+  if (!rows.length) {
+    svg.setAttribute("viewBox", `0 0 ${W} 48`); svg.style.height = "48px";
+    mk("text", { x: 0, y: 28, fill: tc, "font-size": 13 }).textContent = (S.scope >= 0 && !CHILDREN[S.scope].length)
+      ? "This is a leaf area (no sub-areas). Its problems are in the scatter, map, and table."
+      : `No sub-areas with ≥ ${S.minp} matching problems. Lower "Min problems per area" or widen the filters.`;
+    return;
+  }
+  const MAXR = 30, half = MAXR / 2;
+  const shown = rows.length > MAXR ? [...rows.slice(0, half), null, ...rows.slice(-half)] : rows;
+  const rowH = 24, top = 4, axisH = 34, H = top + shown.length * rowH + axisH;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+  const longest = Math.max(...shown.filter(Boolean).map((r) => NAME[r.node].length + (r.nsub ? 2 : 0)));
+  const labelW = Math.min(340, W * 0.34, longest * 7.2 + 16), countW = 84, x0 = labelW + countW, x1 = W - 12;
+  let dom = 1;
+  for (const r of rows) dom = Math.max(dom, Math.abs(r.mean) + 1.96 * r.se);
+  dom = Math.min(4, Math.ceil(dom * 2) / 2);
+  const X = (v) => x0 + (Math.max(-dom, Math.min(dom, v)) + dom) / (2 * dom) * (x1 - x0);
+  const step = dom > 2 ? 1 : 0.5, yb = top + shown.length * rowH;
+  for (let v = -dom; v <= dom + 1e-9; v += step) {
+    mk("line", { x1: X(v), x2: X(v), y1: top, y2: yb, stroke: Math.abs(v) < 1e-9 ? css("--axis") : css("--grid"), "stroke-width": 1 });
+    mk("text", { x: X(v), y: yb + 16, "text-anchor": "middle", fill: tc, "font-size": 11 }).textContent = Math.abs(v) < 1e-9 ? "0" : fmtSoft(v);
+  }
+  mk("text", { x: X(0), y: yb + 31, "text-anchor": "middle", fill: tc, "font-size": 11 }).textContent = "← stiffer than graded · softer than graded →";
+  const maxChars = Math.floor(labelW / 7.2);
+  shown.forEach((r, j) => {
+    const y = top + j * rowH + rowH / 2;
+    if (!r) {
+      mk("text", { x: 0, y: y + 4, fill: tc, "font-size": 12 }).textContent = `… ${rows.length - MAXR} more areas in between (all listed in the Areas table)`;
+      return;
+    }
+    const g = mk("g", { class: "row", tabindex: 0, role: "button",
+      "aria-label": `${NAME[r.node]}: mean softness ${fmtSoft(r.mean)}, ${r.members.length} problems. Drill in.` });
+    mk("rect", { class: "hl", x: 0, y: y - rowH / 2, width: W, height: rowH, rx: 4 }, g);
+    const nm = NAME[r.node].length > maxChars ? NAME[r.node].slice(0, maxChars - 1) + "…" : NAME[r.node];
+    mk("text", { x: 4, y: y + 4, fill: tp, "font-size": 13 }, g).textContent = nm + (r.nsub ? " ›" : "");
+    mk("text", { x: x0 - 12, y: y + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, g).textContent = `${r.members.length} prob.`;
+    mk("line", { x1: X(r.mean - 1.96 * r.se), x2: X(r.mean + 1.96 * r.se), y1: y, y2: y, stroke: tc, "stroke-width": 2, "stroke-linecap": "round" }, g);
+    mk("circle", { cx: X(r.mean), cy: y, r: 5, fill: areaColor(r.mean), stroke: css("--surface-1"), "stroke-width": 2 }, g);
+    const tip = (e) => { const b = g.getBoundingClientRect(); showAreaTip(e && e.clientX ? e.clientX : b.left + x0, e && e.clientY ? e.clientY : b.top, r); };
+    g.addEventListener("pointermove", tip); g.addEventListener("focus", () => tip());
+    g.addEventListener("pointerleave", hideTip); g.addEventListener("blur", hideTip);
+    g.addEventListener("click", () => { hideTip(); setScope(r.node); });
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hideTip(); setScope(r.node); } });
+  });
+}
+
+// ---------- canvas plumbing + nearest-point hit testing
+function setupCanvas(cv) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: r.width, h: r.height };
+}
+function makeHit(points) {  // points: [x, y, i]
+  const cell = 16, grid = new Map();
+  for (const p of points) {
+    const k = ((p[0] / cell) | 0) + "," + ((p[1] / cell) | 0);
+    (grid.get(k) || grid.set(k, []).get(k)).push(p);
+  }
+  return (x, y, rad = 14) => {
+    let best = null, bd = rad * rad;
+    const cx = (x / cell) | 0, cy = (y / cell) | 0;
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      for (const p of grid.get((cx + dx) + "," + (cy + dy)) || []) {
+        const d = (p[0] - x) ** 2 + (p[1] - y) ** 2;
+        if (d < bd) { bd = d; best = p; }
+      }
+    }
+    return best;
+  };
+}
+const HIT = {};
+let hover = -1;
+function attachHover(cv, name, target = cv) {
+  let down = null;
+  target.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+  target.addEventListener("pointermove", (e) => {
+    if (e.buttons) return;  // dragging the map
+    const r = cv.getBoundingClientRect();
+    if (name === "map" && S.mapMode === "areas") {
+      const a = HIT.mapAreas ? HIT.mapAreas(e.clientX - r.left, e.clientY - r.top) : null;
+      const k = a ? a.node : -1;
+      if (k !== hoverArea) { hoverArea = k; drawMap(); }
+      if (a) showAreaTip(e.clientX, e.clientY, a); else hideTip();
+      target.style.cursor = a ? "pointer" : "";
+      return;
+    }
+    const p = HIT[name] && HIT[name](e.clientX - r.left, e.clientY - r.top);
+    const i = p ? p[2] : -1;
+    if (i !== hover) { hover = i; drawScatter(); drawMap(); }
+    if (i >= 0) showTip(e.clientX, e.clientY, i); else hideTip();
+    target.style.cursor = i >= 0 ? "pointer" : "";
+  });
+  target.addEventListener("pointerleave", () => { hover = -1; hoverArea = -1; hideTip(); drawScatter(); drawMap(); });
+  target.addEventListener("click", (e) => {
+    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;  // end of a pan, not a click
+    if (e.target.closest && e.target.closest(".leaflet-control")) return;
+    if (name === "map" && S.mapMode === "areas") { if (hoverArea >= 0) { hideTip(); setScope(hoverArea); } return; }
+    if (hover >= 0) select(hover);
+  });
+}
+
+function showTip(x, y, i) {
+  const t = $("tip"); t.replaceChildren(
+    el("div", { class: "v" }, el("span", { class: "key", style: `background:${colorOf(C.soft[i])}` }),
+      document.createTextNode(`${fmtSoft(C.soft[i])} ± ${C.sd[i].toFixed(1)}`)),
+    el("div", { text: C.name[i] }),
+    el("div", { class: "muted", text: `${C.grade[i]} → climbs like ${fmtModel(C.model[i])} · ${C.n[i]} climbers` }),
+    el("div", { class: "muted", text: `${C.loc[i].split(" > ").slice(1).join(" > ")}, ${D.states[C.state[i]]}` }),
+    misgraded(i) ? el("div", { class: "muted", text: "⚑ possible grade error" }) : "");
+  t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.min(x + 14, innerWidth - w - 8) + "px";
+  t.style.top = (y + 14 + h > innerHeight ? y - h - 10 : y + 14) + "px";
+}
+function hideTip() { $("tip").style.display = "none"; }
+
+function ring(ctx, x, y, r, color, width = 2) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.lineWidth = width; ctx.strokeStyle = color; ctx.stroke();
+}
+
+// ---------- scatter: softness vs consensus grade
+function drawScatter() {
+  const cv = $("scatter"), { ctx, w, h } = setupCanvas(cv);
+  const like = S.scMode === "like";
+  const m = { l: 44, r: 12, t: 12, b: 34 };
+  $("scTitle").textContent = like ? "Climbs like vs. listed grade" : "Softness by grade";
+  $("scCap").textContent = like
+    ? "Each dot is a problem (jittered horizontally). On the diagonal = climbs its grade; band = within 1 grade. Hover for details, click to select."
+    : "Each dot is a problem (jittered horizontally). Hover for details, click to select.";
+  let gx0 = Infinity, gx1 = -Infinity, ymax = 1.5;
+  for (const i of idx) { gx0 = Math.min(gx0, C.g[i]); gx1 = Math.max(gx1, C.g[i]); ymax = Math.max(ymax, Math.abs(C.soft[i])); }
+  if (!idx.length) { gx0 = 0; gx1 = 10; }
+  gx0 = Math.floor(gx0) - 0.6; gx1 = Math.ceil(gx1) + 0.6; ymax = Math.min(4, Math.ceil(ymax * 2) / 2);
+  const X = (g) => m.l + (g - gx0) / (gx1 - gx0) * (w - m.l - m.r);
+  // y value per problem, its range, and where it gets clamped (drawn as an edge triangle)
+  let yv, y0, y1;
+  if (like) {
+    // same span as the listed grades, widened a little for problems that climb outside it
+    yv = (i) => C.model[i];
+    y0 = gx0 - 1; y1 = gx1 + 1;
+  } else {
+    yv = (i) => C.soft[i];
+    y0 = -ymax; y1 = ymax;
+  }
+  const Y = (v) => m.t + (y1 - v) / (y1 - y0) * (h - m.t - m.b);
+  // grid + axes
+  ctx.font = "12px system-ui, -apple-system, sans-serif"; ctx.textBaseline = "middle";
+  ctx.lineWidth = 1;
+  const gstep = gx1 - gx0 > 12 ? 2 : 1;
+  if (like) {
+    for (let g = Math.ceil(y0); g <= y1; g += gstep) {
+      ctx.strokeStyle = css("--grid");
+      ctx.beginPath(); ctx.moveTo(m.l, Math.round(Y(g)) + 0.5); ctx.lineTo(w - m.r, Math.round(Y(g)) + 0.5); ctx.stroke();
+      ctx.fillStyle = css("--text-secondary"); ctx.textAlign = "right";
+      ctx.fillText(gradeLabel(g), m.l - 8, Y(g));
+    }
+    // ±1 grade band and the diagonal (climbs exactly its listed grade)
+    ctx.save();
+    ctx.beginPath(); ctx.rect(m.l, m.t, w - m.l - m.r, h - m.t - m.b); ctx.clip();
+    ctx.fillStyle = css("--wash");
+    ctx.beginPath();
+    ctx.moveTo(X(gx0), Y(gx0 + 1)); ctx.lineTo(X(gx1), Y(gx1 + 1)); ctx.lineTo(X(gx1), Y(gx1 - 1)); ctx.lineTo(X(gx0), Y(gx0 - 1));
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = css("--axis"); ctx.beginPath(); ctx.moveTo(X(gx0), Y(gx0)); ctx.lineTo(X(gx1), Y(gx1)); ctx.stroke();
+    ctx.restore();
+  } else {
+    const step = ymax > 2.5 ? 1 : 0.5;
+    for (let v = -ymax; v <= ymax + 1e-9; v += step) {
+      ctx.strokeStyle = Math.abs(v) < 1e-9 ? css("--axis") : css("--grid");
+      ctx.beginPath(); ctx.moveTo(m.l, Math.round(Y(v)) + 0.5); ctx.lineTo(w - m.r, Math.round(Y(v)) + 0.5); ctx.stroke();
+      ctx.fillStyle = css("--text-secondary"); ctx.textAlign = "right";
+      ctx.fillText(Math.abs(v) < 1e-9 ? "0" : fmtSoft(v), m.l - 8, Y(v));
+    }
+  }
+  ctx.fillStyle = css("--text-secondary");
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for (let g = Math.ceil(gx0); g <= gx1; g += gstep) ctx.fillText(gradeLabel(g), X(g), h - m.b + 8);
+  // dots: neutral first, strongest on top; values beyond the axis drawn as triangles at the edge
+  const r = idx.length > 3000 ? 2.5 : 4;
+  const order = idx.slice().sort((a, b) => Math.abs(C.soft[a]) - Math.abs(C.soft[b]));
+  const pts = [];
+  ctx.globalAlpha = idx.length > 3000 ? 0.6 : 0.85;
+  let nAbove = 0, nBelow = 0;
+  for (const i of order) {
+    const v = yv(i), x = X(C.g[i] + jitter(i)), y = Y(Math.max(y0, Math.min(y1, v)));
+    ctx.fillStyle = colorOf(C.soft[i]);
+    ctx.beginPath();
+    if (v > y1) { nAbove++; ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y + 4); ctx.lineTo(x - 5, y + 4); ctx.closePath(); }
+    else if (v < y0) { nBelow++; ctx.moveTo(x, y + 5); ctx.lineTo(x + 5, y - 4); ctx.lineTo(x - 5, y - 4); ctx.closePath(); }
+    else ctx.arc(x, y, r, 0, 7);
+    ctx.fill();
+    pts.push([x, y, i]);
+  }
+  ctx.globalAlpha = 1;
+  const fmtY = (v) => (like ? gradeLabel(v) : fmtSoft(v));
+  const halo = (t, x, y, align, base) => {
+    ctx.textAlign = align; ctx.textBaseline = base; ctx.strokeText(t, x, y); ctx.fillText(t, x, y);
+  };
+  ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = css("--surface-1"); ctx.fillStyle = css("--text-secondary");
+  if (nAbove) halo(`▲ ${nAbove} beyond ${fmtY(y1)} (drawn at edge)`, w - m.r - 4, m.t + 4, "right", "top");
+  if (nBelow) halo(`▼ ${nBelow} beyond ${fmtY(y0)} (drawn at edge)`, w - m.r - 4, h - m.b - 4, "right", "bottom");
+  if (like) {
+    halo("↖ above the line: climbs harder than graded (stiff)", m.l + 6, m.t + 4, "left", "top");
+    halo("below: climbs easier (soft) ↘", w - m.r - 4, h - m.b - (nBelow ? 22 : 4), "right", "bottom");
+  } else {
+    halo("↑ softer than its grade", m.l + 6, m.t + 4, "left", "top");
+    halo("↓ stiffer than its grade", m.l + 6, h - m.b - 4, "left", "bottom");
+  }
+  HIT.scatter = makeHit(pts);
+  for (const [i, col] of [[hover, css("--text-secondary")], [S.sel, css("--text-primary")]]) {
+    const p = i >= 0 && pts.find((q) => q[2] === i);
+    if (p) { ring(ctx, p[0], p[1], r + 4, css("--surface-1"), 3); ring(ctx, p[0], p[1], r + 3, col); }
+  }
+}
+
+// ---------- map
+// ---------- map: Leaflet basemap (Esri gray canvas tiles; no API key needed, works from file://) with our
+// canvas drawn on top. Base tiles and place-name labels are separate layers so labels stay readable.
+let LMAP = null, TILES = null, tilesDark = null, mapOrder = null, mapOrderFor = null;
+const isDark = () => {
+  const t = document.documentElement.getAttribute("data-theme");
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+function initMap() {
+  if (!window.L) return;  // Leaflet failed to load: drawMap shows a message
+  // zoomAnimation off: the data canvas redraws per move, and animated zooms would leave it a frame behind
+  LMAP = L.map("leaf", { zoomAnimation: false, minZoom: 2, maxZoom: 16, worldCopyJump: true }).setView([39, -97], 4);
+  LMAP.on("move zoom resize", () => drawMap());
+  setTiles();
+}
+function setTiles() {
+  if (!LMAP) return;
+  const dark = isDark();
+  if (TILES && dark === tilesDark) return;
+  if (TILES) TILES.forEach((t) => t.remove());
+  const tone = dark ? "Dark" : "Light", base = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+  TILES = [
+    L.tileLayer(`${base}World_${tone}_Gray_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16,
+      attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }),
+    L.tileLayer(`${base}World_${tone}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16 }),
+  ];
+  TILES.forEach((t) => t.addTo(LMAP));
+  tilesDark = dark;
+}
+// Fit the view to the current selection: the central 99% of problems, so a few far-off ones
+// (Alaska, Hawaii) don't zoom the whole map out. Called when filters/area/mode change, not on hover.
+function fitMap() {
+  if (!LMAP) return;
+  LMAP.invalidateSize({ pan: false });
+  // fit to the problems in both modes: area bubbles sit at their problems' centroids
+  const pts = idx.filter((i) => C.lat[i] && C.lon[i]).map((i) => [C.lat[i], C.lon[i]]);
+  if (!pts.length) return;
+  let la0, la1, lo0, lo1;
+  if (pts.length > 200) {
+    const lats = pts.map((p) => p[0]).sort((a, b) => a - b), lons = pts.map((p) => p[1]).sort((a, b) => a - b);
+    const q = (a, p) => a[Math.round(p * (a.length - 1))];
+    [la0, la1, lo0, lo1] = [q(lats, 0.005), q(lats, 0.995), q(lons, 0.005), q(lons, 0.995)];
+  } else {
+    la0 = Math.min(...pts.map((p) => p[0])); la1 = Math.max(...pts.map((p) => p[0]));
+    lo0 = Math.min(...pts.map((p) => p[1])); lo1 = Math.max(...pts.map((p) => p[1]));
+  }
+  const pad = S.mapMode === "areas" ? 48 : 24;
+  LMAP.fitBounds([[la0, lo0], [la1, lo1]], { padding: [pad, pad], maxZoom: 14, animate: false });
+}
+function drawMap() {
+  const cv = $("map"), { ctx, w, h } = setupCanvas(cv);
+  ctx.font = "12px system-ui, -apple-system, sans-serif";
+  const msg = (text) => {
+    ctx.fillStyle = css("--text-secondary"); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = css("--surface-1");
+    ctx.strokeText(text, w / 2, h / 2); ctx.fillText(text, w / 2, h / 2);
+  };
+  HIT.map = null; HIT.mapAreas = null;
+  if (!LMAP) { msg("Map library failed to load"); return; }
+  const P = (lat, lon) => { const p = LMAP.latLngToContainerPoint([lat, lon]); return [p.x, p.y]; };
+  const onScreen = (x, y, m) => x > -m && y > -m && x < w + m && y < h + m;
+  const surface = css("--surface-1");
+  $("mapcap").textContent = S.mapMode === "areas"
+    ? `Sub-areas of ${scopeName()}: bubble at the problems' centroid, size = number of problems, color = mean softness. Click to drill in; drag to pan, scroll to zoom.`
+    : "Problem locations (parent-area coordinates). Strongest signals drawn on top. Drag to pan, scroll to zoom.";
+  if (S.mapMode === "areas") {
+    const bub = AREAS.filter((a) => a.lat && a.lon).map((a) => { const [x, y] = P(a.lat, a.lon); return { a, x, y }; });
+    const maxN = Math.max(1, ...bub.map((b) => b.a.members.length));
+    for (const b of bub) b.r = 4 + 16 * Math.sqrt(b.a.members.length / maxN);
+    bub.sort((p, q) => q.r - p.r);  // big first so small ones stay visible on top
+    for (const b of bub) {
+      if (!onScreen(b.x, b.y, b.r)) continue;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7);
+      ctx.fillStyle = areaColor(b.a.mean); ctx.globalAlpha = 0.9; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.lineWidth = 2; ctx.strokeStyle = surface; ctx.stroke();
+      if (b.a.node === hoverArea) ring(ctx, b.x, b.y, b.r + 3, css("--text-primary"));
+    }
+    // Direct labels for the biggest bubbles, skipping any that would collide.
+    ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    ctx.lineJoin = "round"; ctx.lineWidth = 4; ctx.strokeStyle = surface; ctx.fillStyle = css("--text-primary");
+    const placed = [];
+    for (const b of bub.filter((b) => onScreen(b.x, b.y, 0)).slice(0, 12)) {
+      const text = NAME[b.a.node], tw = ctx.measureText(text).width;
+      let lx = b.x + b.r + 4;
+      if (lx + tw > w - 4) lx = b.x - b.r - 4 - tw;
+      const box = [lx - 2, b.y - 8, lx + tw + 2, b.y + 8];
+      if (box[0] < 50 && box[1] < 80) continue;  // zoom buttons
+      if (box[0] < 2 || box[3] > h - 20 || placed.some((q) => !(box[2] < q[0] || box[0] > q[2] || box[3] < q[1] || box[1] > q[3]))) continue;
+      placed.push(box);
+      ctx.strokeText(text, lx, b.y); ctx.fillText(text, lx, b.y);
+    }
+    HIT.mapAreas = (x, y) => {
+      let best = null, bd = Infinity;
+      for (const b of bub) { const d = Math.hypot(b.x - x, b.y - y); if (d <= Math.max(b.r, 10) && d - b.r < bd) { bd = d - b.r; best = b.a; } }
+      return best;
+    };
+    if (!bub.length) msg(`No sub-areas with ≥ ${S.minp} matching problems`);
+    return;
+  }
+  if (mapOrderFor !== idx) {  // sort once per filter change, not on every pan frame
+    mapOrder = idx.filter((i) => C.lat[i] && C.lon[i]).sort((a, b) => Math.abs(C.soft[a]) - Math.abs(C.soft[b]));
+    mapOrderFor = idx;
+  }
+  if (!mapOrder.length) { msg("No mapped problems match"); return; }
+  const z = LMAP.getZoom(), r = z >= 11 ? 5 : z >= 8 ? 4 : mapOrder.length > 3000 ? 2.5 : 3.5;
+  const outline = r >= 3.5;
+  const pts = [];
+  for (const i of mapOrder) {
+    const [x, y] = P(C.lat[i], C.lon[i]);
+    if (!onScreen(x, y, r)) continue;
+    ctx.fillStyle = colorOf(C.soft[i]);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    if (outline) { ctx.lineWidth = 1; ctx.strokeStyle = surface; ctx.stroke(); }
+    pts.push([x, y, i]);
+  }
+  HIT.map = makeHit(pts);
+  for (const [i, col] of [[hover, css("--text-secondary")], [S.sel, css("--text-primary")]]) {
+    if (i >= 0 && C.lat[i]) {
+      const [x, y] = P(C.lat[i], C.lon[i]);
+      if (onScreen(x, y, 0)) { ring(ctx, x, y, r + 4, surface, 3); ring(ctx, x, y, r + 3, col); }
+    }
+  }
+}
+
+function drawLegends() {
+  const grad = `linear-gradient(to right, ${RAMP[0]}, ${RAMP[20]}, ${RAMP[40]})`;
+  const scales = { legend1: 2, legend2: S.mapMode === "areas" ? AREA_SCALE : 2, legend3: AREA_SCALE };
+  for (const [id, m] of Object.entries(scales)) {
+    const what = m === 2 ? "problem" : "area mean";
+    $(id).replaceChildren(el("span", { text: `${what}: stiffer (−${m})` }), el("span", { class: "bar", style: `background:${grad}` }),
+      el("span", { text: `softer (+${m})` }), el("span", { text: "· gray = about as graded" }));
+  }
+}
+
+// ---------- table
+function sortProblems() {
+  const a = idx.slice();
+  if (S.sort === "softest") a.sort((x, y) => lo(y) - lo(x));
+  else if (S.sort === "stiffest") a.sort((x, y) => hi(x) - hi(y));
+  else a.sort((x, y) => C.n[y] - C.n[x]);
+  return a;
+}
+function renderTable() {
+  const thead = $("table").tHead, tbody = $("table").tBodies[0];
+  thead.replaceChildren(); tbody.replaceChildren();
+  if (S.tab === "areas") return renderAreas(thead, tbody);
+  const cols = [["Problem", ""], ["Grade", ""], ["Climbs like", "num"], ["Voters say", "num"], ["Softness", "num"],
+                ["Climbers", "num"], ["Flash %", "num"], ["Stars", "num"], ["Area", ""], ["State", ""], ["", ""]];
+  thead.append(el("tr", {}, ...cols.map(([t, c]) => el("th", { class: c, text: t, scope: "col" }))));
+  const rows = sortProblems();
+  for (const i of rows.slice(0, S.limit)) {
+    const tr = el("tr", { tabindex: "0", class: i === S.sel ? "sel" : "" },
+      el("td", { class: "wrap" }, el("span", { class: "swatch", style: `background:${colorOf(C.soft[i])}` }), document.createTextNode(C.name[i]),
+        misgraded(i) ? el("span", { class: "flag", title: "Off by 3+ grades with tight uncertainty; the listed grade may simply be wrong", text: "⚑ possible grade error" }) : ""),
+      el("td", { text: C.grade[i] }),
+      el("td", { class: "num", text: fmtModel(C.model[i]) }),
+      el("td", { class: "num muted", text: fmtVotes(i), title: hasVotes(i) ? `mean of ${C.nv[i]} grade votes on Mountain Project` : "no grade votes collected" }),
+      el("td", { class: "num", text: `${fmtSoft(C.soft[i])} ± ${C.sd[i].toFixed(1)}` }),
+      el("td", { class: "num", text: C.n[i].toLocaleString() }),
+      el("td", { class: "num", text: C.flash[i] == null ? "–" : Math.round(C.flash[i] * 100) + "%" }),
+      el("td", { class: "num", text: C.stars[i] == null ? "–" : C.stars[i].toFixed(1) }),
+      el("td", { class: "wrap muted", text: C.loc[i].split(" > ").slice(1).join(" > ") }),
+      el("td", { class: "muted", text: D.states[C.state[i]] }),
+      el("td", {}, mpLink(i, "MP ↗")));
+    tr.addEventListener("click", (e) => { if (e.target.tagName !== "A") select(i); });
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") select(i); });
+    tbody.append(tr);
+  }
+  $("more").style.display = rows.length > S.limit ? "" : "none";
+}
+function mpLink(i, text) {
+  return el("a", { href: `https://www.mountainproject.com/route/${C.id[i]}`, target: "_blank", rel: "noopener noreferrer", text });
+}
+
+function renderAreas(thead, tbody) {
+  const rows = AREAS.slice();
+  if (S.sort === "softest") rows.sort((a, b) => (b.mean - b.se) - (a.mean - a.se));
+  else if (S.sort === "stiffest") rows.sort((a, b) => (a.mean + a.se) - (b.mean + b.se));
+  else rows.sort((a, b) => b.climbers - a.climbers);
+  const cols = [["Area", ""], ["Problems", "num"], ["Mean softness (95%)", "num"], ["Sub-areas", "num"], ["Softest problem", ""], ["Stiffest problem", ""]];
+  thead.append(el("tr", {}, ...cols.map(([t, c]) => el("th", { class: c, text: t, scope: "col" }))));
+  for (const r of rows.slice(0, S.limit)) {
+    const tr = el("tr", { tabindex: "0" },
+      el("td", { class: "wrap" }, el("span", { class: "swatch", style: `background:${areaColor(r.mean)}` }), document.createTextNode(NAME[r.node])),
+      el("td", { class: "num", text: r.members.length }),
+      el("td", { class: "num", text: `${fmtSoft(r.mean)} ± ${(1.96 * r.se).toFixed(1)}` }),
+      el("td", { class: "num", text: r.nsub || "–" }),
+      el("td", { class: "wrap", text: `${C.name[r.best]} (${C.grade[r.best]}, ${fmtSoft(C.soft[r.best])})` }),
+      el("td", { class: "wrap", text: `${C.name[r.worst]} (${C.grade[r.worst]}, ${fmtSoft(C.soft[r.worst])})` }));
+    const go = () => { setScope(r.node); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    tr.addEventListener("click", go);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    tbody.append(tr);
+  }
+  if (!rows.length) tbody.append(el("tr", {}, el("td", { colspan: 6, class: "muted",
+    text: `No sub-areas of ${scopeName()} with ≥ ${S.minp} matching problems.` })));
+  $("more").style.display = rows.length > S.limit ? "" : "none";
+}
+
+// ---------- detail
+function select(i) {
+  S.sel = i;
+  writeHash();
+  if (LMAP && i >= 0 && C.lat[i] && !LMAP.getBounds().pad(-0.05).contains([C.lat[i], C.lon[i]]))
+    LMAP.panTo([C.lat[i], C.lon[i]], { animate: false });  // bring an off-screen selection into view
+  drawScatter(); drawMap(); renderTable(); renderDetail(); $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+// Explain how the grade votes relate to the tick-based estimate (votes count, but only a little:
+// voters stay close to the listed grade, moving ~12% of the way toward how a problem climbs).
+function voteNote(i) {
+  if (!hasVotes(i)) return "";
+  const vgap = C.g[i] - C.vm[i];            // > 0: voters call it softer than listed
+  const dir = (x) => (x > 0.15 ? "softer" : x < -0.15 ? "stiffer" : "about right");
+  const vd = dir(vgap), md = dir(C.soft[i]);
+  const agree = vd === md || (vd === "about right" && Math.abs(C.soft[i]) < 0.5);
+  const txt = vd === "about right"
+    ? `Voters mostly agree with the listed ${C.grade[i]}. `
+    : `Voters lean ${vd} than the listed ${C.grade[i]} (average ${fmtModel(C.vm[i])}). `;
+  return el("p", { class: "muted", style: "margin:4px 0 10px" }, document.createTextNode(txt + (agree
+    ? "That matches the tick data."
+    : "The tick data points the other way; votes count in the estimate, but voters tend to stay close to the listed grade, so ticks weigh more.")));
+}
+// "What climbers say": tick notes labeled soft / stiff / right on by a language model (classify_notes.py).
+function notesPanel(i) {
+  const n = D.notes && D.notes[i];
+  if (!n) return "";
+  const [soft, stiff, acc, reach, broken, brokenYear, quotes] = n;
+  const parts = [];
+  if (soft) parts.push(`${soft} call it soft`);
+  if (stiff) parts.push(`${stiff} stiff`);
+  if (acc) parts.push(`${acc} say it's right on`);
+  const total = soft + stiff + acc;
+  let summary = total ? `Of the tick notes that mention the grade, ${parts.join(", ")}.` : "";
+  if (total >= 3) {
+    const lean = (soft - stiff) / total;  // notes' direction vs the tick-based estimate
+    const nd = lean > 0.25 ? 1 : lean < -0.25 ? -1 : 0, md = C.soft[i] > 0.4 ? 1 : C.soft[i] < -0.4 ? -1 : 0;
+    summary += nd === md ? " That matches the tick data." : nd && md && nd !== md ? " The tick data points the other way." : "";
+  } else if (total) summary += " Too few to say much on their own.";
+  const badges = [];
+  if (reach >= 2) badges.push(el("span", { class: "badge", text: `Reach-dependent · ${reach} notes`,
+    title: "Several climbers say height or reach changes the difficulty" }));
+  if (broken) badges.push(el("span", { class: "badge", text: `Hold broke or changed · ${broken} note${broken > 1 ? "s" : ""}${brokenYear ? `, latest ${brokenYear}` : ""}`,
+    title: "Ticks from before the change may describe a different problem" }));
+  const word = { soft: "soft", stiff: "stiff", accurate: "right on", none: "" };
+  const tagWord = { reach: "reach", broken_hold: "hold broke", beta: "beta" };
+  return el("div", { class: "says" },
+    el("h3", { text: "What climbers say" }),
+    summary ? el("p", { class: "muted", style: "margin:0", text: summary }) : "",
+    badges.length ? el("div", { class: "badges" }, ...badges) : "",
+    quotes.length ? el("ul", {}, ...quotes.map(([lab, tags, yr, text]) => {
+      const tag = word[lab] || tags.split(",").filter(Boolean).map((t) => tagWord[t]).join(", ");
+      return el("li", {}, el("span", { class: "lab", text: `${tag}${yr ? " · " + yr : ""}` }), document.createTextNode(`“${text}”`));
+    })) : "");
+}
+function renderDetail() {
+  const box = $("detail"), i = S.sel;
+  if (i < 0) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  const tile = (k, v, small) => el("div", { class: "tile" }, el("div", { class: "k", text: k }),
+    el("div", { class: "val" }, document.createTextNode(v), small ? el("small", { text: " " + small }) : ""));
+  box.replaceChildren(
+    el("div", { class: "detail-head" },
+      el("div", {}, el("h2", { text: C.name[i] }),
+        el("p", { class: "cap", text: `${C.grade[i]} · ${C.loc[i]} · ${D.states[C.state[i]]}` })),
+      el("div", {}, mpLink(i, "Open on Mountain Project ↗"), document.createTextNode("  "),
+        el("button", { text: "Close", onclick: () => { S.sel = -1; writeHash(); redrawAll(); } }))),
+    el("div", { class: "tiles" },
+      tile("Softness", `${fmtSoft(C.soft[i])}`, `± ${C.sd[i].toFixed(1)} · ${softWords(C.soft[i])}`),
+      tile("Climbs like", fmtModel(C.model[i]), `graded ${C.grade[i]}`),
+      tile("Voters say", hasVotes(i) ? fmtModel(C.vm[i]) : "–",
+        hasVotes(i) ? `mean of ${C.nv[i]} grade votes` : "no grade votes collected"),
+      tile("Climbers", C.n[i].toLocaleString()),
+      tile("Flash rate", C.flash[i] == null ? "–" : Math.round(C.flash[i] * 100) + "%", "of labeled ticks"),
+      tile("Stars", C.stars[i] == null ? "–" : C.stars[i].toFixed(1), "/ 4")),
+    misgraded(i) ? el("p", { class: "callout" }, el("b", { text: "⚑ Possible grade error. " }),
+      document.createTextNode(`Listed ${C.grade[i]}, but who sends and flashes it says it climbs like ${fmtModel(C.model[i])}, `
+        + `a gap far beyond normal grading disagreement (about 1–1.5 grades). The Mountain Project grade may be a typo, `
+        + `a joke grade, or a different line; check the grade votes and comments.`)) : "",
+    highEnd(i) && !misgraded(i) ? el("p", { class: "callout" }, el("b", { text: "Above V10, treat the exact number as approximate. " }),
+      document.createTextNode("There's too little data to measure how far apart the hardest grades are, so the model assumes a "
+        + "minimum spacing. Whether this problem is soft or stiff for its grade is more reliable than the exact “climbs like” value.")) : "",
+    voteNote(i),
+    notesPanel(i),
+    el("h2", { text: "Ticks per year", style: "font-size:13px" }));
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg"); svg.id = "years";
+  box.append(svg);
+  drawYears(svg, i);
+}
+function drawYears(svg, i) {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const counts = C.yc[i], y0 = C.y0[i];
+  const w = svg.getBoundingClientRect().width || 600, h = 160, m = { l: 36, r: 8, t: 8, b: 22 };
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const mk = (tag, attrs) => { const e = document.createElementNS(svgNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); svg.append(e); return e; };
+  if (!counts.length) { mk("text", { x: w / 2, y: h / 2, "text-anchor": "middle", fill: css("--text-secondary"), "font-size": 12 }).textContent = "No dated ticks"; return; }
+  const max = Math.max(...counts), n = counts.length;
+  const raw = Math.max(1, max / 5), mag = 10 ** Math.floor(Math.log10(raw));
+  const tickStep = [1, 2, 5, 10].map((f) => f * mag).find((v) => v >= raw);
+  const nice = Math.ceil(max / tickStep) * tickStep;
+  const bw = (w - m.l - m.r) / n;
+  for (let t = 0; t <= nice; t += tickStep) {
+    const y = m.t + (1 - t / nice) * (h - m.t - m.b);
+    mk("line", { x1: m.l, x2: w - m.r, y1: y, y2: y, stroke: t === 0 ? css("--axis") : css("--grid"), "stroke-width": 1 });
+    mk("text", { x: m.l - 6, y: y + 4, "text-anchor": "end", fill: css("--text-secondary"), "font-size": 11 }).textContent = t;
+  }
+  const lab = Math.ceil(n / 12);
+  counts.forEach((c, j) => {
+    const x = m.l + j * bw, bh = (c / nice) * (h - m.t - m.b), y = h - m.b - bh;
+    const barW = Math.max(2, bw - 2);
+    if (c > 0) {
+      const rr = Math.min(4, barW / 2, bh);
+      mk("path", { d: `M${x + 1},${h - m.b} V${y + rr} Q${x + 1},${y} ${x + 1 + rr},${y} H${x + 1 + barW - rr} Q${x + 1 + barW},${y} ${x + 1 + barW},${y + rr} V${h - m.b} Z`, fill: css("--series-1") });
+    }
+    if (j % lab === 0) mk("text", { x: x + bw / 2, y: h - 6, "text-anchor": "middle", fill: css("--text-secondary"), "font-size": 11 }).textContent = y0 + j;
+    const hit = mk("rect", { x, y: m.t, width: bw, height: h - m.t - m.b, fill: "transparent", tabindex: 0 });
+    const show = (e) => {
+      const t = $("tip"); t.replaceChildren(el("div", { class: "v", text: `${c} tick${c === 1 ? "" : "s"}` }), el("div", { class: "muted", text: String(y0 + j) }));
+      t.style.display = "block"; const r = hit.getBoundingClientRect();
+      t.style.left = Math.min(r.left + r.width / 2 + 8, innerWidth - t.offsetWidth - 8) + "px"; t.style.top = (r.top + 8) + "px";
+    };
+    hit.addEventListener("pointermove", show); hit.addEventListener("focus", show);
+    hit.addEventListener("pointerleave", hideTip); hit.addEventListener("blur", hideTip);
+  });
+}
+
+// ---------- boot
+initControls();
+attachHover($("scatter"), "scatter");
+initMap();
+attachHover($("map"), "map", $("mapWrap"));
+function writeHash() {
+  const p = new URLSearchParams();
+  if (S.scope >= 0) p.set("area", pathOf(S.scope).map((k) => NAME[k]).join(" > "));
+  if (S.sel >= 0) p.set("id", C.id[S.sel]);
+  const h = p.toString();
+  history.replaceState(null, "", h ? "#" + h : location.pathname);
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const a = p.get("area");
+  if (a) {
+    let list = ROOTS;
+    for (const nm of a.split(" > ")) {
+      const f = list.find((x) => NAME[x] === nm);
+      if (f === undefined) break;
+      S.scope = f; list = CHILDREN[f];
+    }
+  }
+  const id = p.get("id");
+  return id ? C.id.indexOf(+id) : -1;
+}
+if (D.public) $("quoteNote").remove();  // the published build has no quoted note text
+const sel0 = readHash();
+update();
+if (sel0 >= 0) select(sel0);
+</script>
+</body>
+</html>
