@@ -58,6 +58,8 @@ input, select, button {
 }
 input[type=search] { width: 260px; }
 .combo { position: relative; }
+.filters .chk { flex-direction: row; align-items: center; gap: 6px; height: 34px; font-size: 13px; color: var(--text-primary); }
+.filters .chk input { min-height: 0; height: 16px; width: 16px; margin: 0; }
 .says { margin: 6px 0 14px; }
 .says h3 { font-size: 13px; margin: 0 0 4px; }
 .says .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
@@ -151,6 +153,8 @@ tbody tr.sel { box-shadow: inset 3px 0 0 var(--text-primary); }
   padding: 8px 12px; margin: 0 0 12px; font-size: 13px; max-width: 880px; }
 .callout b { font-weight: 600; }
 .note { margin-top: 24px; color: var(--text-secondary); font-size: 12px; max-width: 880px; }
+html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: none; }
+.hdr-right { display: flex; gap: 12px; align-items: flex-end; }
 /* phone layout: last so it overrides the base rules above */
 @media (max-width: 640px) {
   .viz-root { padding: 14px 12px 32px; }
@@ -178,15 +182,26 @@ tbody tr.sel { box-shadow: inset 3px 0 0 var(--text-primary); }
 <div class="viz-root">
   <header>
     <div>
-      <h1>Soft &amp; sandbagged boulders</h1>
-      <p class="sub">Difficulty estimated from who sends, flashes, and fails each problem on Mountain Project,
+      <h1 data-disc="boulder">Soft &amp; sandbagged boulders</h1>
+      <h1 data-disc="sport">Soft &amp; sandbagged sport routes</h1>
+      <p class="sub" data-disc="boulder">Difficulty estimated from who sends, flashes, and fails each problem on Mountain Project,
         compared with its consensus grade. <b>Softness</b> is in V grades: +1 means it climbs about a grade
         easier than typical problems of its grade; −1 means a grade stiffer.</p>
+      <p class="sub" data-disc="sport">Difficulty estimated from who onsights, flashes, redpoints, and falls on each sport route on
+        Mountain Project, compared with its consensus grade. <b>Softness</b> is in letter grades: +1 means it climbs
+        about one letter easier than typical routes of its grade (a 5.11b that climbs like a 5.11a); −1 means a letter stiffer.</p>
       <p class="sub" id="meta"></p>
     </div>
-    <label class="muted" style="font-size:12px;display:flex;flex-direction:column;gap:4px">Theme
-      <select id="theme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
-    </label>
+    <div class="hdr-right">
+      <div class="muted" id="discGroup" style="font-size:12px;display:flex;flex-direction:column;gap:4px">Discipline
+        <div class="seg" role="group" aria-label="Discipline">
+          <button id="discB" aria-pressed="true">Bouldering</button><button id="discS" aria-pressed="false">Sport</button>
+        </div>
+      </div>
+      <label class="muted" style="font-size:12px;display:flex;flex-direction:column;gap:4px">Theme
+        <select id="theme"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </div>
   </header>
 
   <div class="filters" role="search">
@@ -198,8 +213,9 @@ tbody tr.sel { box-shadow: inset 3px 0 0 var(--text-primary); }
     <label>Sub-area<select id="subarea"></select></label>
     <label>Grade from<select id="gmin"></select></label>
     <label>to<select id="gmax"></select></label>
-    <label>Min climbers<input type="number" id="minn" min="1" value="10"></label>
+    <label>Min climbers<input type="number" id="minn" min="1" value="5"></label>
     <label>Min problems per area<input type="number" id="minp" min="2" value="5"></label>
+    <label class="chk"><input type="checkbox" id="hideErr" checked> Hide likely grade errors (⚑)</label>
     <span class="count" id="count"></span>
   </div>
 
@@ -251,6 +267,7 @@ tbody tr.sel { box-shadow: inset 3px 0 0 var(--text-primary); }
   </section>
   <button class="more" id="more">Show more</button>
 
+  <div data-disc="boulder">
   <p class="note"><b>How it works.</b> A statistical model gives every climber an ability (allowed to change
     year to year) and every problem a difficulty, fitted to who sends, flashes, and fails what. It also learns
     how hard a typical problem of each grade is; “climbs like” is the grade whose typical difficulty matches
@@ -272,12 +289,35 @@ tbody tr.sel { box-shadow: inset 3px 0 0 var(--text-primary); }
     standard deviation, so problems with little data don't dominate. Unlabeled ticks are treated as sends;
     repeat ticks in later years don't count as failed flashes. Tick data skews toward people who log ticks, and
     toward sends over failures; treat any single problem's estimate (± shown) as evidence, not a verdict.</p>
+  </div>
+  <div data-disc="sport">
+  <p class="note"><b>How it works.</b> A statistical model gives every climber an ability (allowed to change
+    year to year) and every route a difficulty, fitted to lead outcomes: onsight, flash (first try with beta),
+    redpoint, and falls. An onsight counts as a stronger result than a flash. It also learns how hard a typical route
+    of each grade is; “climbs like” is the grade whose typical difficulty matches this route, and softness is the
+    listed grade minus that, in letter grades (5.9 to 5.10a counts as one letter). ⚑ marks routes off by far more than
+    normal grading disagreement, which often means the listed grade is simply wrong. Toprope and follow ticks
+    aren't used: they say little about leading difficulty.</p>
+  <p class="note"><b>What climbers say.</b> Tick notes were read by a language model (GLM 5.3) that labels each
+    one soft, stiff, right on, or no opinion, and flags reach, broken holds and beta. Using the extension, a link-up,
+    or one-day conditions don't count as soft. Notes are not used in the estimate itself, so they act as an
+    independent check.</p>
+  <p class="note"><b>Grade votes.</b> For routes with at least 10 climbers, climbers' own grade votes are part of
+    the estimate too. Voters stay close to the listed grade, so votes nudge the estimate rather than decide it, and
+    votes far from everything else are treated as likely jokes and count for little.</p>
+  <p class="note">“Softest” / “Most sandbagged” rank conservatively: softness shrunk toward zero by one standard
+    deviation, so routes with little data don't dominate. Lead ticks without a style count as sends. Tick data
+    skews toward people who log ticks; treat any single route's estimate (± shown) as evidence, not a verdict.</p>
+  </div>
   <div class="tooltip" id="tip" role="tooltip"></div>
 </div>
 
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="data.js"></script>
+<script>
+  // ?d=sport loads the sport dataset; the same page and code serve both disciplines
+  document.write('<script src="' + (new URLSearchParams(location.search).get("d") === "sport" ? "data_sport.js" : "data.js") + '"><\/script>');
+</script>
 <script>
 "use strict";
 const D = window.DATA, C = D.cols, N = C.id.length;
@@ -285,6 +325,8 @@ const D = window.DATA, C = D.cols, N = C.id.length;
 const SPORT = D.discipline === "sport", SCALE = SPORT ? 2 : 1;
 const PROBLEM = SPORT ? "route" : "problem", PROBLEMS = PROBLEM + "s";
 const PROBLEM_C = SPORT ? "Route" : "Problem", PROBLEMS_C = PROBLEM_C + "s";
+const DEST_WORD = SPORT ? "crag" : "bouldering destination";
+document.documentElement.classList.toggle("sport", SPORT);
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -299,18 +341,20 @@ const el = (tag, props = {}, ...kids) => {
 };
 
 // ---------- helpers
-const gradeLabel = (g) => (g <= -1 ? "VB" : "V" + Math.round(g));
+// sport grades are letter-grade units: 5.10a = 0, 5.11a = 4, 5.9 = -1 (model.parse_yds)
+const ydsName = (g) => { const r = Math.round(g); return r < 0 ? `5.${10 + r}` : `5.${10 + Math.floor(r / 4)}${"abcd"[r % 4]}`; };
+const gradeLabel = (g) => (SPORT ? ydsName(g) : g <= -1 ? "VB" : "V" + Math.round(g));
 const MIN_VOTES = 3;
 const hasVotes = (i) => C.nv && C.nv[i] >= MIN_VOTES && C.vm[i] != null;
 const fmtVotes = (i) => (hasVotes(i) ? `${fmtModel(C.vm[i])} (${C.nv[i]})` : "–");
-const fmtModel = (m) => (m < -1.25 ? "< VB" : m < -0.5 ? "VB" : "V" + Math.max(0, m).toFixed(1));
+const fmtModel = (m) => (SPORT ? ydsName(m) : m < -1.25 ? "< VB" : m < -0.5 ? "VB" : "V" + Math.max(0, m).toFixed(1));
 const fmtSoft = (s) => (s > 0 ? "+" : s < 0 ? "−" : "") + Math.abs(s).toFixed(1);
 const softWords = (s) => Math.abs(s) < 0.25 ? "about as graded"
-  : `${Math.abs(s).toFixed(1)} grade${Math.abs(s) >= 1.05 ? "s" : ""} ${s > 0 ? "softer" : "stiffer"}`;
+  : `${Math.abs(s).toFixed(1)} ${SPORT ? "letter grade" : "grade"}${Math.abs(s) >= 1.05 ? "s" : ""} ${s > 0 ? "softer" : "stiffer"}`;
 // Off by >= 3 grades and still >= 2 grades off at 2 sd: more likely a wrong/joke grade than a soft/stiff problem.
-const misgraded = (i) => Math.abs(C.soft[i]) >= 3 && Math.abs(C.soft[i]) - 2 * C.sd[i] >= 2 && C.n[i] >= 15;
+const misgraded = (i) => Math.abs(C.soft[i]) >= 3 * SCALE && Math.abs(C.soft[i]) - 2 * C.sd[i] >= 2 * SCALE && C.n[i] >= 15;
 // Above V10 the grade curve's spacing is assumed (floored), not measured.
-const highEnd = (i) => Math.max(C.g[i], C.model[i]) > 10;
+const highEnd = (i) => Math.max(C.g[i], C.model[i]) > (SPORT ? 15 : 10);  // above V10 / 5.13d data thins out
 const lo = (i) => C.soft[i] - C.sd[i];
 const hi = (i) => C.soft[i] + C.sd[i];
 // ---------- area tree: D.nodes[k] = [name, parent]; parents always precede children
@@ -368,14 +412,15 @@ function buildRamp() {
     RAMP.push(lab2hex(A.map((v, j) => v + (B[j] - v) * u)));
   }
 }
-const colorOf = (soft) => RAMP[Math.round((Math.max(-2, Math.min(2, soft)) + 2) * 10)];
+const colorOf = (soft) => { const v = soft / SCALE; return RAMP[Math.round((Math.max(-2, Math.min(2, v)) + 2) * 10)]; };
 // Area means span a much narrower range than single problems, so area views use a ±1 scale
 // (stated in their legends) instead of washing out in the middle of the ±2 problem scale.
 const AREA_SCALE = 1;
 const areaColor = (mean) => colorOf(mean * 2 / AREA_SCALE);
 
 // ---------- state
-const S = { scope: -1, gmin: -1, gmax: 17, minn: 10, minp: 5, sel: -1, tab: "problems", sort: "softest",
+const G_LO = SPORT ? -4 : -1, G_HI = SPORT ? 23 : 17;  // 5.6 .. 5.15d, or VB .. V17
+const S = { scope: -1, gmin: G_LO, gmax: G_HI, minn: 5, minp: 5, hideErr: true, sel: -1, tab: "problems", sort: "softest",
             limit: 100, mapMode: "problems", scMode: "soft" };
 let idx = [], AREAS = [], CHILD_COUNTS = new Map(), hoverArea = -1;
 
@@ -383,11 +428,11 @@ function initControls() {
   $("meta").textContent = `${N.toLocaleString()} ${PROBLEMS} · ${D.climbers.toLocaleString()} climbers in data · `
     + (D.voted ? `grade votes on ${D.voted.toLocaleString()} ${PROBLEMS} · ` : "")
     + `model output ${D.source} · built ${D.generated}`;
-  for (let g = -1; g <= 17; g++) {
+  for (let g = G_LO; g <= G_HI; g++) {
     $("gmin").append(el("option", { value: g, text: gradeLabel(g) }));
     $("gmax").append(el("option", { value: g, text: gradeLabel(g) }));
   }
-  $("gmin").value = -1; $("gmax").value = 17;
+  $("gmin").value = G_LO; $("gmax").value = G_HI;
   let t;
   initTypeahead();
   $("subarea").addEventListener("change", () => { if ($("subarea").value !== "") setScope(+$("subarea").value); });
@@ -405,6 +450,7 @@ function initControls() {
   $("gmin").addEventListener("change", () => { S.gmin = +$("gmin").value; update(); });
   $("gmax").addEventListener("change", () => { S.gmax = +$("gmax").value; update(); });
   $("minn").addEventListener("change", () => { S.minn = Math.max(1, +$("minn").value || 1); update(); });
+  $("hideErr").addEventListener("change", () => { S.hideErr = $("hideErr").checked; update(); });
   $("theme").addEventListener("change", () => {
     const v = $("theme").value;
     if (v) document.documentElement.setAttribute("data-theme", v); else document.documentElement.removeAttribute("data-theme");
@@ -488,7 +534,7 @@ function initTypeahead() {
     if (areas.length) {
       list.append(el("div", { class: "grp", text: nAreas > areas.length ? `Areas (top ${areas.length} of ${nAreas})` : "Areas" }));
       for (const a of areas)
-        add({ area: a.k }, DEST_LABEL.has(a.k) ? `${label(a.k)} · bouldering destination` : label(a.k), pathOf(a.k).slice(0, -1).map((k) => label(k)).join(" › ") || "Top level",
+        add({ area: a.k }, DEST_LABEL.has(a.k) ? `${label(a.k)} · ${DEST_WORD}` : label(a.k), pathOf(a.k).slice(0, -1).map((k) => label(k)).join(" › ") || "Top level",
             `${a.n.toLocaleString()} ${PROBLEM}${a.n === 1 ? "" : "s"}`);
     }
     if (probs.length) {
@@ -522,11 +568,13 @@ function setTab(tab) {
   renderTable();
 }
 
+let HIDDEN_ERR = 0;
 function filter() {
-  idx = [];
+  idx = []; HIDDEN_ERR = 0;
   for (let i = 0; i < N; i++) {
     if (C.n[i] < S.minn || C.g[i] < S.gmin - 0.3 || C.g[i] > S.gmax + 0.6) continue;
     if (!inScope(i)) continue;
+    if (S.hideErr && misgraded(i)) { HIDDEN_ERR++; continue; }
     idx.push(i);
   }
 }
@@ -534,7 +582,8 @@ function filter() {
 function update() {
   filter();
   S.limit = 100;
-  $("count").textContent = `${idx.length.toLocaleString()} ${PROBLEMS} match`;
+  $("count").textContent = `${idx.length.toLocaleString()} ${PROBLEMS} match`
+    + (S.hideErr && HIDDEN_ERR ? ` · ${HIDDEN_ERR.toLocaleString()} likely grade error${HIDDEN_ERR === 1 ? "" : "s"} hidden` : "");
   computeAreas();
   renderCrumbs();
   fitMap();
@@ -626,8 +675,8 @@ function drawForest() {
   svg.replaceChildren();
   const rows = AREAS.slice().sort((a, b) => b.mean - a.mean);
   const MAXR = 30, half = MAXR / 2;
-  const unit = BY_DEST ? "bouldering destination" : "sub-area";
-  $("areasTitle").textContent = `How soft are the ${BY_DEST ? "bouldering destinations" : "areas"} in ${scopeName()}?`;
+  const unit = BY_DEST ? DEST_WORD : "sub-area";
+  $("areasTitle").textContent = `How soft are the ${BY_DEST ? DEST_WORD + "s" : "areas"} in ${scopeName()}?`;
   $("areasCap").textContent = rows.length
     ? `${rows.length} ${unit}${rows.length === 1 ? "" : "s"} with ≥ ${S.minp} matching ${PROBLEMS}. Dot = mean softness of their ${PROBLEMS}; line = 95% interval. Click one to drill in.`
       + (rows.length > MAXR ? ` Showing the ${MAXR / 2} most clearly soft and most clearly stiff (accounting for uncertainty).` : "")
@@ -674,7 +723,7 @@ function drawForest() {
   shown.forEach((r, j) => {
     const y = top + j * rowH + rowH / 2;
     if (!r) {
-      mk("text", { x: 0, y: y + 4, fill: tc, "font-size": 12 }).textContent = `… ${rows.length - MAXR} more ${BY_DEST ? "destinations" : "areas"} (all listed in the Areas table)`;
+      mk("text", { x: 0, y: y + 4, fill: tc, "font-size": 12 }).textContent = `… ${rows.length - MAXR} more ${BY_DEST ? (SPORT ? "crags" : "destinations") : "areas"} (all listed in the Areas table)`;
       return;
     }
     const g = mk("g", { class: "row", tabindex: 0, role: "button",
@@ -682,7 +731,7 @@ function drawForest() {
     mk("rect", { class: "hl", x: 0, y: y - rowH / 2, width: W, height: rowH, rx: 4 }, g);
     const full = labelFull(r.node), nm = full.length > maxChars ? full.slice(0, maxChars - 1) + "…" : full;
     mk("text", { x: 4, y: y + 4, fill: tp, "font-size": 13 }, g).textContent = nm + (r.nsub ? " ›" : "");
-    mk("text", { x: x0 - 12, y: y + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, g).textContent = `${r.members.length} prob.`;
+    mk("text", { x: x0 - 12, y: y + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, g).textContent = `${r.members.length} ${SPORT ? "routes" : "prob."}`;
     mk("line", { x1: X(r.mean - 1.96 * r.se), x2: X(r.mean + 1.96 * r.se), y1: y, y2: y, stroke: tc, "stroke-width": 2, "stroke-linecap": "round" }, g);
     mk("circle", { cx: X(r.mean), cy: y, r: 5, fill: areaColor(r.mean), stroke: css("--surface-1"), "stroke-width": 2 }, g);
     const tip = (e) => { const b = g.getBoundingClientRect(); showAreaTip(e && e.clientX ? e.clientX : b.left + x0, e && e.clientY ? e.clientY : b.top, r); };
@@ -785,17 +834,17 @@ function drawScatter() {
   $("scCap").textContent = like
     ? `Each dot is a ${PROBLEM} (jittered horizontally). On the diagonal = climbs its grade; band = within 1 grade. ${TAP_HINT}`
     : `Each dot is a ${PROBLEM} (jittered horizontally). ${TAP_HINT}`;
-  let gx0 = Infinity, gx1 = -Infinity, ymax = 1.5;
+  let gx0 = Infinity, gx1 = -Infinity, ymax = 1.5 * SCALE;
   for (const i of idx) { gx0 = Math.min(gx0, C.g[i]); gx1 = Math.max(gx1, C.g[i]); ymax = Math.max(ymax, Math.abs(C.soft[i])); }
   if (!idx.length) { gx0 = 0; gx1 = 10; }
-  gx0 = Math.floor(gx0) - 0.6; gx1 = Math.ceil(gx1) + 0.6; ymax = Math.min(4, Math.ceil(ymax * 2) / 2);
+  gx0 = Math.floor(gx0) - 0.6; gx1 = Math.ceil(gx1) + 0.6; ymax = Math.min(4 * SCALE, Math.ceil(ymax * 2 / SCALE) / 2 * SCALE);
   const X = (g) => m.l + (g - gx0) / (gx1 - gx0) * (w - m.l - m.r);
   // y value per problem, its range, and where it gets clamped (drawn as an edge triangle)
   let yv, y0, y1;
   if (like) {
     // same span as the listed grades, widened a little for problems that climb outside it
     yv = (i) => C.model[i];
-    y0 = gx0 - 1; y1 = gx1 + 1;
+    y0 = gx0 - SCALE; y1 = gx1 + SCALE;
   } else {
     yv = (i) => C.soft[i];
     y0 = -ymax; y1 = ymax;
@@ -804,7 +853,7 @@ function drawScatter() {
   // grid + axes
   ctx.font = "12px system-ui, -apple-system, sans-serif"; ctx.textBaseline = "middle";
   ctx.lineWidth = 1;
-  const gstep = gx1 - gx0 > 12 ? 2 : 1;
+  const gstep = (gx1 - gx0 > 12 * SCALE ? 2 : 1) * SCALE;
   if (like) {
     for (let g = Math.ceil(y0); g <= y1; g += gstep) {
       ctx.strokeStyle = css("--grid");
@@ -817,13 +866,13 @@ function drawScatter() {
     ctx.beginPath(); ctx.rect(m.l, m.t, w - m.l - m.r, h - m.t - m.b); ctx.clip();
     ctx.fillStyle = css("--wash");
     ctx.beginPath();
-    ctx.moveTo(X(gx0), Y(gx0 + 1)); ctx.lineTo(X(gx1), Y(gx1 + 1)); ctx.lineTo(X(gx1), Y(gx1 - 1)); ctx.lineTo(X(gx0), Y(gx0 - 1));
+    ctx.moveTo(X(gx0), Y(gx0 + SCALE)); ctx.lineTo(X(gx1), Y(gx1 + SCALE)); ctx.lineTo(X(gx1), Y(gx1 - SCALE)); ctx.lineTo(X(gx0), Y(gx0 - SCALE));
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle = css("--axis"); ctx.beginPath(); ctx.moveTo(X(gx0), Y(gx0)); ctx.lineTo(X(gx1), Y(gx1)); ctx.stroke();
     ctx.restore();
   } else {
-    const step = ymax > 2.5 ? 1 : 0.5;
-    for (let v = -ymax; v <= ymax + 1e-9; v += step) {
+    const step = (ymax > 2.5 * SCALE ? 1 : 0.5) * SCALE;
+    for (let v = -Math.floor(ymax / step + 1e-9) * step; v <= ymax + 1e-9; v += step) {  // ticks centered on 0
       ctx.strokeStyle = Math.abs(v) < 1e-9 ? css("--axis") : css("--grid");
       ctx.beginPath(); ctx.moveTo(m.l, Math.round(Y(v)) + 0.5); ctx.lineTo(w - m.r, Math.round(Y(v)) + 0.5); ctx.stroke();
       ctx.fillStyle = css("--text-secondary"); ctx.textAlign = "right";
@@ -939,7 +988,7 @@ function drawMap() {
   const onScreen = (x, y, m) => x > -m && y > -m && x < w + m && y < h + m;
   const surface = css("--surface-1");
   $("mapcap").textContent = S.mapMode === "areas"
-    ? `${BY_DEST ? "Bouldering destinations in" : "Sub-areas of"} ${scopeName()}: bubble at the ${PROBLEMS}' centroid, size = number of ${PROBLEMS}, color = mean softness. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} to drill in. ${PAN_HINT}`
+    ? `${BY_DEST ? (SPORT ? "Crags in" : "Bouldering destinations in") : "Sub-areas of"} ${scopeName()}: bubble at the ${PROBLEMS}' centroid, size = number of ${PROBLEMS}, color = mean softness. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} to drill in. ${PAN_HINT}`
     : `${PROBLEM_C} locations (parent-area coordinates). Strongest signals drawn on top. ${PAN_HINT}`;
   if (S.mapMode === "areas") {
     const bub = AREAS.filter((a) => a.lat && a.lon).map((a) => { const [x, y] = P(a.lat, a.lon); return { a, x, y }; });
@@ -1002,9 +1051,10 @@ function drawMap() {
 
 function drawLegends() {
   const grad = `linear-gradient(to right, ${RAMP[0]}, ${RAMP[20]}, ${RAMP[40]})`;
-  const scales = { legend1: 2, legend2: S.mapMode === "areas" ? AREA_SCALE : 2, legend3: AREA_SCALE };
-  for (const [id, m] of Object.entries(scales)) {
-    const what = m === 2 ? "problem" : "area mean";
+  const areaMap = S.mapMode === "areas";
+  const scales = { legend1: [2, PROBLEM], legend2: areaMap ? [AREA_SCALE, "area mean"] : [2, PROBLEM], legend3: [AREA_SCALE, "area mean"] };
+  for (const [id, [unit, what]] of Object.entries(scales)) {
+    const m = unit * SCALE;
     $(id).replaceChildren(el("span", { text: `${what}: stiffer (−${m})` }), el("span", { class: "bar", style: `background:${grad}` }),
       el("span", { text: `softer (+${m})` }), el("span", { text: "· gray = about as graded" }));
   }
@@ -1154,7 +1204,7 @@ function renderDetail() {
       document.createTextNode(`Listed ${C.grade[i]}, but who sends and flashes it says it climbs like ${fmtModel(C.model[i])}, `
         + `a gap far beyond normal grading disagreement (about 1–1.5 grades). The Mountain Project grade may be a typo, `
         + `a joke grade, or a different line; check the grade votes and comments.`)) : "",
-    highEnd(i) && !misgraded(i) ? el("p", { class: "callout" }, el("b", { text: "Above V10, treat the exact number as approximate. " }),
+    highEnd(i) && !misgraded(i) ? el("p", { class: "callout" }, el("b", { text: `Above ${SPORT ? "5.13d" : "V10"}, treat the exact number as approximate. ` }),
       document.createTextNode("There's too little data to measure how far apart the hardest grades are, so the model assumes a "
         + `minimum spacing. Whether this ${PROBLEM} is soft or stiff for its grade is more reliable than the exact “climbs like” value.`)) : "",
     voteNote(i),
@@ -1204,6 +1254,18 @@ function drawYears(svg, i) {
 
 // ---------- boot
 initControls();
+// discipline toggle: reloads with ?d=sport (area/problem links don't carry over between datasets)
+if (!D.sport_available) $("discGroup").style.display = "none";  // sport data not published alongside
+$("discB").setAttribute("aria-pressed", !SPORT); $("discS").setAttribute("aria-pressed", SPORT);
+$("discB").onclick = () => { if (SPORT) location.href = location.pathname; };
+$("discS").onclick = () => { if (!SPORT) location.href = location.pathname + "?d=sport"; };
+if (SPORT) {
+  document.title = "Soft & sandbagged sport routes";
+  document.querySelector('label[for="q"]').textContent = "Find an area or route";
+  $("q").placeholder = "e.g. Smith Rock, Chain Reaction";
+  $("minp").parentNode.firstChild.textContent = "Min routes per area";
+  $("mapProblems").textContent = "Routes"; $("tabProblems").textContent = "Routes";
+}
 attachHover($("scatter"), "scatter");
 initMap();
 attachHover($("map"), "map", $("mapWrap"));
