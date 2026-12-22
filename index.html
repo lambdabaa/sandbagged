@@ -58,6 +58,9 @@ input, select, button {
 }
 input[type=search] { width: 260px; }
 .combo { position: relative; }
+.prelim { margin: 10px 0 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, #e39a1f 45%, transparent);
+  border-left: 4px solid #e39a1f; background: color-mix(in srgb, #f2a92a 16%, var(--surface-1));
+  border-radius: 6px; font-size: 13px; max-width: 880px; color: var(--text-primary); }
 .filters .chk { flex-direction: row; align-items: center; gap: 6px; height: 34px; font-size: 13px; color: var(--text-primary); }
 .filters .chk input { min-height: 0; height: 16px; width: 16px; margin: 0; }
 .says { margin: 6px 0 14px; }
@@ -191,6 +194,8 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
         Mountain Project, compared with its consensus grade. <b>Softness</b> is in letter grades: +1 means it climbs
         about one letter easier than typical routes of its grade (a 5.11b that climbs like a 5.11a); −1 means a letter stiffer.</p>
       <p class="sub" id="meta"></p>
+      <p class="prelim" id="prelim" role="status" hidden><span aria-hidden="true">⚠️ </span><b>Preliminary.</b> Grade votes and climbers' notes are still being added,
+        so numbers may shift in the next update.</p>
     </div>
     <div class="hdr-right">
       <div class="muted" id="discGroup" style="font-size:12px;display:flex;flex-direction:column;gap:4px">Discipline
@@ -1150,6 +1155,7 @@ function voteNote(i) {
 }
 // "What climbers say": tick notes labeled soft / stiff / right on by a language model (classify_notes.py).
 function notesPanel(i) {
+  if (D.preliminary) return "";  // notes incomplete in a preliminary build
   const n = D.notes && D.notes[i];
   if (!n) return "";
   const [soft, stiff, acc, reach, broken, brokenYear, quotes] = n;
@@ -1255,7 +1261,8 @@ function drawYears(svg, i) {
 // ---------- boot
 initControls();
 // discipline toggle: reloads with ?d=sport (area/problem links don't carry over between datasets)
-if (!D.sport_available) $("discGroup").style.display = "none";  // sport data not published alongside
+if (!D.sport_available) $("discGroup").style.display = "none";
+if (D.preliminary) $("prelim").hidden = false;  // sport data not published alongside
 $("discB").setAttribute("aria-pressed", !SPORT); $("discS").setAttribute("aria-pressed", SPORT);
 $("discB").onclick = () => { if (SPORT) location.href = location.pathname; };
 $("discS").onclick = () => { if (!SPORT) location.href = location.pathname + "?d=sport"; };
