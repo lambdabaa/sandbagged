@@ -741,17 +741,12 @@ document.addEventListener("pointerdown", (e) => { if (seasonTipOpen && e.pointer
 function renderSeason() {
   const card = $("seasonCard");
   if (SPORT || !SEASON_ALL) { card.hidden = true; return; }
-  card.hidden = false;
   const { place, cur, whole } = seasonFor(S.scope);
+  // No month known to within ±20%: hide the card rather than show an empty chart.
+  if (!cur || !cur.m.some(Boolean)) { card.hidden = true; hideTip(); return; }
+  card.hidden = false;
   const svg = $("seChart");
   $("seTitle").textContent = `When climbers send their hardest · ${place}`;
-  if (!cur || !cur.m.some(Boolean)) {
-    svg.style.display = "none"; $("seLegend").replaceChildren();
-    $("seCap").textContent = `Not enough logged sends yet to chart ${place}'s sending season: a month is shown only when it's known to within ±20%.`;
-    $("seNote").textContent = "";
-    return;
-  }
-  svg.style.display = "";
   $("seCap").textContent = "How often climbers hit a season high (a send at or above everything else they sent within six months either side) "
     + "in each month, compared with what their own activity that month predicts. Above 1×, people send harder than usual; below, it's mostly mileage."
     + (whole ? ` Shown for all of ${place}.` : "");
