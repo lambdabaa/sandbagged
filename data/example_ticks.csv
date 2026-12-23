@@ -1,342 +1,156 @@
-Date,Route,Rating,Notes,URL,Pitches,Location,"Avg Stars","Your Stars",Style,"Lead Style","Route Type","Your Rating",Length,"Rating Code"
-2025-02-22,"Nerve Damage",V6,"",https://www.mountainproject.com/route/106318965/x,1,"Nerve Damage > New Joe's > Joe's Valley",3.7,,Attempt,,Boulder,,,
-2025-02-22,"Authentic Battle Damage Stand",V7-8,"",https://www.mountainproject.com/route/106972837/x,1,"Eagle Rock > Boulder Canyon > Boulder",3.3,,Send,,Boulder,,,
-2025-02-22,"Creeping in the Dark Traverse",V5-6,"",https://www.mountainproject.com/route/118740878/x,1,"Creep Boulder > The Dark Side > Flagstaff",2.5,,Send,,Boulder,,,
-2025-02-08,"Go Granny Go",V5,"",https://www.mountainproject.com/route/105879221/x,1,"Grandma Peabody Boulder > Peabody Boulders > Buttermilks Main",2.9,,Attempt,,Boulder,,,
-2025-02-08,"Baldwin Bash",V7,"",https://www.mountainproject.com/route/107649370/x,1,"Dairy Canyon > Right Fork > Joe's Valley",3.5,,Send,,Boulder,,,
-2025-02-08,"Battaglia’s Backside SDS",V7,"",https://www.mountainproject.com/route/112463798/x,1,"Jim Hall Boulder > The Dark Side > Flagstaff",1.9,,Send,,Boulder,,,
-2025-02-08,"Slunk Left",V5,"",https://www.mountainproject.com/route/114115528/x,1,"Slunk Boulder > Kindergarten Area > Sad Boulders",2.3,,Flash,,Boulder,,,
-2025-01-25,"Bowling Shoes",V5,"",https://www.mountainproject.com/route/121564010/x,1,"Buoux Area > Right Fork > Joe's Valley",3,,Attempt,,Boulder,,,
-2025-01-25,"The Citadel",V8,"",https://www.mountainproject.com/route/105764220/x,1,"Castle Rock > Boulder Canyon > Boulder",3,,Send,,Boulder,,,
-2025-01-25,"High Plains Drifter",V7,"",https://www.mountainproject.com/route/105908128/x,1,"Drifter/Smoking Boulder > Buttermilks Main > Buttermilk Country",3.9,,Send,,Boulder,,,
-2025-01-25,"Redrum",V7,"",https://www.mountainproject.com/route/106068436/x,1,"Solarium Boulder > Central Happiness Area > Happy Boulders",2.6,,Send,,Boulder,,,
-2025-01-18,"Aerogel Variant: MN",V5,"",https://www.mountainproject.com/route/115402682/x,1,"Stardust Boulder > Satellite Boulders > North",2.6,,Send,,Boulder,,,
-2025-01-18,"Brian's Project",V8,"",https://www.mountainproject.com/route/107051281/x,1,"Buttermilk Stem Boulder > Buttermilk Stem Area > Buttermilks Main",3.1,,Send,,Boulder,,,
-2025-01-18,"Big Boy",V7,"",https://www.mountainproject.com/route/106000003/x,1,"Area 51 > New Joe's > Joe's Valley",2.9,,Send,,Boulder,,,
-2025-01-04,"Pope's Prow",V6,"",https://www.mountainproject.com/route/105908245/x,1,"Mandala/Pope's Prow Boulder > Buttermilks Main > Buttermilk Country",3.9,,Send,,Boulder,,,
-2025-01-04,"Dirty Harry",V6+,"",https://www.mountainproject.com/route/107491514/x,1,"The Hulk > Right Fork > Joe's Valley",3.5,,Send,,Boulder,,,
-2025-01-04,"Scooby Snacks",V6,"",https://www.mountainproject.com/route/108348422/x,1,"Dairy Canyon > Right Fork > Joe's Valley",2.4,,Send,,Boulder,,,
-2025-01-04,"Great White",V6,"",https://www.mountainproject.com/route/110100932/x,1,"Man Size > Right Fork > Joe's Valley",3.7,,Send,,Boulder,,,
-2024-12-28,"Cryptic Magician",V7,"",https://www.mountainproject.com/route/107507084/x,1,"Cryptic Boulder > The Dark Side > Flagstaff",3.5,,Flash,,Boulder,,,
-2024-12-28,"Dark Side of the Moon",V5,"",https://www.mountainproject.com/route/109614827/x,1,"Nerf Wall > Damn Boulders > Left Fork",3.8,,Flash,,Boulder,,,
-2024-12-28,"Hobo Far Left",V6-,"",https://www.mountainproject.com/route/118685605/x,1,"Hobo Cave > Flagstaff > Boulder",2.8,,Send,,Boulder,,,
-2024-12-21,"Cow Bell",V8,"",https://www.mountainproject.com/route/107923634/x,1,"Dairy Canyon > Right Fork > Joe's Valley",2.9,,Attempt,,Boulder,,,
-2024-12-21,"Runt",V6-7,"",https://www.mountainproject.com/route/106016243/x,1,"The Small One > Right Fork > Joe's Valley",1.9,,Send,,Boulder,,,
-2024-12-14,"Rheinstor",V6,"",https://www.mountainproject.com/route/106331192/x,1,"Shadow Play Boulder > Sixty Foot Woman/Shadow Play Area > East Rim Area",2.5,,Send,,Boulder,,,
-2024-12-14,"Molly Dyno",V4-5,"",https://www.mountainproject.com/route/106617419/x,1,"Molly Area > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",3,,Send,,Boulder,,,
-2024-11-30,"Checkerboard",V8,"",https://www.mountainproject.com/route/106129151/x,1,"The Checkerboard Boulder > Checkerboard Area > Buttermilk Country",4,,Send,,Boulder,,,
-2024-11-30,"Jug Start to Acid Wash Right",V7,"",https://www.mountainproject.com/route/107408757/x,1,"Acid Wash Cave > Slow Dance/Gleaner Area > Happy Boulders",3,,Send,,Boulder,,,
-2024-11-30,"Scary Monsters",V6,"",https://www.mountainproject.com/route/105880771/x,1,"Big Joe > Left Fork > Joe's Valley",3.5,,Attempt,,Boulder,,,
-2024-11-30,"Curmudgeon",V6,"",https://www.mountainproject.com/route/106841062/x,1,"Cloud Shadow > Flagstaff > Boulder",2.7,,Send,,Boulder,,,
-2024-11-23,"Dyno Time Low",V6-7,"",https://www.mountainproject.com/route/107487473/x,1,"Man Size > Right Fork > Joe's Valley",3.1,,Send,,Boulder,,,
-2024-11-23,"WORK is a Four Letter Word",V6,"",https://www.mountainproject.com/route/107541948/x,1,"Work Wall > Frontierland > West Rim Area",2.5,,Send,,Boulder,,,
-2024-11-23,"Pencil Dick",V5,"",https://www.mountainproject.com/route/106642837/x,1,"Prozac Nation Boulder > Prozac Nation Bluffs > Sad Boulders",2,,Flash,,Boulder,,,
-2024-11-16,"Bob's Bulge",V6+,"",https://www.mountainproject.com/route/105749228/x,1,"Cloud Shadow > Flagstaff > Boulder",2.9,,Attempt,,Boulder,,,
-2024-11-16,"From the East",V7-,"",https://www.mountainproject.com/route/108771372/x,1,"Buoux Area > Right Fork > Joe's Valley",2.6,,Send,,Boulder,,,
-2024-11-16,"The Coaster",V7-,"",https://www.mountainproject.com/route/107923836/x,1,"Dairy Canyon > Right Fork > Joe's Valley",3.1,,Attempt,,Boulder,,,
-2024-11-16,"They Call Him Jordan",V8,"",https://www.mountainproject.com/route/105880474/x,1,"Right Sign Area > Left Fork > Joe's Valley",3.6,,Send,,Boulder,,,
-2024-11-09,"Planet of the Apes",V7,"",https://www.mountainproject.com/route/106318953/x,1,"Chip and Dale > New Joe's > Joe's Valley",3.8,,Send,,Boulder,,,
-2024-11-09,"Face Full of Brian",V8,"",https://www.mountainproject.com/route/105752539/x,1,"A-7 Boulder > Satellite Boulders > North",2.7,,Send,,Boulder,,,
-2024-11-09,"French Press",V6,"",https://www.mountainproject.com/route/106554779/x,1,"Misery Cave > Misery Area > Sad Boulders",3.6,,Attempt,,Boulder,,,
-2024-11-09,"Hobo Center Left  Direct",V7,"",https://www.mountainproject.com/route/118774436/x,1,"Hobo Cave > Flagstaff > Boulder",2.6,,Attempt,,Boulder,,,
-2024-11-02,"Boysize",V7,"",https://www.mountainproject.com/route/106016230/x,1,"Boy Size (Provo Area) > Right Fork > Joe's Valley",2.7,,Send,,Boulder,,,
-2024-11-02,"Glow Worm",V6,"",https://www.mountainproject.com/route/108100319/x,1,"The Sandbox > Left Fork > Joe's Valley",2.4,,Send,,Boulder,,,
-2024-10-26,"Change of Heart",V6,"",https://www.mountainproject.com/route/106352593/x,1,"Drifter/Smoking Boulder > Buttermilks Main > Buttermilk Country",3.7,,Attempt,,Boulder,,,
-2024-10-26,"Shadow of Death",V5,"",https://www.mountainproject.com/route/106744594/x,1,"Right Sign Area > Left Fork > Joe's Valley",3,,Send,,Boulder,,,
-2024-10-26,"Chips",V7,"",https://www.mountainproject.com/route/106318958/x,1,"Chip and Dale > New Joe's > Joe's Valley",3.5,,Send,,Boulder,,,
-2024-10-19,"Special Boy",5.11c,"",https://www.mountainproject.com/route/106584667/x,1,"Purgatory > Sore Heel Hollow > (PMRP) Pendergrass-Murray Recreational Preserve",3,,Lead,Redpoint,Sport,,,
-2024-10-19,"Barking Dogmas",5.11+,"",https://www.mountainproject.com/route/110430004/x,1,"Monastery > (MFRP) Miller Fork Recreational Preserve > Red River Gorge",3.3,,Lead,Redpoint,Sport,,,
-2024-10-19,"Courage and Enlightenment",5.11d,"",https://www.mountainproject.com/route/106296529/x,1,"06. Surreal Estate > The Bank > Shelf Road",2.4,,Lead,Fell/Hung,Sport,,,
-2024-10-19,"Chicken Boy",5.11b/c,"",https://www.mountainproject.com/route/106925383/x,1,"Solar Collector > Coal Bank Hollow > (PMRP) Pendergrass-Murray Recreational Preserve",2.3,,Lead,Redpoint,Sport,,,
-2024-10-19,"Freeform",5.12a,"",https://www.mountainproject.com/route/105752917/x,1,"Free Form Wall > Sand Gulch > Shelf Road",3.9,,Lead,Redpoint,Sport,,,
-2024-10-19,"First Overhang Sit",V6+,"",https://www.mountainproject.com/route/122947005/x,1,"First Overhang > Flagstaff > Boulder",3.2,,Send,,Boulder,,,
-2024-10-19,"Gin and Juice",V5,"",https://www.mountainproject.com/route/107514874/x,1,"HOH Overhang > The Dark Side > Flagstaff",2.2,,Send,,Boulder,,,
-2024-10-19,"Captain Hook",V5,"",https://www.mountainproject.com/route/107009331/x,1,"Captain Hook Alcove > Hand to Hand Combat Area > West Rim Area",2.9,,Send,,Boulder,,,
-2024-10-19,"Flyboy",V6,"",https://www.mountainproject.com/route/106050280/x,1,"Stained Glass/Flyboy Area > Buttermilks Main > Buttermilk Country",3.1,,Send,,Boulder,,,
-2024-10-12,"Golden Brown",5.12a,"",https://www.mountainproject.com/route/107941265/x,1,"The Bright Side > Coal Bank Hollow > (PMRP) Pendergrass-Murray Recreational Preserve",3.1,,Lead,Redpoint,Sport,,,
-2024-10-12,"Holier than Thou",5.11d,"",https://www.mountainproject.com/route/117634470/x,1,"B-Hole Wall > Hole in the Wall > (BRRP) Bald Rock Recreational Preserve",3.1,,Lead,Redpoint,Sport,,,
-2024-10-12,"Breakfast at Koops",5.11d,"",https://www.mountainproject.com/route/110969006/x,1,"Fruit Wall > (MFRP) Miller Fork Recreational Preserve > Red River Gorge",3.7,,Lead,Redpoint,Sport,,,
-2024-10-12,"Mothership Connected",V6,"",https://www.mountainproject.com/route/107491869/x,1,"Ice Caves > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",2.7,,Send,,Boulder,,,
-2024-10-12,"Walrus",V5,"",https://www.mountainproject.com/route/106777315/x,1,"UMWA Boulder > Right Fork > Joe's Valley",3.1,,Send,,Boulder,,,
-2024-10-05,"Germ Free Adolescence",V5,"",https://www.mountainproject.com/route/105993200/x,1,"Germ Free Boulder > West World > Eldorado Canyon Bouldering",3.9,,Send,,Boulder,,,
-2024-10-05,"Another Eigner in Paradise",V7,"",https://www.mountainproject.com/route/123184872/x,1,"Backhanded Compliment > Lefthand Canyon > Boulder",3.2,,Send,,Boulder,,,
-2024-10-05,"Eric Varney Direct",V5,"",https://www.mountainproject.com/route/105749266/x,1,"Red Wall > Flagstaff > Boulder",3.2,,Send,,Boulder,,,
-2024-09-28,"Serengeti",V5,"",https://www.mountainproject.com/route/106052564/x,1,"Serengeti Boulder > Serengeti Area > Happy Boulders",3.3,,Send,,Boulder,,,
-2024-09-28,"Dark Continent",V7,"",https://www.mountainproject.com/route/106590670/x,1,"8 Mile Area > Left Fork > Joe's Valley",3.1,,Attempt,,Boulder,,,
-2024-09-28,"Beer Belly aka Beached Whale?",V6,"",https://www.mountainproject.com/route/105749254/x,1,"Beer Barrel Boulder > Flagstaff > Boulder",2.5,,Send,,Boulder,,,
-2024-09-28,"Poricini or Portabello",V6-7,"",https://www.mountainproject.com/route/107937852/x,1,"Man Size > Right Fork > Joe's Valley",2.5,,Send,,Boulder,,,
-2024-09-21,"Horan Face",V6,"",https://www.mountainproject.com/route/106159050/x,1,"The Gill Boulder > Eldorado Canyon Bouldering > Eldorado Canyon State Park",3.5,,Attempt,,Boulder,,,
-2024-09-21,"Low Tide",V6,"",https://www.mountainproject.com/route/105880763/x,1,"Riverside Boulders > Left Fork > Joe's Valley",3.8,,Flash,,Boulder,,,
-2024-09-21,"My Fingers In Your Brain",V4,"",https://www.mountainproject.com/route/106617389/x,1,"Grindrite Boulder > Tom Peter's Slab Area > Happy Boulders",2.8,,Flash,,Boulder,,,
-2024-09-14,"Groundwater",V5,"",https://www.mountainproject.com/route/106093061/x,1,"More Water, Less Power Boulder > Central Happiness Area > Happy Boulders",2.3,,Send,,Boulder,,,
-2024-09-14,"Alex Patterson",V5,"",https://www.mountainproject.com/route/107045732/x,1,"Sabres of Paradise > West Rim Area > Happy Boulders",2.5,,Flash,,Boulder,,,
-2024-09-14,"Solitaire",V8,"",https://www.mountainproject.com/route/108447780/x,1,"Solitaire Boulder > Buttermilk Country > Bishop Area",3.8,,Send,,Boulder,,,
-2024-09-14,"Kill by Numbers",V5,"",https://www.mountainproject.com/route/107185361/x,1,"Mine Cart Area > Left Fork > Joe's Valley",3.7,,Send,,Boulder,,,
-2024-09-07,"Proppa Dyno",V5,"",https://www.mountainproject.com/route/107942088/x,1,"The Perimeter > Right Fork > Joe's Valley",3.5,,Attempt,,Boulder,,,
-2024-09-07,"Double Delicious",V6,"",https://www.mountainproject.com/route/108132379/x,1,"Man Size > Right Fork > Joe's Valley",2.8,,Send,,Boulder,,,
-2024-05-25,"Standard Bulge",V5-6,"",https://www.mountainproject.com/route/106526938/x,1,"Castle Rock > Boulder Canyon > Boulder",3.5,,Flash,,Boulder,,,
-2024-05-25,"Griffith Direct",V5,"",https://www.mountainproject.com/route/110209466/x,1,"Red Wall > Flagstaff > Boulder",2.2,,Flash,,Boulder,,,
-2024-05-18,"Stand Up",V7,"",https://www.mountainproject.com/route/105880694/x,1,"Area 51 > New Joe's > Joe's Valley",3,,Send,,Boulder,,,
-2024-05-18,"Leary/Bard Arete",V5,"",https://www.mountainproject.com/route/106351951/x,1,"Corner Boulders > Buttermilks Main > Buttermilk Country",3.8,,Attempt,,Boulder,,,
-2024-05-11,"Shark Bait",V6,"",https://www.mountainproject.com/route/117912039/x,1,"Man Size > Right Fork > Joe's Valley",3.1,,Send,,Boulder,,,
-2024-05-11,"Unnamed v7",V7,"",https://www.mountainproject.com/route/107585946/x,1,"Lower Smoking Boulder > Buttermilks Main > Buttermilk Country",2.5,,Send,,Boulder,,,
-2024-05-11,"Drone Militia",V6,"",https://www.mountainproject.com/route/106656303/x,1,"Lidija / Pollen Grain Boulder > Pollen Grains / Lidija Boulders > Buttermilk Country",3.9,,Send,,Boulder,,,
-2024-05-11,"Vibrant",V5 PG13,"",https://www.mountainproject.com/route/107990608/x,1,"Water Rock > Eldorado Canyon Bouldering > Eldorado Canyon State Park",3,,Send,,Boulder,,,
-2024-04-13,"Take or Break",5.11c,"",https://www.mountainproject.com/route/117628634/x,1,"A-Hole Wall > Hole in the Wall > (BRRP) Bald Rock Recreational Preserve",2.4,,Lead,Onsight,Sport,,,
-2024-04-13,"Fedspeak",5.11c,"",https://www.mountainproject.com/route/201673545/x,1,"3 - FOMC Wall > The Fed > (CRP) Cliffview Recreational Preserve",3.3,,Lead,Redpoint,Sport,,,
-2024-04-13,"Underwhelming",5.11-,"",https://www.mountainproject.com/route/119938645/x,1,"The Unlode > (BRRP) Bald Rock Recreational Preserve > Red River Gorge",2.4,,Lead,Onsight,Sport,,,
-2024-04-13,"For Your Health",5.11a,"",https://www.mountainproject.com/route/108206728/x,1,"Chocolate Factory > (BRRP) Bald Rock Recreational Preserve > Red River Gorge",2.2,,Lead,Redpoint,Sport,,,
-2024-04-13,"Lucy in the Sky (extension to Strawberry Fields)",5.11b,"",https://www.mountainproject.com/route/116650059/x,1,"Fruit Wall > (MFRP) Miller Fork Recreational Preserve > Red River Gorge",3,,Lead,Redpoint,Sport,,,
-2024-04-13,"Cook the Patty",V6,"",https://www.mountainproject.com/route/107924870/x,1,"Dairy Canyon > Right Fork > Joe's Valley",3.4,,Attempt,,Boulder,,,
-2024-04-13,"Mowgli",V5,"",https://www.mountainproject.com/route/110269837/x,1,"Self Service > New Joe's > Joe's Valley",2.6,,Flash,,Boulder,,,
-2024-03-30,"The French Connection",V6,"",https://www.mountainproject.com/route/107898134/x,1,"Maximilien Buttress > Hall of Mirrors Area > West Rim Area",3.6,,Send,,Boulder,,,
-2024-03-30,"Groundhog Day",V5,"",https://www.mountainproject.com/route/112475862/x,1,"Zero Boulder > Jesus Chrysler Area > Happy Boulders",2.4,,Send,,Boulder,,,
-2024-03-30,"Fire in the Hole",V6,"",https://www.mountainproject.com/route/107177358/x,1,"Riverside Boulders > Left Fork > Joe's Valley",2,,Send,,Boulder,,,
-2024-03-30,"Parasol",V5+,"",https://www.mountainproject.com/route/105750292/x,1,"Terrain Boulders (aka Droegerland) > South > Flatirons",2.6,,Attempt,,Boulder,,,
-2024-03-02,"Iron Cross Traverse",V5,"",https://www.mountainproject.com/route/105761685/x,1,"Miscellaneous Valley > Flagstaff > Boulder",3.2,,Send,,Boulder,,,
-2024-03-02,"Lady Hips",V7,"",https://www.mountainproject.com/route/116503840/x,1,"Nerve Damage > New Joe's > Joe's Valley",3.4,,Send,,Boulder,,,
-2024-03-02,"High Life",V6,"",https://www.mountainproject.com/route/123965843/x,1,"HOH Overhang > The Dark Side > Flagstaff",2.4,,Attempt,,Boulder,,,
-2024-02-24,"George W",V4,"",https://www.mountainproject.com/route/111716730/x,1,"Man Size > Right Fork > Joe's Valley",2.3,,Send,,Boulder,,,
-2024-02-24,"Pilot Light",V6,"",https://www.mountainproject.com/route/108106124/x,1,"The Hulk > Right Fork > Joe's Valley",3.2,,Attempt,,Boulder,,,
-2024-02-17,"Sucker Punch",V5,"",https://www.mountainproject.com/route/106126697/x,1,"Fred Boulder > Savannah Area > Happy Boulders",2.8,,Send,,Boulder,,,
-2024-02-17,"Highbrow",V7-8 R,"",https://www.mountainproject.com/route/106068419/x,1,"Highbrow Area > Frontierland > West Rim Area",3.6,,Send,,Boulder,,,
-2024-02-17,"Cave Man",V4,"",https://www.mountainproject.com/route/106402464/x,1,"Warm-Up Area > Right Fork > Joe's Valley",2.8,,Send,,Boulder,,,
-2024-02-17,"The Fang",V4,"",https://www.mountainproject.com/route/106731640/x,1,"The Bird Cage Boulder > Sad Parrot Area > Sad Boulders",3.5,,Send,,Boulder,,,
-2024-01-27,"All You Sinners",V6,"",https://www.mountainproject.com/route/108123273/x,1,"The Hulk > Right Fork > Joe's Valley",3,,Send,,Boulder,,,
-2024-01-27,"The Wind Below",V7,"",https://www.mountainproject.com/route/106396745/x,1,"Power Line Area > Left Fork > Joe's Valley",4,,Send,,Boulder,,,
-2024-01-27,"You Spin Me Right Round (aka Twist of Fury)",V5,"",https://www.mountainproject.com/route/126028021/x,1,"World Cup Boulder > Left Fork > Joe's Valley",3.4,,Attempt,,Boulder,,,
-2024-01-27,"Gutshot",V5-,"",https://www.mountainproject.com/route/108409992/x,1,"Gunshot Area > Right Fork > Joe's Valley",2.7,,Flash,,Boulder,,,
-2024-01-20,"Popes Roof",V6-7,"",https://www.mountainproject.com/route/107043969/x,1,"Pope's Hat > Buttermilks Main > Buttermilk Country",3.1,,Attempt,,Boulder,,,
-2024-01-20,"Arch Drude (Left Start)",V5,"",https://www.mountainproject.com/route/108559707/x,1,"Arch Drude Boulder > Arch Drude Area > Druid Stones",3.9,,Flash,,Boulder,,,
-2024-01-13,"SDS to Northeast Reach (submitted as The Blunt Arete)",V4,"",https://www.mountainproject.com/route/111627950/x,1,"The Gill Boulder > Eldorado Canyon Bouldering > Eldorado Canyon State Park",2.8,,Flash,,Boulder,,,
-2024-01-13,"Junior's Achievement",V7-8,"",https://www.mountainproject.com/route/107919156/x,1,"Rowell Rock > Buttermilk Stem Area > Buttermilks Main",3.2,,Send,,Boulder,,,
-2024-01-13,"Mono E Mono",V4,"",https://www.mountainproject.com/route/106016223/x,1,"Boy Size (Provo Area) > Right Fork > Joe's Valley",2.6,,Send,,Boulder,,,
-2024-01-06,"Rug Rat",V5,"",https://www.mountainproject.com/route/106389082/x,1,"UMWA Boulder > Right Fork > Joe's Valley",3.6,,Send,,Boulder,,,
-2024-01-06,"Face Out",V5,"",https://www.mountainproject.com/route/105759450/x,1,"King Conquerer > Flagstaff > Boulder",3.4,,Send,,Boulder,,,
-2024-01-06,"The Crack Problem",V4,"",https://www.mountainproject.com/route/106669806/x,1,"Crack Boulder > Ice Caves, Outer Area > Sad Boulders",2.5,,Attempt,,Boulder,,,
-2024-01-06,"Golden Plates",V7-8,"",https://www.mountainproject.com/route/106402616/x,1,"Boy Size (Provo Area) > Right Fork > Joe's Valley",2.8,,Send,,Boulder,,,
-2023-12-30,"The Hungover Cure",V6,"",https://www.mountainproject.com/route/117382257/x,1,"Smitten Boulder > Eldorado Canyon Bouldering > Eldorado Canyon State Park",2.8,,Attempt,,Boulder,,,
-2023-12-30,"Battaglia's Bottom",V7,"",https://www.mountainproject.com/route/106055431/x,1,"Jim Hall Boulder > The Dark Side > Flagstaff",2.6,,Send,,Boulder,,,
-2023-12-30,"Nan Bread",V4,"",https://www.mountainproject.com/route/108637144/x,1,"The Loaf > Buttermilks Main > Buttermilk Country",3.1,,Flash,,Boulder,,,
-2023-12-30,"Hobo Center Left",V6,"",https://www.mountainproject.com/route/118774629/x,1,"Hobo Cave > Flagstaff > Boulder",2.6,,Send,,Boulder,,,
-2023-12-23,"The Beekeeper",V6 R,"",https://www.mountainproject.com/route/106408175/x,1,"Beekeeper Boulder > Pollen Grains / Lidija Boulders > Buttermilk Country",3.8,,Send,,Boulder,,,
-2023-12-23,"Froz",V7,"",https://www.mountainproject.com/route/108730377/x,1,"Safe Surfer Boulder > Split Melon Area > Happy Boulders",2.3,,Send,,Boulder,,,
-2023-12-23,"Heffer",V6,"",https://www.mountainproject.com/route/108147893/x,1,"Dairy Canyon > Right Fork > Joe's Valley",2.5,,Send,,Boulder,,,
-2023-12-23,"Altered-Acro",V5-6 PG13,"",https://www.mountainproject.com/route/106527385/x,1,"Castle Rock > Boulder Canyon > Boulder",2.8,,Flash,,Boulder,,,
-2023-12-16,"Shelter from the Storm",V6-,"",https://www.mountainproject.com/route/106501926/x,1,"Cave Boulder > Cave Area > Buttermilks Main",2.5,,Send,,Boulder,,,
-2023-12-16,"Vitruvian Man",V5,"",https://www.mountainproject.com/route/115452939/x,1,"Warm-Up Area > Right Fork > Joe's Valley",3.1,,Send,,Boulder,,,
-2023-12-16,"Whiskey, Beer and Spliff Hits for Breakfast",V4,"",https://www.mountainproject.com/route/106915496/x,1,"Rim Job Boulder > Kindergarten Area > Sad Boulders",3.6,,Attempt,,Boulder,,,
-2023-11-25,"SPAM",V6-7,"",https://www.mountainproject.com/route/106166526/x,1,"Area 51 > New Joe's > Joe's Valley",2.8,,Send,,Boulder,,,
-2023-11-25,"Valhalla",V6-7,"",https://www.mountainproject.com/route/108052410/x,1,"Incuts Overhang > The Dark Side > Flagstaff",3.2,,Send,,Boulder,,,
-2023-11-25,"Gotta Be Kidding Me",V5,"",https://www.mountainproject.com/route/106637341/x,1,"Hauck a Loogie Boulder > Ice Caves, Outer Area > Sad Boulders",2,,Flash,,Boulder,,,
-2023-11-25,"Saigon",V6,"",https://www.mountainproject.com/route/106022301/x,1,"Saigon Boulder > Buttermilks Main > Buttermilk Country",3.9,,Send,,Boulder,,,
-2023-11-18,"Mister Witty",V6 PG13,"",https://www.mountainproject.com/route/106126733/x,1,"Desert Skies/Morning Dove Area > West Rim Area > Happy Boulders",3.7,,Send,,Boulder,,,
-2023-11-18,"West Face Traverse",V5,"",https://www.mountainproject.com/route/105749260/x,1,"Beer Barrel Boulder > Flagstaff > Boulder",2.4,,Flash,,Boulder,,,
-2023-11-18,"The Dude",V4,"",https://www.mountainproject.com/route/109990075/x,1,"Nerve Damage > New Joe's > Joe's Valley",3.1,,Send,,Boulder,,,
-2023-11-11,"Unnamed (Brian's Finish)",V4,"",https://www.mountainproject.com/route/106130703/x,1,"Buttermilk Stem Boulder > Buttermilk Stem Area > Buttermilks Main",2.4,,Send,,Boulder,,,
-2023-11-11,"Phony Baloney",V5-,"",https://www.mountainproject.com/route/105999992/x,1,"Area 51 > New Joe's > Joe's Valley",2.3,,Flash,,Boulder,,,
-2023-11-11,"Water Hazard Right",V7+,"",https://www.mountainproject.com/route/112289839/x,1,"Ice Caves > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",2.4,,Send,,Boulder,,,
-2023-10-28,"Malignant",5.11a,"",https://www.mountainproject.com/route/110367048/x,1,"Serenity Point > (MFRP) Miller Fork Recreational Preserve > Red River Gorge",2.6,,Lead,Redpoint,Sport,,,
-2023-10-28,"South Park | 2454",5.11b,"",https://www.mountainproject.com/route/117942454/x,1,"South Park > (BRRP) Bald Rock Recreational Preserve > Red River Gorge",2.5,,Lead,Onsight,Sport,,,
-2023-10-28,"Churning in the Cheese",5.10d,"",https://www.mountainproject.com/route/106919060/x,1,"Heaven Wall > The North End > Shelf Road",3,,Lead,Redpoint,Sport,,,
-2023-10-28,"Hammer Time",5.11b,"",https://www.mountainproject.com/route/110356289/x,1,"Serenity Point > (MFRP) Miller Fork Recreational Preserve > Red River Gorge",3.6,,Lead,Redpoint,Sport,,,
-2023-10-28,"Flesh Tuxedo",5.11a,"",https://www.mountainproject.com/route/106161870/x,1,"01. Piggy Bank > The Bank > Shelf Road",3.1,,Lead,Redpoint,Sport,,,
-2023-10-28,"Every Color You Are",V6,"",https://www.mountainproject.com/route/106126755/x,1,"Desert Skies/Morning Dove Area > West Rim Area > Happy Boulders",3.7,,Attempt,,Boulder,,,
-2023-10-28,"Easy Grit",V5,"",https://www.mountainproject.com/route/106127021/x,1,"Hero  Roof Boulder > Iron Man Area > Buttermilks Main",2.5,,Send,,Boulder,,,
-2023-10-28,"Feels Like Grit",V7,"",https://www.mountainproject.com/route/105938571/x,1,"Riverside Boulders > Left Fork > Joe's Valley",3.1,,Send,,Boulder,,,
-2023-10-21,"Up For The Down Stoke",V4,"",https://www.mountainproject.com/route/106669842/x,1,"The Hot Pants Boulder > Ice Caves, Outer Area > Sad Boulders",1.9,,Flash,,Boulder,,,
-2023-10-21,"The Flake",V7,"",https://www.mountainproject.com/route/108604974/x,1,"Zen Flute Boulder > Dale's West > Dale's Camp",3.1,,Attempt,,Boulder,,,
-2023-10-21,"Just Right",V7,"",https://www.mountainproject.com/route/105753835/x,1,"The Capstan > Flagstaff > Boulder",3.3,,Attempt,,Boulder,,,
-2023-10-14,"The Great Escape",5.11c,"",https://www.mountainproject.com/route/105758497/x,1,"The Gym > Shelf Road > Canon City",2.6,,Lead,Fell/Hung,Sport,,,
-2023-10-14,"Lunch at the Y",5.11b/c,"",https://www.mountainproject.com/route/105762336/x,1,"Menses Prow > The Gallery > Shelf Road",3.1,,Lead,Redpoint,Sport,,,
-2023-10-14,"Shake Down",5.11a,"",https://www.mountainproject.com/route/111088883/x,1,"Cooper's Cove > (MFRP) Miller Fork Recreational Preserve > Red River Gorge",3,,Lead,Onsight,Sport,,,
-2023-10-14,"New Beginnings",V7,"",https://www.mountainproject.com/route/106841075/x,1,"Cloud Shadow > Flagstaff > Boulder",2.7,,Attempt,,Boulder,,,
-2023-10-14,"Stranger Than Friction",V6,"",https://www.mountainproject.com/route/115438242/x,1,"Cloud Shadow > Flagstaff > Boulder",3.4,,Flash,,Boulder,,,
-2023-10-14,"Acrobatic Overhang",V5,"",https://www.mountainproject.com/route/105759324/x,1,"Castle Rock > Boulder Canyon > Boulder",3.3,,Attempt,,Boulder,,,
-2023-10-14,"Full North Overhang Traverse",V6,"",https://www.mountainproject.com/route/113869059/x,1,"Road Sign Rock > Flagstaff > Boulder",2.8,,Flash,,Boulder,,,
-2023-10-07,"Porphyria",5.11a,"",https://www.mountainproject.com/route/110400270/x,1,"The Infirmary > (MFRP) Miller Fork Recreational Preserve > Red River Gorge",3,,Lead,Redpoint,Sport,,,
-2023-10-07,"Machine Gun Kelly",5.11c,"",https://www.mountainproject.com/route/108290662/x,1,"03. Machine Gun Kelly > The Bank > Shelf Road",2.9,,Lead,Redpoint,Sport,,,
-2023-10-07,"Chica Loca",5.11a,"",https://www.mountainproject.com/route/107873758/x,1,"The Bright Side > Coal Bank Hollow > (PMRP) Pendergrass-Murray Recreational Preserve",2.5,,Lead,Onsight,Sport,,,
-2023-10-07,"Midget Toss",5.11b/c,"",https://www.mountainproject.com/route/105754696/x,1,"B. Cactus Cliff Left (Muscle Beach & right) > Cactus Cliff > Shelf Road",2.5,,Lead,Fell/Hung,Sport,,,
-2023-10-07,"Nanotechnology",5.11b,"",https://www.mountainproject.com/route/111775561/x,1,"Bronaugh Wall > Sore Heel Hollow > (PMRP) Pendergrass-Murray Recreational Preserve",3.4,,Lead,Redpoint,Sport,,,
-2023-10-07,"Anatomy Act",V7,"",https://www.mountainproject.com/route/108386427/x,1,"Eden Boulder > Eden > Left Fork",2.7,,Send,,Boulder,,,
-2023-10-07,"Pandemic",V7,"",https://www.mountainproject.com/route/111829231/x,1,"The Flu > Right Fork > Joe's Valley",3.6,,Send,,Boulder,,,
-2023-10-07,"Cocktail Sauce",V8,"",https://www.mountainproject.com/route/108527916/x,1,"Buttocks/Smooth Shrimp Boulder > Buttermilks Main > Buttermilk Country",2.4,,Send,,Boulder,,,
-2023-10-07,"Rawhide",V6,"",https://www.mountainproject.com/route/117780409/x,1,"The Flu > Right Fork > Joe's Valley",2.9,,Send,,Boulder,,,
-2023-09-09,"Sun in My Eye Traverse",V6,"",https://www.mountainproject.com/route/106722352/x,1,"Area 51 > New Joe's > Joe's Valley",2.6,,Send,,Boulder,,,
-2023-09-09,"Spruce",V5,"",https://www.mountainproject.com/route/109018771/x,1,"Oil Pump Area > Right Fork > Joe's Valley",3.5,,Flash,,Boulder,,,
-2023-09-02,"Better Than Starbucks",V6,"",https://www.mountainproject.com/route/107866250/x,1,"Warm-Up Area > Right Fork > Joe's Valley",3,,Send,,Boulder,,,
-2023-09-02,"North Arete",V6,"",https://www.mountainproject.com/route/109545687/x,1,"Area 51 > New Joe's > Joe's Valley",2.9,,Attempt,,Boulder,,,
-2023-09-02,"Frosted Flakes",V5,"",https://www.mountainproject.com/route/105880487/x,1,"The Hulk > Right Fork > Joe's Valley",3.5,,Send,,Boulder,,,
-2023-09-02,"Molly",V5,"",https://www.mountainproject.com/route/106094747/x,1,"Molly Area > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",3.4,,Send,,Boulder,,,
-2023-05-13,"Filla Void",V5,"",https://www.mountainproject.com/route/106318285/x,1,"Black and Tan > Right Fork > Joe's Valley",3.2,,Send,,Boulder,,,
-2023-05-13,"Cuban Roll",V3+,"",https://www.mountainproject.com/route/106568885/x,1,"Cuban Roll Boulder > Zeppelin Area > Dale's Camp",3.4,,Flash,,Boulder,,,
-2023-05-13,"Maxipad",V6,"",https://www.mountainproject.com/route/105904234/x,1,"Dark Canyon > Right Fork > Joe's Valley",3.8,,Attempt,,Boulder,,,
-2023-04-29,"Undermined",5.11a,"",https://www.mountainproject.com/route/125465722/x,1,"The Unlode > (BRRP) Bald Rock Recreational Preserve > Red River Gorge",2.8,,Lead,Redpoint,Sport,,,
-2023-04-29,"Leverage",5.10c,"",https://www.mountainproject.com/route/106765885/x,1,"06. Surreal Estate > The Bank > Shelf Road",2.5,,Lead,Redpoint,Sport,,,
-2023-04-29,"High Pockets",5.11a,"",https://www.mountainproject.com/route/106373223/x,1,"Contest Wall > Sand Gulch > Shelf Road",3.1,,Lead,Fell/Hung,Sport,,,
-2023-04-29,"Return to Balance",5.11a,"",https://www.mountainproject.com/route/106773969/x,1,"Slab City > Muir Valley > Red River Gorge",3.3,,Lead,Redpoint,Sport,,,
-2023-04-29,"The Gleaner",V6,"",https://www.mountainproject.com/route/106099405/x,1,"Gleaner Boulder > Slow Dance/Gleaner Area > Happy Boulders",3.2,,Attempt,,Boulder,,,
-2023-04-29,"Zero G",V5,"",https://www.mountainproject.com/route/105757135/x,1,"BBC Boulder > Satellite Boulders > North",2.6,,Send,,Boulder,,,
-2023-04-22,"Creeping Death",V3-,"",https://www.mountainproject.com/route/119201129/x,1,"Creep Boulder > The Dark Side > Flagstaff",1.6,,Flash,,Boulder,,,
-2023-04-22,"Battaglia's Backside",V4-5,"",https://www.mountainproject.com/route/106055426/x,1,"Jim Hall Boulder > The Dark Side > Flagstaff",2,,Send,,Boulder,,,
-2023-04-22,"War Drum",V4,"",https://www.mountainproject.com/route/106052578/x,1,"Serengeti Boulder > Serengeti Area > Happy Boulders",2,,Attempt,,Boulder,,,
-2023-04-15,"Strength in Numbers (Original SIN)",V5,"",https://www.mountainproject.com/route/106068943/x,1,"Strength in Numbers > Strength in Numbers Area > Sad Boulders",3.9,,Attempt,,Boulder,,,
-2023-04-15,"Shorty Pie",V3,"",https://www.mountainproject.com/route/107942071/x,1,"Warm-Up Area > Right Fork > Joe's Valley",2,,Send,,Boulder,,,
-2023-04-08,"The Kraken",V4 R,"",https://www.mountainproject.com/route/108172499/x,1,"Raiden Area > Left Fork > Joe's Valley",3.6,,Attempt,,Boulder,,,
-2023-04-08,"Cryptic Grips",V5+,"",https://www.mountainproject.com/route/108252913/x,1,"Cryptic Boulder > The Dark Side > Flagstaff",2.4,,Send,,Boulder,,,
-2023-04-08,"Jaws",V6,"",https://www.mountainproject.com/route/110101058/x,1,"Man Size > Right Fork > Joe's Valley",2.2,,Send,,Boulder,,,
-2023-04-01,"The Black Face",V3,"",https://www.mountainproject.com/route/106995971/x,1,"The Perimeter > Right Fork > Joe's Valley",1.6,,Send,,Boulder,,,
-2023-04-01,"Erotic Terrorist",V5-6,"",https://www.mountainproject.com/route/106322799/x,1,"Ice Caves > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",2.6,,Attempt,,Boulder,,,
-2023-04-01,"Shit",V4,"",https://www.mountainproject.com/route/107937786/x,1,"Riverside Boulders > Left Fork > Joe's Valley",2.1,,Attempt,,Boulder,,,
-2023-04-01,"Atari",V6 R,"",https://www.mountainproject.com/route/106044386/x,1,"Atari Area > East Rim Area > Happy Boulders",3.8,,Send,,Boulder,,,
-2023-03-25,"Comfort of Home",V3,"",https://www.mountainproject.com/route/106130495/x,1,"More Water, Less Power Boulder > Central Happiness Area > Happy Boulders",2.5,,Send,,Boulder,,,
-2023-03-25,"Anti-Hero",V5,"",https://www.mountainproject.com/route/106617219/x,1,"Death Star Cave > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",3.3,,Attempt,,Boulder,,,
-2023-03-25,"Owl Feet",V5,"",https://www.mountainproject.com/route/112224029/x,1,"Dairy Canyon > Right Fork > Joe's Valley",2.9,,Attempt,,Boulder,,,
-2023-03-25,"Nightmare on Elm Street",V4,"",https://www.mountainproject.com/route/107183661/x,1,"Boy Size (Provo Area) > Right Fork > Joe's Valley",2,,Flash,,Boulder,,,
-2023-03-18,"Nerf or Nothing",V4,"",https://www.mountainproject.com/route/109614667/x,1,"Nerf Wall > Damn Boulders > Left Fork",2.8,,Send,,Boulder,,,
-2023-03-18,"Wills Of Fire",V6,"",https://www.mountainproject.com/route/105880494/x,1,"Right Sign Area > Left Fork > Joe's Valley",3.9,,Attempt,,Boulder,,,
-2023-03-18,"Problem E",V3,"",https://www.mountainproject.com/route/106277539/x,1,"Birthday Boulders > Buttermilks Main > Buttermilk Country",2.5,,Send,,Boulder,,,
-2023-03-18,"Feels Like Grit Lite/Right",V6,"",https://www.mountainproject.com/route/114102950/x,1,"Riverside Boulders > Left Fork > Joe's Valley",2.7,,Send,,Boulder,,,
-2023-03-11,"Epidemic",V5,"",https://www.mountainproject.com/route/117780402/x,1,"The Flu > Right Fork > Joe's Valley",2,,Send,,Boulder,,,
-2023-03-11,"Wavy Gravy Direct",V3,"",https://www.mountainproject.com/route/106086167/x,1,"Wavy Gravy Boulder > Wavy Gravy Area > Happy Boulders",2.8,,Flash,,Boulder,,,
-2023-03-11,"Self Service",V4,"",https://www.mountainproject.com/route/106016652/x,1,"Self Service > New Joe's > Joe's Valley",3.4,,Flash,,Boulder,,,
-2023-03-11,"Wills Arete",V5,"",https://www.mountainproject.com/route/106337264/x,1,"Desert Skies/Morning Dove Area > West Rim Area > Happy Boulders",3,,Attempt,,Boulder,,,
-2023-02-25,"Vortex",V6,"",https://www.mountainproject.com/route/109012987/x,1,"Dairy Canyon > Right Fork > Joe's Valley",2.7,,Attempt,,Boulder,,,
-2023-02-25,"Tim's Rash",V4,"",https://www.mountainproject.com/route/107517008/x,1,"Thighmaster > Right Fork > Joe's Valley",2.1,,Send,,Boulder,,,
-2023-02-18,"Southeast Face",V5-,"",https://www.mountainproject.com/route/107270078/x,1,"Pebble Boulder > Flagstaff > Boulder",1.9,,Send,,Boulder,,,
-2023-02-18,"Blue Eyed",V3-4,"",https://www.mountainproject.com/route/107183726/x,1,"Black and Tan > Right Fork > Joe's Valley",2.7,,Send,,Boulder,,,
-2023-02-04,"The Consideration",V4,"",https://www.mountainproject.com/route/105754807/x,1,"Cloud Shadow > Flagstaff > Boulder",3.2,,Attempt,,Boulder,,,
-2023-02-04,"Pinch Bulge Sit Down",V4+,"",https://www.mountainproject.com/route/105763221/x,1,"Upper Y Traverse > Flagstaff > Boulder",2.6,,Flash,,Boulder,,,
-2023-01-28,"Prostrate to the Higher Mind",V5-,"",https://www.mountainproject.com/route/106123695/x,1,"Thunder Wall Boulder > Thunder Wall Area > Druid Stones",2.9,,Send,,Boulder,,,
-2023-01-28,"Sidepull Problem",V5,"",https://www.mountainproject.com/route/107045626/x,1,"Hand to Hand Combat Wall > Hand to Hand Combat Area > West Rim Area",2.6,,Attempt,,Boulder,,,
-2023-01-21,"Skye Dance",V6,"",https://www.mountainproject.com/route/106079071/x,1,"Skye Stone > Skye Stone Area > Druid Stones",3.8,,Send,,Boulder,,,
-2023-01-21,"Re-Entry Burn",V6,"",https://www.mountainproject.com/route/105757495/x,1,"BBC Boulder > Satellite Boulders > North",2.2,,Flash,,Boulder,,,
-2023-01-21,"Gazelle",V5,"",https://www.mountainproject.com/route/112432529/x,1,"Lidija / Pollen Grain Boulder > Pollen Grains / Lidija Boulders > Buttermilk Country",2.8,,Send,,Boulder,,,
-2023-01-21,"Wax or Wane",V4,"",https://www.mountainproject.com/route/109614683/x,1,"Nerf Wall > Damn Boulders > Left Fork",3.5,,Send,,Boulder,,,
-2023-01-14,"Wimberries",V4,"",https://www.mountainproject.com/route/107024502/x,1,"Tut Boulder > Buttermilks Main > Buttermilk Country",2.9,,Send,,Boulder,,,
-2023-01-14,"Mothership Connection",V4,"",https://www.mountainproject.com/route/106340978/x,1,"Ice Caves > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",3.3,,Send,,Boulder,,,
-2023-01-14,"The Knobs",V5,"",https://www.mountainproject.com/route/107552546/x,1,"Drifter/Smoking Boulder > Buttermilks Main > Buttermilk Country",3.1,,Send,,Boulder,,,
-2022-12-31,"Suspended in Silence",V5-6 R,"",https://www.mountainproject.com/route/106645675/x,1,"Lidija / Pollen Grain Boulder > Pollen Grains / Lidija Boulders > Buttermilk Country",3.8,,Send,,Boulder,,,
-2022-12-31,"The Girlfriend Traverse",V4,"",https://www.mountainproject.com/route/105751453/x,1,"Girlfriend Boulder > Satellite Boulders > North",1.8,,Flash,,Boulder,,,
-2022-12-03,"French Trumpeter",V6,"",https://www.mountainproject.com/route/109083559/x,1,"First Overhang > Flagstaff > Boulder",3.6,,Send,,Boulder,,,
-2022-12-03,"Raiden",V6+,"",https://www.mountainproject.com/route/108682613/x,1,"Raiden Area > Left Fork > Joe's Valley",3.6,,Send,,Boulder,,,
-2022-11-26,"The Wave",V3,"",https://www.mountainproject.com/route/107185331/x,1,"Mine Cart Area > Left Fork > Joe's Valley",2.8,,Attempt,,Boulder,,,
-2022-11-26,"Wee Man",V3,"",https://www.mountainproject.com/route/114075044/x,1,"The Perimeter > Right Fork > Joe's Valley",2.3,,Flash,,Boulder,,,
-2022-11-26,"Creeping Backwards",V6,"",https://www.mountainproject.com/route/121356603/x,1,"Creep Boulder > The Dark Side > Flagstaff",2.3,,Send,,Boulder,,,
-2022-10-29,"Sun in My Eyes",V4,"",https://www.mountainproject.com/route/106307450/x,1,"Area 51 > New Joe's > Joe's Valley",2.1,,Send,,Boulder,,,
-2022-10-29,"Feel Happy",V3,"",https://www.mountainproject.com/route/107068390/x,1,"The Closet > New Joe's > Joe's Valley",2.6,,Send,,Boulder,,,
-2022-10-29,"Crystal Mantel",V3,"",https://www.mountainproject.com/route/105761424/x,1,"Pebble Boulder > Flagstaff > Boulder",2.8,,Send,,Boulder,,,
-2022-10-22,"Kredulf",V5,"",https://www.mountainproject.com/route/106079179/x,1,"Thunder Wall Boulder > Thunder Wall Area > Druid Stones",3.7,,Send,,Boulder,,,
-2022-10-22,"Everest (aka Sagarmatha)",V5,"",https://www.mountainproject.com/route/125141442/x,1,"8 Mile Area > Left Fork > Joe's Valley",3.7,,Attempt,,Boulder,,,
-2022-10-22,"Flesh-Lite",V6,"",https://www.mountainproject.com/route/106408159/x,1,"BBC Boulder > Satellite Boulders > North",3.2,,Send,,Boulder,,,
-2022-10-22,"Cue ball",V5,"",https://www.mountainproject.com/route/107183685/x,1,"Boy Size (Provo Area) > Right Fork > Joe's Valley",2.2,,Flash,,Boulder,,,
-2022-10-08,"The Flying Zebra",V4,"",https://www.mountainproject.com/route/107006182/x,1,"Serengeti Boulder > Serengeti Area > Happy Boulders",3.4,,Send,,Boulder,,,
-2022-10-08,"Scrawny Variation/Traverse",V6,"",https://www.mountainproject.com/route/120414872/x,1,"Man Size > Right Fork > Joe's Valley",2.5,,Send,,Boulder,,,
-2022-10-08,"Perfect Jeans",V4,"",https://www.mountainproject.com/route/123835995/x,1,"The Closet > New Joe's > Joe's Valley",2.8,,Flash,,Boulder,,,
-2022-10-01,"Pimper's Paradise",V4,"",https://www.mountainproject.com/route/107187807/x,1,"No Substance > Right Fork > Joe's Valley",3,,Send,,Boulder,,,
-2022-10-01,"The Corridor Problem",V4,"",https://www.mountainproject.com/route/106149504/x,1,"Cloud Shadow > Flagstaff > Boulder",2.5,,Send,,Boulder,,,
-2022-10-01,"Cave Problem",V4,"",https://www.mountainproject.com/route/105936107/x,1,"Grandpa Peabody Boulder > Peabody Boulders > Buttermilks Main",2.6,,Attempt,,Boulder,,,
-2022-09-24,"Highball/Mini-Cliff Standard",V3-,"",https://www.mountainproject.com/route/107112204/x,1,"The Freight Train Boulder > Eldorado Canyon Bouldering > Eldorado Canyon State Park",2.9,,Flash,,Boulder,,,
-2022-09-24,"Big Cheesy",V5,"",https://www.mountainproject.com/route/108983014/x,1,"Raiden Area > Left Fork > Joe's Valley",2.8,,Send,,Boulder,,,
-2022-09-24,"Pig Dog",V6,"",https://www.mountainproject.com/route/107882614/x,1,"Center Ring Wall > East Draw > Eldorado Canyon Bouldering",3.5,,Send,,Boulder,,,
-2022-09-10,"Beekeeping for Profit & Pleasure",V4,"",https://www.mountainproject.com/route/106408152/x,1,"Beekeeper Boulder > Pollen Grains / Lidija Boulders > Buttermilk Country",2.9,,Send,,Boulder,,,
-2022-09-10,"Direct Route",V3,"",https://www.mountainproject.com/route/105762042/x,1,"The Flagstaff Amphitheatre > Flagstaff > Boulder",3,,Send,,Boulder,,,
-2022-09-10,"Smoothie",V5,"",https://www.mountainproject.com/route/106389072/x,1,"UMWA Boulder > Right Fork > Joe's Valley",2.7,,Send,,Boulder,,,
-2022-09-10,"Horan's Highball",V4-5 R,"",https://www.mountainproject.com/route/107989520/x,1,"Water Rock > Eldorado Canyon Bouldering > Eldorado Canyon State Park",3.7,,Attempt,,Boulder,,,
-2022-09-03,"Deeper Cuts",V4,"",https://www.mountainproject.com/route/107520188/x,1,"Incuts Overhang > The Dark Side > Flagstaff",2.7,,Flash,,Boulder,,,
-2022-09-03,"Birthday Skyline",V3,"",https://www.mountainproject.com/route/106277573/x,1,"Birthday Boulders > Buttermilks Main > Buttermilk Country",2.7,,Send,,Boulder,,,
-2022-09-03,"Action Figure",V6,"",https://www.mountainproject.com/route/106068458/x,1,"Action Figure Cave > Action Figure Area > East Rim Area",2.8,,Attempt,,Boulder,,,
-2022-05-28,"Fig Fart",V5-,"",https://www.mountainproject.com/route/109550838/x,1,"Area 51 > New Joe's > Joe's Valley",1.9,,Send,,Boulder,,,
-2022-05-28,"Grommit",V4,"",https://www.mountainproject.com/route/106381955/x,1,"Get Carter Boulder > Buttermilk Country > Bishop Area",3.7,,Send,,Boulder,,,
-2022-05-07,"Cloud Shadow Traverse",V4+,"",https://www.mountainproject.com/route/105749216/x,1,"Cloud Shadow > Flagstaff > Boulder",3.3,,Send,,Boulder,,,
-2022-05-07,"Tradesque",V4,"",https://www.mountainproject.com/route/105938576/x,1,"Buoux Area > Right Fork > Joe's Valley",2.6,,Send,,Boulder,,,
-2022-05-07,"Unknown Arete",V4,"",https://www.mountainproject.com/route/121639608/x,1,"Mine Cart Area > Left Fork > Joe's Valley",2.5,,Attempt,,Boulder,,,
-2022-04-30,"The Rising",V4,"",https://www.mountainproject.com/route/106027098/x,1,"The Loaf > Buttermilks Main > Buttermilk Country",3.1,,Send,,Boulder,,,
-2022-04-30,"Ketron Classic",V4,"",https://www.mountainproject.com/route/106054139/x,1,"Savannah Boulder > Savannah Area > Happy Boulders",3.6,,Flash,,Boulder,,,
-2022-04-23,"Gatorade",V5,"",https://www.mountainproject.com/route/107934884/x,1,"Tang Boulder > New Joe's > Joe's Valley",3.2,,Send,,Boulder,,,
-2022-04-23,"Bobcat in the Kiparoo",V4,"",https://www.mountainproject.com/route/107503043/x,1,"Big Joe > Left Fork > Joe's Valley",3,,Send,,Boulder,,,
-2022-04-23,"Sun Spot Right",V4,"",https://www.mountainproject.com/route/106669605/x,1,"Sun Spot Boulder > Pow Pow Area > Sad Boulders",2.1,,Send,,Boulder,,,
-2022-04-23,"My Heart Grew Wings Under Desert Skies",V4 PG13,"",https://www.mountainproject.com/route/106054889/x,1,"Desert Skies/Morning Dove Area > West Rim Area > Happy Boulders",3.4,,Send,,Boulder,,,
-2022-03-26,"Hauck A Loogie - Sit Start",V5,"",https://www.mountainproject.com/route/106637372/x,1,"Hauck a Loogie Boulder > Ice Caves, Outer Area > Sad Boulders",2.6,,Send,,Boulder,,,
-2022-03-26,"Pint Size",V3,"",https://www.mountainproject.com/route/111656564/x,1,"The Small One > Right Fork > Joe's Valley",2,,Send,,Boulder,,,
-2022-03-26,"Right Side",V5,"",https://www.mountainproject.com/route/105749269/x,1,"Red Wall > Flagstaff > Boulder",3,,Send,,Boulder,,,
-2022-03-26,"The Long Traverse aka The Monkey Traverse",V4,"",https://www.mountainproject.com/route/105761538/x,1,"Monkey Traverse > Flagstaff > Boulder",3.5,,Send,,Boulder,,,
-2022-03-05,"East Side Story",V3,"",https://www.mountainproject.com/route/108367743/x,1,"Stained Glass/Flyboy Area > Buttermilks Main > Buttermilk Country",3.8,,Send,,Boulder,,,
-2022-03-05,"Savannah",V4,"",https://www.mountainproject.com/route/111894972/x,1,"Savannah Boulder > Savannah Area > Happy Boulders",2,,Send,,Boulder,,,
-2022-03-05,"Bachar Problem Left",V5+,"",https://www.mountainproject.com/route/106965059/x,1,"Bachar Boulder > Buttermilks Main > Buttermilk Country",3.1,,Send,,Boulder,,,
-2022-03-05,"Crescent Moon",V2,"",https://www.mountainproject.com/route/111860665/x,1,"UMWA Boulder > Right Fork > Joe's Valley",3.3,,Send,,Boulder,,,
-2022-02-26,"Near Beers",V5,"",https://www.mountainproject.com/route/107338152/x,1,"Heat Wall > Eden > Left Fork",2.6,,Attempt,,Boulder,,,
-2022-02-26,"Original Grapple",V4-,"",https://www.mountainproject.com/route/105751345/x,1,"BBC Boulder > Satellite Boulders > North",3.2,,Flash,,Boulder,,,
-2022-02-19,"Kobra Khan",V4,"",https://www.mountainproject.com/route/113748359/x,1,"Halloween Town > Left Fork > Joe's Valley",4,,Send,,Boulder,,,
-2022-02-19,"Sandy Cheeks",V4,"",https://www.mountainproject.com/route/118853741/x,1,"Bypass Boulder > The Wash Boulders > New Joe's",3.5,,Attempt,,Boulder,,,
-2022-02-19,"Green Hornet",V4,"",https://www.mountainproject.com/route/106737211/x,1,"Green Hornet Boulder > Dale's West > Dale's Camp",3.9,,Send,,Boulder,,,
-2022-02-12,"Bowling Pin",V4+,"",https://www.mountainproject.com/route/105936179/x,1,"Bowling Pin Boulder > Buttermilks Main > Buttermilk Country",3.6,,Send,,Boulder,,,
-2022-02-12,"Cowboy",V4,"",https://www.mountainproject.com/route/107938928/x,1,"Dairy Canyon > Right Fork > Joe's Valley",2,,Attempt,,Boulder,,,
-2022-02-12,"Crystal",V3,"",https://www.mountainproject.com/route/106642780/x,1,"Crystal Boulder > Prozac Nation Bluffs > Sad Boulders",2.6,,Send,,Boulder,,,
-2022-02-12,"Suspenders",V5,"",https://www.mountainproject.com/route/107203672/x,1,"Wave Boulder > Wave Boulder Area > Druid Stones",3.1,,Attempt,,Boulder,,,
-2022-01-29,"Son of Claudius Rufus",V5,"",https://www.mountainproject.com/route/107007903/x,1,"Safe Surfer Boulder > Split Melon Area > Happy Boulders",2.9,,Attempt,,Boulder,,,
-2022-01-29,"Gleaming the Tube",V2,"",https://www.mountainproject.com/route/120476709/x,1,"Cave Boulder > Cave Area > Buttermilks Main",3.1,,Attempt,,Boulder,,,
-2022-01-29,"Vulcan Crawl",V5,"",https://www.mountainproject.com/route/105988468/x,1,"Happy Boulder > Central Happiness Area > Happy Boulders",3,,Send,,Boulder,,,
-2022-01-29,"North Shelf Traverse",V2,"",https://www.mountainproject.com/route/105757819/x,1,"North Shelf Block > Mount Sanitas > Boulder",2.3,,Flash,,Boulder,,,
-2022-01-22,"Cave Route",V6,"",https://www.mountainproject.com/route/105936116/x,1,"Cave Boulder > Cave Area > Buttermilks Main",2.8,,Send,,Boulder,,,
-2022-01-22,"Thunder",V3,"",https://www.mountainproject.com/route/106079188/x,1,"Thunder Wall Boulder > Thunder Wall Area > Druid Stones",3.4,,Flash,,Boulder,,,
-2022-01-15,"Antaeus",V5,"",https://www.mountainproject.com/route/108123226/x,1,"The Hulk > Right Fork > Joe's Valley",3.2,,Send,,Boulder,,,
-2022-01-15,"Carnivore Hate Devil",V4,"",https://www.mountainproject.com/route/106331174/x,1,"Shadow Play Boulder > Sixty Foot Woman/Shadow Play Area > East Rim Area",2.3,,Send,,Boulder,,,
-2022-01-15,"Hook Line and Sinker",V5,"",https://www.mountainproject.com/route/107203666/x,1,"Wave Boulder > Wave Boulder Area > Druid Stones",3.1,,Send,,Boulder,,,
-2022-01-08,"Dyno",V4,"",https://www.mountainproject.com/route/105880660/x,1,"Man Size > Right Fork > Joe's Valley",2.8,,Flash,,Boulder,,,
-2022-01-08,"Unsolved Murder",V4,"",https://www.mountainproject.com/route/120538005/x,1,"Solarium Boulder > Central Happiness Area > Happy Boulders",2.1,,Send,,Boulder,,,
-2021-12-18,"Devastator",V4,"",https://www.mountainproject.com/route/108129240/x,1,"Man Size > Right Fork > Joe's Valley",2.5,,Send,,Boulder,,,
-2021-12-18,"Cryptic Right",V4,"",https://www.mountainproject.com/route/107909954/x,1,"Cryptic Boulder > The Dark Side > Flagstaff",3,,Send,,Boulder,,,
-2021-12-11,"West Overhang Sit Start",V3+,"",https://www.mountainproject.com/route/123868434/x,1,"Distant Dancer Pinnacle > Flagstaff > Boulder",3.6,,Send,,Boulder,,,
-2021-12-11,"Leaving Base Camp",V4,"",https://www.mountainproject.com/route/112282396/x,1,"Warm-Up Area > Right Fork > Joe's Valley",2.1,,Send,,Boulder,,,
-2021-12-11,"High Boulder Dihedral V2 sds",V2,"",https://www.mountainproject.com/route/113046989/x,1,"High Boulder > Flagstaff > Boulder",1.7,,Send,,Boulder,,,
-2021-12-11,"Tufa Land",V4+,"",https://www.mountainproject.com/route/114341819/x,1,"The Perimeter > Right Fork > Joe's Valley",2.4,,Send,,Boulder,,,
-2021-11-27,"Aerial Burial",V3,"",https://www.mountainproject.com/route/105759756/x,1,"Pratt's Rock aka Pratt's Overhang > Flagstaff > Boulder",3.3,,Send,,Boulder,,,
-2021-11-27,"Traverse Ramp",V4,"",https://www.mountainproject.com/route/105749208/x,1,"Cloud Shadow > Flagstaff > Boulder",2.1,,Send,,Boulder,,,
-2021-11-27,"Maximum Relaxum",V3,"",https://www.mountainproject.com/route/106617237/x,1,"Death Star Cave > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",2.9,,Send,,Boulder,,,
-2021-11-20,"Burn Out",V4,"",https://www.mountainproject.com/route/117287542/x,1,"Hobo Cave > Flagstaff > Boulder",2.7,,Send,,Boulder,,,
-2021-11-20,"Boulders Traverse",V2,"",https://www.mountainproject.com/route/108271037/x,1,"Fraggle Rocks > Flagstaff > Boulder",2.6,,Send,,Boulder,,,
-2021-10-30,"Throwing a Warbler",5.10a,"",https://www.mountainproject.com/route/202340193/x,1,"The Aviary > Lake District > (CFRP) Cave Fork Recreational Preserve",3.1,,Lead,Redpoint,Sport,,,
-2021-10-30,"Trundle",5.10a PG13,"",https://www.mountainproject.com/route/107106829/x,1,"06. Surreal Estate > The Bank > Shelf Road",1.1,,Lead,Redpoint,Sport,,,
-2021-10-30,"Counterfeit Currency",5.10,"",https://www.mountainproject.com/route/111639488/x,1,"Cash Wall > Shelf Road > Canon City",1.5,,Lead,Redpoint,Sport,,,
-2021-10-30,"Undeterred",5.9+,"",https://www.mountainproject.com/route/125325416/x,1,"The Unlode > (BRRP) Bald Rock Recreational Preserve > Red River Gorge",2.6,,Lead,Onsight,Sport,,,
-2021-10-30,"Pocket Problem",V3+,"",https://www.mountainproject.com/route/107045606/x,1,"Hand to Hand Combat Wall > Hand to Hand Combat Area > West Rim Area",2.2,,Send,,Boulder,,,
-2021-10-30,"Stand Up",V3,"",https://www.mountainproject.com/route/110109347/x,1,"Road Boulder > New Joe's > Joe's Valley",1.7,,Flash,,Boulder,,,
-2021-10-30,"Bad Genes",V3,"",https://www.mountainproject.com/route/106136234/x,1,"The Closet > New Joe's > Joe's Valley",2.9,,Send,,Boulder,,,
-2021-10-30,"The Comedian",V5 PG13,"",https://www.mountainproject.com/route/107538336/x,1,"Man Size > Right Fork > Joe's Valley",3.1,,Attempt,,Boulder,,,
-2021-10-23,"Soweto Boulder | 5538",V4,"",https://www.mountainproject.com/route/106055538/x,1,"Soweto Boulder > Serengeti Area > Happy Boulders",3.2,,Attempt,,Boulder,,,
-2021-10-23,"Eastern Priest",V4 R,"",https://www.mountainproject.com/route/111106740/x,1,"River Block > Eldorado Canyon Bouldering > Eldorado Canyon State Park",3.9,,Send,,Boulder,,,
-2021-10-23,"Stumble Pig",V2,"",https://www.mountainproject.com/route/113713053/x,1,"Area 51 > New Joe's > Joe's Valley",1.8,,Send,,Boulder,,,
-2021-10-23,"Powerade",V3,"",https://www.mountainproject.com/route/107934890/x,1,"Tang Boulder > New Joe's > Joe's Valley",2.4,,Send,,Boulder,,,
-2021-10-16,"World Shut Your Mouth",V2,"",https://www.mountainproject.com/route/106108543/x,1,"Molly Area > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",2.7,,Send,,Boulder,,,
-2021-10-16,"Better Than Coffee",V3,"",https://www.mountainproject.com/route/106402445/x,1,"Warm-Up Area > Right Fork > Joe's Valley",3,,Send,,Boulder,,,
-2021-10-16,"Indian Steps",V4-,"",https://www.mountainproject.com/route/114079896/x,1,"Eden II > Eden > Left Fork",3.2,,Send,,Boulder,,,
-2021-10-09,"Egypt",V3,"",https://www.mountainproject.com/route/120269220/x,1,"Tut Boulder > Buttermilks Main > Buttermilk Country",2.7,,Send,,Boulder,,,
-2021-10-09,"Beer Tumor Right",V4,"",https://www.mountainproject.com/route/106275488/x,1,"Headbangers Cave > Jesus Chrysler Area > Happy Boulders",2.7,,Send,,Boulder,,,
-2021-10-09,"Salsa Verde",V4,"",https://www.mountainproject.com/route/107933337/x,1,"Playtime is Over, Space Chubby, Salsa Verde, The Edge > New Joe's > Joe's Valley",3.1,,Send,,Boulder,,,
-2021-10-09,"East Easy Rider",V5,"",https://www.mountainproject.com/route/106126708/x,1,"Fred Boulder > Savannah Area > Happy Boulders",2.3,,Send,,Boulder,,,
-2021-09-25,"Infomercial",V1-2,"",https://www.mountainproject.com/route/107517100/x,1,"Thighmaster > Right Fork > Joe's Valley",1.7,,Send,,Boulder,,,
-2021-09-25,"Solarium",V4,"",https://www.mountainproject.com/route/105943524/x,1,"Solarium Boulder > Central Happiness Area > Happy Boulders",3.2,,Flash,,Boulder,,,
-2021-05-29,"Grindrite",V3,"",https://www.mountainproject.com/route/106273815/x,1,"Grindrite Boulder > Tom Peter's Slab Area > Happy Boulders",3,,Send,,Boulder,,,
-2021-05-29,"Prancing Cow Direct",V3+,"",https://www.mountainproject.com/route/107112424/x,1,"The Freight Train Boulder > Eldorado Canyon Bouldering > Eldorado Canyon State Park",2.3,,Attempt,,Boulder,,,
-2021-05-15,"Central Left",V1,"",https://www.mountainproject.com/route/106895188/x,1,"Classy Wall > Mount Sanitas > Boulder",2.5,,Send,,Boulder,,,
-2021-05-15,"UMWA Dyno",V3,"",https://www.mountainproject.com/route/106016419/x,1,"UMWA Boulder > Right Fork > Joe's Valley",2.4,,Send,,Boulder,,,
-2021-05-15,"What Where",V1,"",https://www.mountainproject.com/route/113713307/x,1,"Anarchy > New Joe's > Joe's Valley",1.7,,Attempt,,Boulder,,,
-2021-05-15,"Gill Direct",V4,"",https://www.mountainproject.com/route/106539346/x,1,"The Flagstaff Amphitheatre > Flagstaff > Boulder",3.4,,Send,,Boulder,,,
-2021-05-08,"Pig Nose",V3,"",https://www.mountainproject.com/route/107909134/x,1,"Center Ring Wall > East Draw > Eldorado Canyon Bouldering",2.6,,Send,,Boulder,,,
-2021-05-08,"Desperado Sit",V2,"",https://www.mountainproject.com/route/106389262/x,1,"The Closet > New Joe's > Joe's Valley",2.6,,Flash,,Boulder,,,
-2021-05-01,"Green Wall Essential",V2,"",https://www.mountainproject.com/route/105936142/x,1,"Green Wall Boulder > Buttermilks Main > Buttermilk Country",3.1,,Attempt,,Boulder,,,
-2021-05-01,"Eara Fuchin' Schmuckin'",V3,"",https://www.mountainproject.com/route/105750286/x,1,"Terrain Boulders (aka Droegerland) > South > Flatirons",2.7,,Send,,Boulder,,,
-2021-05-01,"Heel Hook lessons",V2,"",https://www.mountainproject.com/route/114255816/x,1,"Tutorial Rock > Flagstaff > Boulder",2.4,,Send,,Boulder,,,
-2021-04-24,"True Love",V2,"",https://www.mountainproject.com/route/107937805/x,1,"Riverside Boulders > Left Fork > Joe's Valley",2.1,,Send,,Boulder,,,
-2021-04-24,"Gettin' Warmer",V2,"",https://www.mountainproject.com/route/105881031/x,1,"Area 51 > New Joe's > Joe's Valley",2.4,,Send,,Boulder,,,
-2021-04-24,"Rail Problem",V3,"",https://www.mountainproject.com/route/105936169/x,1,"Roadside Boulder > Roadside Area > Buttermilks Main",2.5,,Attempt,,Boulder,,,
-2021-04-10,"Riding the Gravy Train",V1,"",https://www.mountainproject.com/route/109140312/x,1,"Central Joyless Area > Sad Boulders > Volcanic Tablelands (Happy/Sad Boulders)",1.7,,Flash,,Boulder,,,
-2021-04-10,"Undercling Problem",V3,"",https://www.mountainproject.com/route/105984756/x,1,"Milton Boulder > Eldorado Canyon Bouldering > Eldorado Canyon State Park",2.7,,Flash,,Boulder,,,
-2021-03-27,"Horn's Mudda Right",V1,"",https://www.mountainproject.com/route/119220756/x,1,"Ron's Keg > The Keg Boulders > Eldorado Canyon Bouldering",2.4,,Attempt,,Boulder,,,
-2021-03-27,"Hauck A Loogie",V2+,"",https://www.mountainproject.com/route/106637358/x,1,"Hauck a Loogie Boulder > Ice Caves, Outer Area > Sad Boulders",2.1,,Send,,Boulder,,,
-2021-03-27,"West Corner",V4,"",https://www.mountainproject.com/route/105969025/x,1,"Grandma Peabody Boulder > Peabody Boulders > Buttermilks Main",2.2,,Send,,Boulder,,,
-2021-03-27,"Eggman",V3,"",https://www.mountainproject.com/route/106672655/x,1,"The East Egg > The Musical Boulders (aka- Eldorado Canyon Trail Boulders ) > Eldorado Canyon Bouldering",3.4,,Send,,Boulder,,,
-2021-03-13,"An Art of Leisure",V2,"",https://www.mountainproject.com/route/106976668/x,1,"Back Walls > Action Figure Area > East Rim Area",2.4,,Send,,Boulder,,,
-2021-03-13,"Amphibian / Junkyard",V0+,"",https://www.mountainproject.com/route/106086670/x,1,"Slight Inducement Boulder > Slight Inducement Area > Happy Boulders",2.1,,Send,,Boulder,,,
+Date,Route,Rating,Notes,URL,Pitches,Location,Avg Stars,Your Stars,Style,Lead Style,Route Type,Your Rating,Length,Rating Code
+2026-12-21,Monkey Bar Direct,V8,,https://www.mountainproject.com/route/107378329/monkey-bar-direct,1,Nevada > Southern Nevada > Red Rock Boulders > Calico Basin Boulders > Kraft Boulders > East Cluster > Monkey Bar Boulder,3.4,,Send,,Boulder,,,20800
+2026-09-14,Schist Cave,V10,,https://www.mountainproject.com/route/116097132/schist-cave,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Tumwater Canyon > ** Bouldering in Tumwater Canyon > Swiftwater Boulders > Swiftwater Picnic Area > Schist Cave",3.2,,Send,,Boulder,,20,21000
+2026-08-22,Wrecker Anchor,V9,,https://www.mountainproject.com/route/108402432/wrecker-anchor,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > f. Wrecker Anchor,3.0,,Send,,Boulder,,12,20900
+2026-08-09,Notre Dame,V7,,https://www.mountainproject.com/route/119665086/notre-dame,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > British Boulder,3.3,,Send,,Boulder,,15,20700
+2026-07-13,Enchilada A La Carte,5.12a,,https://www.mountainproject.com/route/105878133/enchilada-a-la-carte,1,Oregon > Portland & The Gorge > Rat Cave,2.5,,Lead,Redpoint,Sport,,50,6600
+2026-06-20,Backdoor Ass Attack,V7,,https://www.mountainproject.com/route/105792635/backdoor-ass-attack,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > The Real Thing Boulder",3.3,,Send,,Boulder,,10,20700
+2026-05-31,Dolza,V10,,https://www.mountainproject.com/route/125662241/dolza,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > d. Stump Boulders > a. Stump Boulder,2.4,,Attempt,,Boulder,,,21000
+2026-05-31,Centipede,V7-8,,https://www.mountainproject.com/route/123157919/centipede,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > c. Triangle Boulders > b. Tim's Boulder,2.9,,Send,,Boulder,,10,20750
+2026-05-25,Angry Squirrel,V8-9,,https://www.mountainproject.com/route/108400099/angry-squirrel,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > b. Angry Squirrel Boulder,2.7,,Send,,Boulder,,25,20850
+2026-05-02,Pretty Hate Machine,V8,,https://www.mountainproject.com/route/108825735/pretty-hate-machine,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Pretty Boulders > Pretty Boulders, Main Area > Pretty Hate Machine Boulder",3.8,,Send,,Boulder,,,20800
+2026-04-20,Emperor's Lightning,V7,,https://www.mountainproject.com/route/110521647/emperors-lightning,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Mountain Home Road Boulders > Star Wars Boulders",3.4,,Send,,Boulder,,,20700
+2026-04-19,Busted,V7,,https://www.mountainproject.com/route/106413601/busted,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > Busted Boulder",3.6,,Send,,Boulder,,15,20700
+2026-03-28,Worst Case Scenario,V9 PG13,,https://www.mountainproject.com/route/106390943/worst-case-scenario,1,Utah > Central Utah > Joe's Valley > Left Fork > Right Sign Area,3.7,,Send,,Boulder,,15,20900
+2026-03-15,Red Meat Ma'am,V6,,https://www.mountainproject.com/route/108402420/red-meat-maam,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Bonzai Boulders > Sugar Cube,2.4,,Send,,Boulder,,8,20600
+2026-03-01,Honey Bear Hookah,V6+,,https://www.mountainproject.com/route/110409295/honey-bear-hookah,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > f. Wrecker Anchor,2.9,,Send,,Boulder,,,20610
+2025-12-01,Orange Top Blue Sky,V8,,https://www.mountainproject.com/route/106657510/orange-top-blue-sky,1,Nevada > Southern Nevada > Red Rock Boulders > Calico Basin Boulders > Kraft Boulders > East Cluster > Hot Tub Club,3.4,,Send,,Boulder,,30,20800
+2025-11-25,Hot Tub Club | 7188,V6,,https://www.mountainproject.com/route/107407188/hot-tub-club-7188,1,Nevada > Southern Nevada > Red Rock Boulders > Calico Basin Boulders > Kraft Boulders > East Cluster > Hot Tub Club,3.0,,Send,,Boulder,,,20600
+2025-10-20,Schist Cave Tour,V7,,https://www.mountainproject.com/route/112415383/schist-cave-tour,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Tumwater Canyon > ** Bouldering in Tumwater Canyon > Swiftwater Boulders > Swiftwater Picnic Area > Schist Cave",3.2,,Send,,Boulder,,25,20700
+2025-09-27,Angry Squirrel,V8-9,,https://www.mountainproject.com/route/108400099/angry-squirrel,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > b. Angry Squirrel Boulder,2.7,,Attempt,,Boulder,,25,20850
+2025-09-24,Higher Education,V7,,https://www.mountainproject.com/route/119701517/higher-education,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > c. Triangle Boulders > b. Tim's Boulder,3.5,,Send,,Boulder,,15,20700
+2023-10-07,Joe's Traverse,V8,,https://www.mountainproject.com/route/120372816/joes-traverse,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > The Real Thing Boulder",2.9,,Send,,Boulder,,20,20800
+2023-09-16,Count Chalkula,5.13b,,https://www.mountainproject.com/route/112130046/count-chalkula,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.7,,Lead,Fell/Hung,Sport,,60,8900
+2023-09-09,Joe's Traverse,V8,,https://www.mountainproject.com/route/120372816/joes-traverse,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > The Real Thing Boulder",2.9,,Attempt,,Boulder,,20,20800
+2023-07-02,The Wizard,V7,,https://www.mountainproject.com/route/111763606/the-wizard,1,Oregon > Central Oregon > Central Oregon Bouldering > Bend Area > The Depot,3.8,,Send,,Boulder,,20,20700
+2023-06-29,The Slot Problem,V4,,https://www.mountainproject.com/route/108184822/the-slot-problem,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Tin Man > Tin Man Boulder",2.6,,Send,,Boulder,,,20400
+2023-06-29,Tin Man Stand,V6,,https://www.mountainproject.com/route/108184838/tin-man-stand,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Tin Man > Tin Man Boulder",3.7,,Send,,Boulder,,,20600
+2023-06-27,The Hourglass,V6,,https://www.mountainproject.com/route/106582081/the-hourglass,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > The Sword/Underwear Rock > Hourglass Boulder",3.6,,Send,,Boulder,,15,20600
+2023-06-26,Taller,V6,,https://www.mountainproject.com/route/113685049/taller,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Straightaway Boulders > Taller Boulder",3.8,,Send,,Boulder,,,20600
+2023-06-25,Busted Stand,V6,,https://www.mountainproject.com/route/114340596/busted-stand,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > Busted Boulder",3.3,,Send,,Boulder,,,20600
+2023-06-25,Endless Summer,V6,,https://www.mountainproject.com/route/120106263/endless-summer,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > The Real Thing Boulder",2.9,,Send,,Boulder,,12,20600
+2023-06-17,Greed,V6,,https://www.mountainproject.com/route/123074816/greed,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Bonzai Boulders > Greed Boulder,2.3,,Send,,Boulder,,10,20600
+2023-06-14,Full Manson Family Reunion [L],5.13a,,https://www.mountainproject.com/route/124403498/full-manson-family-reunion-l,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,4.0,,Lead,Redpoint,Sport,,125,8600
+2023-06-10,Sutured by the Vampress,5.13a,,https://www.mountainproject.com/route/111744491/sutured-by-the-vampress,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.4,,Lead,Redpoint,Sport,,160,8600
+2023-05-31,Dracula,5.12a,,https://www.mountainproject.com/route/106010112/dracula,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.8,,Lead,Redpoint,Sport,,65,6600
+2023-05-24,Dracula,5.12a,,https://www.mountainproject.com/route/106010112/dracula,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.8,,Lead,Redpoint,Sport,,65,6600
+2023-05-24,Manson Family Reunion,5.12c,,https://www.mountainproject.com/route/106008367/manson-family-reunion,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,4.0,,Lead,Redpoint,Sport,,60,7200
+2023-05-21,Dracula,5.12a,,https://www.mountainproject.com/route/106010112/dracula,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.8,,Lead,Redpoint,Sport,,65,6600
+2023-05-20,Dracula,5.12a,,https://www.mountainproject.com/route/106010112/dracula,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.8,,Lead,Redpoint,Sport,,65,6600
+2023-05-20,Bloodline,5.12b,,https://www.mountainproject.com/route/105792518/bloodline,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.6,,Lead,Redpoint,Sport,,80,6900
+2023-05-14,Forged In The Flames,5.11d,,https://www.mountainproject.com/route/113631704/forged-in-the-flames,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,2.7,,Lead,Redpoint,Sport,,90,5500
+2023-05-09,Side Swipe,V4,,https://www.mountainproject.com/route/109284369/side-swipe,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Bonzai Boulders > Ledge Boulder,2.1,,Flash,,Boulder,,11,20400
+2023-05-09,Motorhead,V3,,https://www.mountainproject.com/route/105847906/motorhead,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Bonzai Boulders > Cracked Block,2.5,,Flash,,Boulder,,,20300
+2023-05-07,Panic Attack,5.12a,,https://www.mountainproject.com/route/105814539/panic-attack,1,Oregon > Central Oregon > Smith Rock > (l) Christian Brothers > Christian Brothers - East Side,3.0,,Lead,Redpoint,Sport,,60,6600
+2023-05-07,Ring of Fire,5.11d,,https://www.mountainproject.com/route/105789153/ring-of-fire,1,Oregon > Central Oregon > Smith Rock > (l) Christian Brothers > Christian Brothers - East Side,2.8,,Lead,Redpoint,Sport,,,5500
+2023-05-06,Hoik,V6,,https://www.mountainproject.com/route/108402425/hoik,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > d. Columbia Boulder,1.9,,Send,,Boulder,,6,20600
+2023-05-03,Ground Clearance,V3,,https://www.mountainproject.com/route/114478270/ground-clearance,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > a. Birthday Boulders > g. Traffic,1.9,,Flash,,Boulder,,10,20300
+2023-05-03,Flying Squirrel,V6,,https://www.mountainproject.com/route/108400090/flying-squirrel,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > b. Angry Squirrel Boulder,3.0,,Send,,Boulder,,15,20600
+2023-04-30,Pigeon,V3,,https://www.mountainproject.com/route/122692961/pigeon,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > b. Angry Squirrel Boulder,1.7,,Send,,Boulder,,10,20300
+2023-04-30,Optimus Prime,V3-,,https://www.mountainproject.com/route/111971808/optimus-prime,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > e. Yosemite Boulders > b. Yosemite Boulder,2.0,,Send,,Boulder,,10,20270
+2023-04-29,Gut Crunch,V5-,,https://www.mountainproject.com/route/107086865/gut-crunch,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Bonzai Boulders > Gut Crunch,2.7,,Send,,Boulder,,6,20470
+2023-04-29,Cause of Death,V6,,https://www.mountainproject.com/route/108400230/cause-of-death,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > a. Birthday Boulders > f. Jaws of Death,2.8,,Send,,Boulder,,12,20600
+2023-04-28,Ancestors Protect Me,V6,,https://www.mountainproject.com/route/120558474/ancestors-protect-me,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Egyptian Boulder,2.8,,Send,,Boulder,,,20600
+2023-04-25,Arrested Development,V4,,https://www.mountainproject.com/route/106337716/arrested-development,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > Busted Boulder",3.2,,Send,,Boulder,,15,20400
+2023-04-25,Lovage,V3,,https://www.mountainproject.com/route/108184643/lovage,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > Lovage Boulder",2.9,,,,Boulder,,15,20300
+2023-04-24,Ain't Nothing But a V Thang,V5,,https://www.mountainproject.com/route/120372835/aint-nothing-but-a-v-thang,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > The Real Thing Boulder",3.5,,Send,,Boulder,,14,20500
+2023-04-22,The Fridge Arete,V4-5,,https://www.mountainproject.com/route/105802958/the-fridge-arete,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > The Fridge",3.5,,Send,,Boulder,,15,20450
+2023-04-22,Toto,V4-,,https://www.mountainproject.com/route/107560813/toto,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > Toto Boulder",2.6,,Flash,,Boulder,,,20370
+2023-04-22,The Fridge Center,V4,,https://www.mountainproject.com/route/106182185/the-fridge-center,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > The Fridge",3.7,,Flash,,Boulder,,,20400
+2023-04-22,Cellar Door,V3,,https://www.mountainproject.com/route/107601803/cellar-door,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > The Fridge",2.5,,Send,,Boulder,,,20300
+2023-04-21,One Summer,V5,,https://www.mountainproject.com/route/106802690/one-summer,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > The Real Thing Boulder",2.8,,Send,,Boulder,,12,20500
+2023-04-21,Fiend it Like a Crack,V4,,https://www.mountainproject.com/route/107275430/fiend-it-like-a-crack,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > Busted Boulder",3.0,,Send,,Boulder,,,20400
+2023-04-21,The Real Thing,V4,,https://www.mountainproject.com/route/106288755/the-real-thing,1,"Washington > Central-East Cascades, Wenatchee, & Leavenworth > Leavenworth > Icicle Creek > ** Bouldering in Icicle Creek > Forestland Boulders > The Real Thing Boulder",3.6,,Send,,Boulder,,,20400
+2023-04-15,Legal System,V3,,https://www.mountainproject.com/route/110118434/legal-system,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Bonzai Boulders > Wave Boulder,2.4,,Send,,Boulder,,10,20300
+2023-04-15,Standard Overhang,V3,,https://www.mountainproject.com/route/107467020/standard-overhang,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > c. Triangle Boulders > d. Trail Boulder,3.1,,Send,,Boulder,,10,20300
+2023-04-15,Carver Classic,V4,,https://www.mountainproject.com/route/107076203/carver-classic,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > b. Columbia Boulders > c. Carver Classic,2.5,,Send,,Boulder,,6,20400
+2023-04-15,Standard Overhang Dyno,V5,,https://www.mountainproject.com/route/122697980/standard-overhang-dyno,1,Oregon > Portland & The Gorge > Carver > Carver Bouldering > Main Forest > c. Triangle Boulders > d. Trail Boulder,3.2,,Flash,,Boulder,,10,20500
+2023-03-11,John Galt Line,5.11b,,https://www.mountainproject.com/route/105820362/john-galt-line,1,Oregon > Central Oregon > Smith Rock > (i) The Fourth Horseman,3.0,,Lead,Redpoint,Sport,,90,4900
+2023-02-19,Frightlight [L],5.13a,,https://www.mountainproject.com/route/106228438/frightlight-l,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.5,,Lead,Fell/Hung,Sport,,65,8600
+2023-02-18,Bela Lugosi,5.12c,,https://www.mountainproject.com/route/106008373/bela-lugosi,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.9,,Lead,Redpoint,Sport,,65,7200
+2023-02-11,Bitenight [L],5.13a,,https://www.mountainproject.com/route/113926729/bitenight-l,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.6,,Lead,Redpoint,Sport,,,8600
+2023-02-04,Bad Omen,5.12,,https://www.mountainproject.com/route/105982469/bad-omen,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.9,,Lead,Redpoint,Sport,,65,7000
+2023-01-28,Oracle,5.12a,,https://www.mountainproject.com/route/111276056/oracle,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.5,,Lead,Redpoint,Sport,,95,6600
+2023-01-25,Firestorm,5.12c,,https://www.mountainproject.com/route/111165656/firestorm,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.0,,Lead,Redpoint,Sport,,60,7200
+2023-01-14,Heart of Darkness,5.12c,,https://www.mountainproject.com/route/111177722/heart-of-darkness,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.9,,Lead,Redpoint,Sport,,80,7200
+2022-11-19,Bolt From the Blue,5.12a,,https://www.mountainproject.com/route/106784951/bolt-from-the-blue,1,Oregon > Central Oregon > Smith Rock > (c) Shipwreck Wall > Shipwreck Wall - East Face,3.7,,Lead,Redpoint,Sport,,110,6600
+2022-11-06,Caffeine Free Finish,5.10d,,https://www.mountainproject.com/route/109243116/caffeine-free-finish,1,Oregon > Central Oregon > Smith Rock > (e) Western Ship - River Face,2.9,,Lead,Onsight,Sport,,,3500
+2022-11-05,Tuesday’s Gone,5.11a,,https://www.mountainproject.com/route/117940677/tuesdays-gone,1,Oregon > Central Oregon > Smith Rock > (v) Monument Area > (7) The Monument > The Monument Base Area,3.4,,Lead,Onsight,Sport,,90,4600
+2022-10-24,Hippie Core Drill Machine,5.12a,,https://www.mountainproject.com/route/117927620/hippie-core-drill-machine,1,Kentucky > Red River Gorge > (BRRP) Bald Rock Recreational Preserve > South Park,3.4,,Lead,Redpoint,Sport,,85,6600
+2022-10-23,One Side Makes You Taller,5.11a,,https://www.mountainproject.com/route/107379134/one-side-makes-you-taller,1,Kentucky > Red River Gorge > (BRRP) Bald Rock Recreational Preserve > Chocolate Factory,2.6,,Lead,Redpoint,Sport,,55,4600
+2022-10-22,South Park | 2454,5.11b,,https://www.mountainproject.com/route/117942454/south-park-2454,1,Kentucky > Red River Gorge > (BRRP) Bald Rock Recreational Preserve > South Park,2.5,,Lead,Redpoint,Sport,,50,4900
+2022-09-18,Zeus,V4,,https://www.mountainproject.com/route/119696922/zeus,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Greek Boulder,2.8,,Send,,Boulder,,12,20400
+2022-09-17,Khublia Khan,V3,,https://www.mountainproject.com/route/119740568/khublia-khan,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Mongolian Boulder,2.0,,Send,,Boulder,,5,20300
+2022-09-17,Trojan Horse,V3,,https://www.mountainproject.com/route/119665145/trojan-horse,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Persian Boulder,2.8,,Send,,Boulder,,15,20300
+2022-09-17,Mini Cooper,V3,,https://www.mountainproject.com/route/119608519/mini-cooper,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > British Boulder,2.5,,Send,,Boulder,,15,20300
+2022-09-09,Immortal For a Limited Time,5.12a,,https://www.mountainproject.com/route/123582913/immortal-for-a-limited-time,1,Oregon > Central Oregon > Smith Rock > (xx) The Zoo > The Cave,3.5,,Lead,Redpoint,Sport,,60,6600
+2022-09-05,Challenger,5.11c,,https://www.mountainproject.com/route/105873035/challenger,1,Oregon > Portland & The Gorge > Carver > Carver Cliff > Yellow Wall,2.8,,Lead,Redpoint,Sport,,35,5200
+2022-09-05,Angular Motion,5.12a,,https://www.mountainproject.com/route/105847889/angular-motion,1,Oregon > Portland & The Gorge > Carver > Carver Cliff > Yellow Wall,3.5,,Lead,Redpoint,Sport,,50,6600
+2022-08-28,Smerk,5.11a/b,,https://www.mountainproject.com/route/106457061/smerk,1,Oregon > Portland & The Gorge > Carver > Carver Cliff > Rockgarden Wall,3.0,,Lead,Redpoint,Sport,,55,4800
+2022-08-27,Exit...Stage Left,5.11a,,https://www.mountainproject.com/route/123582864/exitstage-left,1,Oregon > Central Oregon > Smith Rock > (xx) The Zoo > The Fourth Area,3.1,,Lead,Redpoint,Sport,,60,4600
+2022-08-27,The Humbling,5.11d,,https://www.mountainproject.com/route/106987004/the-humbling,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > {10} Mordor,3.2,,Lead,Redpoint,Sport,,60,5500
+2022-08-16,Communication Breakdown,5.11c,,https://www.mountainproject.com/route/121049697/communication-breakdown,1,Oregon > Portland & The Gorge > Rocky Butte > Wall of Shadows > Left Side,3.5,,Lead,Flash,Sport,,90,5200
+2022-08-14,China Side [L],5.11a,,https://www.mountainproject.com/route/110902221/china-side-l,1,Oregon > Mt. Hood National Forest > French's Dome,2.3,,Lead,Onsight,Sport,,65,4600
+2022-08-14,China Syndrome,5.11b,,https://www.mountainproject.com/route/105874654/china-syndrome,1,Oregon > Mt. Hood National Forest > French's Dome,3.0,,Lead,Redpoint,Sport,,60,4900
+2022-08-13,Mrs. Norris,5.11c,,https://www.mountainproject.com/route/106229599/mrs-norris,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > {10} Mordor,3.0,,Lead,Onsight,Sport,,70,5200
+2022-08-09,Trix Are For Kids,5.11d,,https://www.mountainproject.com/route/120920937/trix-are-for-kids,1,Oregon > Portland & The Gorge > Rocky Butte > Wall of Shadows > Left Side,3.4,,Lead,Pinkpoint,Trad,,70,5500
+2022-08-07,Grace,5.12b,,https://www.mountainproject.com/route/106350635/grace,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > {10} Mordor,3.1,,Lead,Redpoint,Sport,,65,6900
+2022-07-31,Vicious,5.11a,,https://www.mountainproject.com/route/107324388/vicious,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > (3) Snake Wall,2.7,,Lead,Redpoint,Sport,,70,4600
+2022-07-30,Chainmail,5.11b,,https://www.mountainproject.com/route/107135475/chainmail,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > (6) Shield Wall,3.4,,Lead,Redpoint,Sport,,40,4900
+2022-07-25,Hangover Helper,5.11a,,https://www.mountainproject.com/route/108273656/hangover-helper,1,Washington > Central-West Cascades & Seattle > North Bend & Vicinity > Exit 38 > Deception Crags > Substation,2.5,,Lead,Onsight,Sport,,45,4600
+2022-07-24,Winds of War,5.11a,,https://www.mountainproject.com/route/113921085/winds-of-war,1,Oregon > Portland & The Gorge > Madrone Wall > Hardscrabble Wall,2.5,,Lead,Redpoint,Sport,,40,4600
+2022-07-23,Kashmir [E],5.12a,,https://www.mountainproject.com/route/106008392/kashmir-e,1,Oregon > Portland & The Gorge > Broughton Bluff > Red Wall,3.6,,Lead,Redpoint,Sport,,100,6600
+2022-07-23,Hard Body,5.11c,,https://www.mountainproject.com/route/106009245/hard-body,1,Oregon > Portland & The Gorge > Broughton Bluff > Red Wall,2.7,,Lead,Redpoint,Sport,,50,5200
+2022-07-10,Critical Mass [E],5.11c,,https://www.mountainproject.com/route/105838042/critical-mass-e,1,Oregon > Portland & The Gorge > Broughton Bluff > Red Wall,3.0,,Lead,Flash,Sport,,80,5200
+2022-06-26,The Crumbling,5.12a,,https://www.mountainproject.com/route/107135553/the-crumbling,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > {10} Mordor,3.1,,Lead,Redpoint,Sport,,60,6600
+2022-06-25,House of Pain,5.11a,,https://www.mountainproject.com/route/106887491/house-of-pain,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > (2) Middle Earth,2.9,,Lead,Redpoint,Sport,,50,4600
+2022-06-22,Bloodsucker,5.11d,,https://www.mountainproject.com/route/107089296/bloodsucker,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,2.4,,Lead,Redpoint,Sport,,30,5500
+2022-06-21,Downtown Funky Stuff Malone,V4,,https://www.mountainproject.com/route/119753165/downtown-funky-stuff-malone,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Viking Boulder,2.7,,Send,,Boulder,,,20400
+2022-06-19,Grave Digger,5.11c,,https://www.mountainproject.com/route/116586709/grave-digger,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.6,,Lead,Redpoint,Sport,,100,5200
+2022-06-19,Vlad the Impaler [L],5.11c,,https://www.mountainproject.com/route/116595615/vlad-the-impaler-l,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.1,,Lead,Redpoint,Sport,,65,5200
+2022-06-18,Total Depravity,5.11c,,https://www.mountainproject.com/route/116727303/total-depravity,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,2.9,,Lead,Redpoint,Sport,,50,5200
+2022-06-12,Necromancer,5.11+,,https://www.mountainproject.com/route/111265361/necromancer,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.7,,Lead,Redpoint,Sport,,100,5300
+2022-06-11,The Wretched of the Earth,5.11d,,https://www.mountainproject.com/route/110541729/the-wretched-of-the-earth,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.0,,Lead,Redpoint,Sport,,70,5500
+2022-06-11,Wretched Love Affair [L],5.11c,,https://www.mountainproject.com/route/111183004/wretched-love-affair-l,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,2.5,,Lead,Redpoint,Sport,,70,5200
+2022-06-08,Well Digger [L],5.11b,,https://www.mountainproject.com/route/116587532/well-digger-l,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.4,,Lead,Redpoint,Sport,,100,4900
+2022-06-08,Well Hung,5.11a,,https://www.mountainproject.com/route/116586431/well-hung,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,2.2,,Lead,Onsight,Sport,,35,4600
+2022-06-07,Witching Hour,5.11a,,https://www.mountainproject.com/route/117045555/witching-hour,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,2.6,,Lead,Onsight,Sport,,80,4600
+2022-06-07,Tombraider,5.11b,,https://www.mountainproject.com/route/119825798/tombraider,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.1,,Lead,Onsight,Sport,,55,4900
+2022-06-06,Ecocide,5.11a,,https://www.mountainproject.com/route/111158613/ecocide,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.3,,Lead,Onsight,Sport,,60,4600
+2022-06-05,Blackened,5.11d,,https://www.mountainproject.com/route/105820868/blackened,1,Oregon > Central Oregon > Smith Rock > (m) Smith Rock Group > (2) Llama Wall,3.3,,Lead,Redpoint,Sport,,70,5500
+2022-06-05,Lightly Toasted,5.11b,,https://www.mountainproject.com/route/112040975/lightly-toasted,1,Oregon > Central Oregon > Smith Rock > (m) Smith Rock Group > (2) Llama Wall,3.2,,Lead,Onsight,Sport,,,4900
+2022-06-04,Bad Moon Rising,5.11a,,https://www.mountainproject.com/route/105803451/bad-moon-rising,1,Oregon > Central Oregon > Smith Rock > (q) Mesa Verde Wall,3.4,,Lead,Redpoint,Sport,,90,4600
+2022-06-01,Tofutti Cutie,5.11a,,https://www.mountainproject.com/route/110168778/tofutti-cutie,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > {10} Mordor,2.8,,Lead,Onsight,Sport,,95,4600
+2022-06-01,Getting Your Kicks,5.11a,,https://www.mountainproject.com/route/108344993/getting-your-kicks,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > {10} Mordor,2.7,,Lead,Onsight,Sport,,80,4600
+2022-06-01,Route 66,5.11c,,https://www.mountainproject.com/route/108273586/route-66,1,Washington > South-West & Tacoma > Columbia Gorge > Ozone > {10} Mordor,3.4,,Lead,Redpoint,Sport,,95,5200
+2022-05-30,Darkness Falls,5.11b,,https://www.mountainproject.com/route/116585652/darkness-falls,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.0,,Lead,Onsight,Sport,,30,4900
+2022-05-28,Natural Mystic [E],5.11b,,https://www.mountainproject.com/route/116579097/natural-mystic-e,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,2.9,,Lead,Onsight,Sport,,35,4900
+2022-05-28,Law of the Jungle,5.11c,,https://www.mountainproject.com/route/121544166/law-of-the-jungle,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.3,,Lead,Redpoint,Sport,,100,5200
+2022-05-27,Gorilla Love Affair,5.11a,,https://www.mountainproject.com/route/107776858/gorilla-love-affair,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,3.2,,Lead,Onsight,Sport,,,4600
+2022-05-27,Neuromancer [E],5.11a,,https://www.mountainproject.com/route/119008051/neuromancer-e,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,2.3,,Lead,Onsight,Sport,,25,4600
+2022-05-22,Kid Packed Minivan From Hell,5.10d,,https://www.mountainproject.com/route/105814581/kid-packed-minivan-from-hell,1,Oregon > Central Oregon > Smith Rock > (w) The Marsupials > Mud Pile,3.2,,Lead,Onsight,Sport,,80,3500
+2022-05-22,Pouches,5.11c,,https://www.mountainproject.com/route/106657784/pouches,1,Oregon > Central Oregon > Smith Rock > (w) The Marsupials > Brogan Spire > North Face,3.5,,Lead,Redpoint,Sport,,70,5200
+2022-05-21,Dracula,5.12a,,https://www.mountainproject.com/route/106010112/dracula,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,3.8,,Lead,Redpoint,Sport,,65,6600
+2022-05-11,Widowmaker,V5,,https://www.mountainproject.com/route/119655806/widowmaker,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Babylon Boulder,3.3,,Send,,Boulder,,15,20500
+2022-05-10,Ulfberht,V3,,https://www.mountainproject.com/route/119740764/ulfberht,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Viking Boulder,2.2,,Flash,,Boulder,,16,20300
+2022-05-07,Cool Ranch Flavor Extension,5.12a,,https://www.mountainproject.com/route/108891366/cool-ranch-flavor-extension,1,Oregon > Central Oregon > Smith Rock > (g) Morning Glory Wall,3.1,,Lead,Redpoint,Sport,,80,6600
+2022-05-07,Bolt From the Blue Start,5.11b,,https://www.mountainproject.com/route/115351773/bolt-from-the-blue-start,1,Oregon > Central Oregon > Smith Rock > (c) Shipwreck Wall > Shipwreck Wall - East Face,2.6,,Lead,Redpoint,Sport,,60,4900
+2022-05-06,Hanging Judge,5.11a,,https://www.mountainproject.com/route/116586057/hanging-judge,1,Oregon > Portland & The Gorge > Broughton Bluff > Bat Wall,2.7,,Lead,Redpoint,Sport,,45,4600
+2022-04-24,Woman In The Meadow,5.11a,,https://www.mountainproject.com/route/106404789/woman-in-the-meadow,1,Oregon > Central Oregon > Smith Rock > (yy) Basalt Rimrock > Northern Point > Left Side,3.3,,Lead,Redpoint,Sport,,35,4600
+2022-04-17,Toxic,5.11b,,https://www.mountainproject.com/route/105789298/toxic,1,Oregon > Central Oregon > Smith Rock > (d) Aggro Gully,3.6,,Lead,Redpoint,Sport,,50,4900
+2022-04-17,Blue Light Special,5.11b,,https://www.mountainproject.com/route/105789316/blue-light-special,1,Oregon > Central Oregon > Smith Rock > (c) Shipwreck Wall > Shipwreck Wall - East Face,3.0,,Lead,Flash,Sport,,,4900
+2022-04-17,More Sandy than Kevin,5.11a,,https://www.mountainproject.com/route/105790430/more-sandy-than-kevin,1,Oregon > Central Oregon > Smith Rock > (c) Shipwreck Wall > Shipwreck Wall - East Face,2.9,,Lead,Redpoint,Sport,,,4600
+2022-04-11,Cool Ranch Flavor,5.11b,,https://www.mountainproject.com/route/105820366/cool-ranch-flavor,1,Oregon > Central Oregon > Smith Rock > (g) Morning Glory Wall,2.5,,Lead,Redpoint,Sport,,80,4900
+2022-04-11,Blasphemy,5.11a,,https://www.mountainproject.com/route/105814533/blasphemy,1,Oregon > Central Oregon > Smith Rock > (l) Christian Brothers > Christian Brothers - East Side,3.0,,Lead,Onsight,Sport,,70,4600
+2022-04-11,Magic Light Start,5.11a,,https://www.mountainproject.com/route/110457319/magic-light-start,1,Oregon > Central Oregon > Smith Rock > (g) Morning Glory Wall,3.5,,Lead,Redpoint,Sport,,80,4600
+2022-04-07,American Nirvana,5.11c,,https://www.mountainproject.com/route/107841877/american-nirvana,1,Oregon > Central Oregon > Smith Rock > (m) Smith Rock Group > (2) Llama Wall,3.6,,Lead,Redpoint,Sport,,110,5200
+2022-03-30,The Struggle Within (Start),5.11a,,https://www.mountainproject.com/route/111761521/the-struggle-within-start,1,Oregon > Central Oregon > Smith Rock > (m) Smith Rock Group > (2) Llama Wall,3.0,,Lead,Onsight,Sport,,90,4600
+2022-03-26,Vomit Launch,5.11b,,https://www.mountainproject.com/route/105789348/vomit-launch,1,Oregon > Central Oregon > Smith Rock > (f) Cocaine Gully,3.8,,Lead,Redpoint,Sport,,,4900
+2022-01-30,Moondance,5.11c,,https://www.mountainproject.com/route/106143405/moondance,1,Oregon > Central Oregon > Smith Rock > (k) The Dihedrals,3.7,,Lead,Redpoint,Sport,,,5200
+2021-12-18,Zebra Direct,5.11a,,https://www.mountainproject.com/route/105817270/zebra-direct,1,Oregon > Central Oregon > Smith Rock > (g) Morning Glory Wall,2.4,,Lead,Redpoint,Sport,,80,4600
+2021-09-15,Fiery Furnace,V4,,https://www.mountainproject.com/route/119658868/fiery-furnace,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Babylon Boulder,2.8,,Flash,,Boulder,,15,20400
+2021-09-14,"Jay's Memorial Route, Rise Up",5.11-,,https://www.mountainproject.com/route/120745260/jays-memorial-route-rise-up,1,Oregon > Portland & The Gorge > Rocky Butte > Wall of Shadows > Left Side,3.3,,Lead,Redpoint,Sport,,70,4700
+2021-07-05,Aqueduct,V3,,https://www.mountainproject.com/route/119686303/aqueduct,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Roman Boulder,3.0,,Send,,Boulder,,18,20300
+2021-07-05,Gladiator,V3,,https://www.mountainproject.com/route/119686369/gladiator,1,Washington > South-West & Tacoma > Columbia Gorge > Empire Boulders > Roman Boulder,3.1,,Send,,Boulder,,18,20300
+2021-07-02,Entering Relativity,5.10d,,https://www.mountainproject.com/route/107283574/entering-relativity,1,Oregon > Central Oregon > Smith Rock > (m) Smith Rock Group > (2) Llama Wall,3.1,,Lead,Flash,Sport,,100,3500
+2021-06-27,Welcome to the Jungle,5.10d,,https://www.mountainproject.com/route/111524409/welcome-to-the-jungle,1,Oregon > Portland & The Gorge > Broughton Bluff > Jungle Cliff,2.3,,Lead,Onsight,Sport,,80,3500
