@@ -23,6 +23,7 @@
   --border: rgba(11,11,11,0.10);
   --wash: rgba(11,11,11,0.04);
   --series-1: #257de0;
+  --context: #b5b5b5;       /* comparison series (e.g. the national season curve) */
   --soft: #2370cd;          /* diverging pole: softer than grade */
   --stiff: #ec4647;         /* diverging pole: stiffer than grade */
   --mid: #c2c2c2;           /* diverging neutral (dot-visible gray) */
@@ -32,7 +33,7 @@
     color-scheme: dark;
     --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
     --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
-    --series-1: #338ced; --soft: #338ced; --stiff: #eb6263; --mid: #555555;
+    --series-1: #338ced; --context: #5e5e5e; --soft: #338ced; --stiff: #eb6263; --mid: #555555;
   }
 }
 :root[data-theme="dark"] .viz-root {
@@ -118,6 +119,13 @@ button[aria-pressed=true] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--t
 #mapWrap .leaflet-bar a { background: var(--surface-1); color: var(--text-primary); border-color: var(--border); }
 .legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
 .legend .bar { width: 160px; height: 8px; border-radius: 4px; }
+#seChart { width: 100%; height: 280px; display: block; }
+.leaflet-bar.map-back { font: 600 12px system-ui, -apple-system, sans-serif; color: #191919; background: #fff; padding: 6px 10px;
+  cursor: pointer; border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; }
+.leaflet-bar.map-back:hover { background: #f4f4f4; }
+.leaflet-bar.map-back[hidden] { display: none; }
+#seLegend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+#seLegend > span { margin-right: 10px; }
 
 .tooltip { position: fixed; pointer-events: none; z-index: 2000; background: var(--surface-1);
   border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px;
@@ -193,6 +201,24 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
   #table[data-tab=problems] :is(th, td):is(:nth-child(4), :nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10)),
   #table[data-tab=areas] :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6)) { display: none; }
 }
+/* sticky in-page section links (secnav.js) */
+.secnav { position: sticky; top: 0; z-index: 1100; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  background: var(--page); margin: 0 -28px 16px; padding: 8px 28px; border-bottom: 1px solid var(--border); }
+.secnav::-webkit-scrollbar { display: none; }
+.secnav a { flex: none; font-size: 13px; color: var(--text-secondary); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid transparent; }
+.secnav a:hover { color: var(--text-primary); }
+.secnav a[aria-current=true] { color: var(--text-primary); background: var(--wash); border-color: var(--border); font-weight: 600; }
+.secnav a[hidden] { display: none; }
+.card, .grid2, .tabs { scroll-margin-top: 56px; }
+.filters { position: relative; z-index: 1200; }  /* search suggestions drop over the sticky section bar */
+@media (max-width: 640px) { .secnav { margin: 0 -12px 12px; padding: 8px 12px; } }
+/* grade system toggle (grades.js) */
+.topnav .gradesys { margin-left: auto; display: inline-flex; gap: 2px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+.topnav .gradesys button { font: inherit; font-size: 12px; color: var(--text-secondary); background: none; border: 0; border-radius: 6px;
+  padding: 2px 8px; cursor: pointer; box-shadow: none; font-size: 16px; line-height: 1.2; opacity: 0.45; }
+.topnav .gradesys button:hover { opacity: 0.8; }
+.topnav .gradesys button[aria-pressed=true] { color: var(--text-primary); background: var(--wash); font-weight: 600; opacity: 1; }
 </style>
 </head>
 <body>
@@ -202,6 +228,7 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
     <a href="index.html" id="navBoulder">Bouldering</a>
     <a href="index.html?d=sport" id="navSport">Sport</a>
     <a href="insights.html" id="navInsights">Insights</a>
+    <span data-grade-toggle></span>
   </nav>
   <header>
     <div>
@@ -234,7 +261,9 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
     <span class="count" id="count"></span>
   </div>
 
-  <div class="grid2">
+  <nav class="secnav" id="secnav" aria-label="Sections on this page"></nav>
+
+  <div class="grid2" id="charts">
     <section class="card">
       <div class="card-head">
         <div><h2 id="scTitle">Softness by grade</h2><p class="cap" id="scCap"></p></div>
@@ -268,7 +297,16 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
     <div class="legend" id="legend3"></div>
   </section>
 
-  <div class="tabs">
+  <section class="card" id="seasonCard" hidden>
+    <h2 id="seTitle">When climbers send their hardest</h2>
+    <p class="cap" id="seCap"></p>
+    <svg id="seChart" role="img" aria-label="Season-high index by month for this area"></svg>
+    <div class="legend" id="seLegend"></div>
+    <p class="cap" id="seNote" style="margin-top:8px"></p>
+    <p class="cap"><a href="insights.html#season">How this is measured</a></p>
+  </section>
+
+  <div class="tabs" id="listTabs">
     <button id="tabProblems" aria-pressed="true">Problems</button>
     <button id="tabAreas" aria-pressed="false">Areas</button>
     <span class="sep"></span>
@@ -327,11 +365,20 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
     deviation, so routes with little data don't dominate. Lead ticks without a style count as sends. Tick data
     skews toward people who log ticks; treat any single route's estimate (± shown) as evidence, not a verdict.</p>
   </div>
+  <p class="note"><b>Grade systems.</b> The US / FR switch in the top bar shows grades as V-scale and YDS, or as
+    Fontainebleau and French sport grades, using the common conversion tables (V4 = 6B, V7 = 7A+, 5.11a = 6c,
+    5.12a = 7a+, 5.13b = 8a). Mountain Project's grades are converted for display only; the model and softness are
+    always worked out in V grades and YDS letters, so softness numbers and the bracketed numbers stay in those units.</p>
   <div class="tooltip" id="tip" role="tooltip"></div>
 </div>
 
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="insights_data.js"></script>
+<script src="season.js"></script>
+<script src="secnav.js"></script>
+<script src="grades.js"></script>
+<script src="regions.js"></script>
 <script>
   // ?d=sport loads the sport dataset; the same page and code serve both disciplines
   document.write('<script src="' + (new URLSearchParams(location.search).get("d") === "sport" ? "data_sport.js" : "data.js") + '"><\/script>');
@@ -361,20 +408,24 @@ const el = (tag, props = {}, ...kids) => {
 // ---------- helpers
 // sport grades are letter-grade units: 5.10a = 0, 5.11a = 4, 5.9 = -1 (model.parse_yds)
 const ydsName = (g) => { const r = Math.round(g); return r < 0 ? `5.${10 + r}` : `5.${10 + Math.floor(r / 4)}${"abcd"[r % 4]}`; };
-const gradeLabel = (g) => (SPORT ? ydsName(g) : g <= -1 ? "VB" : "V" + Math.round(g));
+// grade names follow the US / FR toggle in the top bar (grades.js); values stay in V grades / YDS letters
+const gradeLabel = (g) => Grades.name(g, SPORT);
+// the listed grade: MP's own text in US mode (keeps "V4-5", "5.11b/c"), else the French name of its value
+const fmtListed = (i) => (Grades.fr ? Grades.name(C.g[i], SPORT) : C.grade[i]);
 const MIN_VOTES = 3;
 const hasVotes = (i) => C.nv && C.nv[i] >= MIN_VOTES && C.vm[i] != null;
 const fmtVotes = (i) => (hasVotes(i) ? `${fmtModel(C.vm[i])} (${C.nv[i]})` : "–");
-const fmtModel = (m) => (SPORT ? ydsName(m) : m < -1.25 ? "< VB" : m < -0.5 ? "VB" : "V" + Math.max(0, m).toFixed(1));
+const fmtModel = (m) => (Grades.fr ? (!SPORT && m < -1.25 ? "< 3" : Grades.name(m, SPORT))
+  : SPORT ? ydsName(m) : m < -1.25 ? "< VB" : m < -0.5 ? "VB" : "V" + Math.max(0, m).toFixed(1));
 // "Climbs like" as words plus number: whole numbers are a typical problem of that grade ("climbs like V7.0" =
 // an average V7), so the words avoid the common reading of decimals as positions within a grade band.
 // Within +/-0.2 of typical (as displayed) = solid; +/-0.3 or more = soft / hard. Brackets: how far from a typical problem of that grade,
 // in grades (V) or letters (sport): "hard V7 (+0.3)".
 function fmtClimbsLike(m) {
   if (!SPORT && m < -0.75) return fmtModel(m);          // VB and below: no finer words
-  const n = Math.round(m), d = Math.round((m - n) * 10) / 10;   // decide the word on the number shown
+  // nearest named grade (V / YDS, or Font / French), and how far from a typical one of it, in V grades / letters
+  const [name, off] = Grades.nearest(m, SPORT), d = Math.round(off * 10) / 10;   // decide the word on the number shown
   const word = d <= -0.3 ? "soft" : d >= 0.3 ? "hard" : "solid";
-  const name = SPORT ? ydsName(n) : n <= -1 ? "VB" : `V${n}`;
   const num = `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}`;
   return `${word} ${name} (${num})`;
 }
@@ -464,6 +515,12 @@ function initControls() {
     $("gmax").append(el("option", { value: g, text: gradeLabel(g) }));
   }
   $("gmin").value = G_LO; $("gmax").value = G_HI;
+  // US / FR grade names: relabel the grade filters and redraw everything (values and filters are unchanged)
+  Grades.mountToggle(SPORT);
+  Grades.onchange = () => {
+    for (const id of ["gmin", "gmax"]) for (const o of $(id).options) o.textContent = gradeLabel(+o.value);
+    redrawAll();
+  };
   let t;
   initTypeahead();
   $("subarea").addEventListener("change", () => { if ($("subarea").value !== "") setScope(+$("subarea").value); });
@@ -566,7 +623,7 @@ function initTypeahead() {
     if (probs.length) {
       list.append(el("div", { class: "grp", text: nProbs > probs.length ? `${PROBLEMS_C} (top ${probs.length} of ${nProbs})` : "Problems" }));
       for (const p of probs)
-        add({ prob: p.i }, `${C.name[p.i]}  ${C.grade[p.i]}`, pathOf(C.node[p.i]).map((k) => NAME[k]).join(" › "),
+        add({ prob: p.i }, `${C.name[p.i]}  ${fmtListed(p.i)}`, pathOf(C.node[p.i]).map((k) => NAME[k]).join(" › "),
             `${C.n[p.i].toLocaleString()} climbers`);
     }
     if (!opts.length) list.append(el("div", { class: "empty", text: `No areas or ${PROBLEMS} match (with the current grade and climber filters).` }));
@@ -616,7 +673,75 @@ function update() {
   redrawAll();
 }
 
-function redrawAll() { buildRamp(); setTiles(); drawScatter(); drawMap(); drawForest(); drawLegends(); renderTable(); renderDetail(); }
+let SECNAV = null;
+function redrawAll() {
+  buildRamp(); setTiles(); drawScatter(); drawMap(); drawForest(); drawLegends(); renderTable(); renderDetail(); renderSeason();
+  if (!SECNAV) SECNAV = SectionNav($("secnav"), [["charts", "Charts & map"], ["detail", "Selected"], ["areasCard", "Areas"],
+    ["seasonCard", "Sending season"], ["listTabs", SPORT ? "Route list" : "Problem list"]]);
+  SECNAV.refresh();
+}
+
+// ---------- sending season for the area in view (bouldering; data from insights_data.js, chart from season.js)
+// Inside a destination (or one of its sub-areas): that destination's curve. Elsewhere in a state: the state's.
+// At the top: the whole region.
+const SEASON = ((window.INSIGHTS || {}).season || []);
+const SEASON_BY_NAME = new Map(SEASON.map((a) => [a.name, a]));
+const SEASON_ALL = SEASON.find((a) => a.kind === "all");
+function seasonFor(k) {
+  if (k < 0) return { place: SEASON_ALL && SEASON_ALL.name, cur: SEASON_ALL };
+  const path = pathOf(k);
+  for (const x of path.slice().reverse()) if (DEST_LABEL.has(x)) return { place: labelFull(x), cur: SEASON_BY_NAME.get(labelFull(x)), whole: x !== k };
+  const st = NAME[path[0]];
+  return { place: st, cur: SEASON_BY_NAME.get(st), whole: path.length > 1 };
+}
+function legendSw(color, text, kind) {
+  const sw = el("span", { class: "sw" });
+  if (kind === "line") Object.assign(sw.style, { height: "0", borderTop: `2px solid ${color}`, verticalAlign: "3px" });
+  else if (kind === "whisker") Object.assign(sw.style, { width: "2px", height: "12px", background: color, opacity: 0.55, margin: "0 10px 0 6px" });
+  else sw.style.background = color;
+  return el("span", {}, sw, document.createTextNode(text));
+}
+function showRowsTip(x, y, rows) {
+  const t = $("tip");
+  t.replaceChildren(...rows.map(([k, v, strong]) => el("div", { class: strong ? "v" : "muted", text: v ? `${k}: ${v}` : k })));
+  t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.min(x + 14, innerWidth - w - 8) + "px";
+  t.style.top = (y + 14 + h > innerHeight ? y - h - 10 : y + 14) + "px";
+}
+// Mouse: hover. Touch/pen: tap shows, tapping elsewhere hides (touch fires pointerleave as the finger lifts).
+let seasonTipOpen = false;
+function bindRowsTip(node, rows) {
+  node.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") showRowsTip(e.clientX, e.clientY, rows); });
+  node.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hideTip(); });
+  node.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    e.stopPropagation(); seasonTipOpen = true; showRowsTip(e.clientX, e.clientY, rows);
+  });
+}
+document.addEventListener("pointerdown", (e) => { if (seasonTipOpen && e.pointerType !== "mouse") { seasonTipOpen = false; hideTip(); } });
+function renderSeason() {
+  const card = $("seasonCard");
+  if (SPORT || !SEASON_ALL) { card.hidden = true; return; }
+  card.hidden = false;
+  const { place, cur, whole } = seasonFor(S.scope);
+  const svg = $("seChart");
+  $("seTitle").textContent = `When climbers send their hardest · ${place}`;
+  if (!cur || !cur.m.some(Boolean)) {
+    svg.style.display = "none"; $("seLegend").replaceChildren();
+    $("seCap").textContent = `Not enough logged sends yet to chart ${place}'s sending season: a month is shown only when it's known to within ±20%.`;
+    $("seNote").textContent = "";
+    return;
+  }
+  svg.style.display = "";
+  $("seCap").textContent = "How often climbers hit a season high (a send at or above everything else they sent within six months either side) "
+    + "in each month, compared with what their own activity that month predicts. Above 1×, people send harder than usual; below, it's mostly mileage."
+    + (whole ? ` Shown for all of ${place}.` : "");
+  SeasonChart.draw(svg, cur, SEASON_ALL, { css, bind: bindRowsTip });
+  $("seLegend").replaceChildren(legendSw(css("--series-1"), cur.name), legendSw(css("--text-primary"), "90% interval", "whisker"),
+    ...(cur !== SEASON_ALL ? [legendSw(css("--context"), SEASON_ALL.name, "line")] : []));
+  $("seNote").textContent = SeasonChart.summary(cur, SEASON_ALL);
+}
 
 // ---------- areas: aggregate filtered problems by the sub-area of the current scope
 function computeAreas() {
@@ -683,8 +808,8 @@ function areaTipRows(r) {
       document.createTextNode(`${fmtSoft(r.mean)} ± ${(1.96 * r.se).toFixed(1)} mean softness`)),
     el("div", { text: labelFull(r.node) }),
     el("div", { class: "muted", text: `${r.members.length} ${PROBLEMS} · ${r.climbers.toLocaleString()} climber-ticks${r.nsub ? ` · ${r.nsub} sub-areas` : ""}` }),
-    el("div", { class: "muted", text: `Softest: ${C.name[r.best]} (${C.grade[r.best]}, ${fmtSoft(C.soft[r.best])})` }),
-    el("div", { class: "muted", text: `Stiffest: ${C.name[r.worst]} (${C.grade[r.worst]}, ${fmtSoft(C.soft[r.worst])})` }),
+    el("div", { class: "muted", text: `Softest: ${C.name[r.best]} (${fmtListed(r.best)}, ${fmtSoft(C.soft[r.best])})` }),
+    el("div", { class: "muted", text: `Stiffest: ${C.name[r.worst]} (${fmtListed(r.worst)}, ${fmtSoft(C.soft[r.worst])})` }),
     el("div", { class: "muted", text: "Click to drill in" }),
   ];
 }
@@ -805,17 +930,23 @@ function attachHover(cv, name, target = cv) {
       const a = HIT.mapAreas ? HIT.mapAreas(e.clientX - r.left, e.clientY - r.top) : null;
       const k = a ? a.node : -1;
       if (k !== hoverArea) { hoverArea = k; drawMap(); }
-      if (a) showAreaTip(e.clientX, e.clientY, a); else hideTip();
-      target.style.cursor = a ? "pointer" : "";
+      if (a) { setHoverRegion(null); showAreaTip(e.clientX, e.clientY, a); target.style.cursor = "pointer"; }
+      else regionHover(e, e.clientX - r.left, e.clientY - r.top, target);
+      return;
+    }
+    if (name === "map" && regionFirst() && selectableRegionAt(e.clientX - r.left, e.clientY - r.top)) {
+      if (hover !== -1) { hover = -1; drawMap(); }
+      regionHover(e, e.clientX - r.left, e.clientY - r.top, target);
       return;
     }
     const p = HIT[name] && HIT[name](e.clientX - r.left, e.clientY - r.top);
     const i = p ? p[2] : -1;
     if (i !== hover) { hover = i; drawScatter(); drawMap(); }
-    if (i >= 0) showTip(e.clientX, e.clientY, i); else hideTip();
-    target.style.cursor = i >= 0 ? "pointer" : "";
+    if (i >= 0) { if (name === "map") setHoverRegion(null); showTip(e.clientX, e.clientY, i); target.style.cursor = "pointer"; }
+    else if (name === "map") regionHover(e, e.clientX - r.left, e.clientY - r.top, target);
+    else { hideTip(); target.style.cursor = ""; }
   });
-  target.addEventListener("pointerleave", () => { hover = -1; hoverArea = -1; hideTip(); drawScatter(); drawMap(); });
+  target.addEventListener("pointerleave", () => { hover = -1; hoverArea = -1; hoverRegion = null; hideTip(); drawScatter(); drawMap(); });
   // Hit-test at the click position itself: a tap has no hover before it. Fingers get a bigger radius.
   target.addEventListener("click", (e) => {
     if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;  // end of a pan, not a click
@@ -823,12 +954,94 @@ function attachHover(cv, name, target = cv) {
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     if (name === "map" && S.mapMode === "areas") {
       const a = HIT.mapAreas && HIT.mapAreas(x, y, touch ? 12 : 0);
-      if (a) { hideTip(); setScope(a.node); }
-      return;
+      if (a) { hideTip(); setScope(a.node); return; }
+    } else if (!(name === "map" && regionFirst() && selectableRegionAt(x, y))) {
+      const p = HIT[name] && HIT[name](x, y, touch ? 24 : 14);
+      if (p) { hideTip(); select(p[2]); return; }
     }
-    const p = HIT[name] && HIT[name](x, y, touch ? 24 : 14);
-    if (p) { hideTip(); select(p[2]); }
+    // nothing else under the pointer: a click on another state / province selects it
+    const reg = name === "map" ? selectableRegionAt(x, y) : null;
+    if (reg) { hideTip(); hoverRegion = null; setScope(ROOT_BY_NAME.get(reg.name)); }
   });
+}
+
+// ---------- state / province outlines on the map (regions.js); clicking one selects that top-level area
+const REGIONS = window.REGIONS || [];
+const ROOT_BY_NAME = new Map(ROOTS.map((k) => [NAME[k], k]));
+const ROOT_COUNT = new Map();
+for (let i = 0; i < N; i++) { const k = ANC[i][0]; ROOT_COUNT.set(k, (ROOT_COUNT.get(k) || 0) + 1); }
+let hoverRegion = null;
+// Zoomed out to a few states across or more, dots overlap so densely that a click almost always lands on one, and
+// picking one problem out of thousands isn't useful at that scale: there (Problems view), the state / province
+// under the pointer wins over dots, except the one you're already in. Zoom in to pick problems.
+const REGION_FIRST_ZOOM = 5;
+const regionFirst = () => S.mapMode !== "areas" && LMAP && LMAP.getZoom() <= REGION_FIRST_ZOOM;
+const topRegionName = () => (S.scope < 0 ? null : NAME[pathOf(S.scope)[0]]);
+function regionAt(x, y) {
+  if (!LMAP || !REGIONS.length) return null;
+  const ll = LMAP.containerPointToLatLng([x, y]);
+  const lon = ((ll.lng + 540) % 360) - 180, lat = ll.lat;   // worldCopyJump can hand back wrapped longitudes
+  for (const reg of REGIONS) {
+    const [x0, y0, x1, y1] = reg.bbox;
+    if (lon < x0 || lon > x1 || lat < y0 || lat > y1) continue;
+    let inside = false;                                      // even-odd over all rings: lakes are holes
+    for (const ring of reg.rings) {
+      for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+        const [xa, ya] = ring[a], [xb, yb] = ring[b];
+        if ((ya > lat) !== (yb > lat) && lon < (xb - xa) * (lat - ya) / (yb - ya) + xa) inside = !inside;
+      }
+    }
+    if (inside) return reg;
+  }
+  return null;
+}
+// another region with data in this discipline (clicking the one you're already in does nothing: when you're
+// zoomed into a crag, a stray click on empty map shouldn't throw you back out to the whole state)
+function selectableRegionAt(x, y) {
+  const reg = regionAt(x, y);
+  return reg && reg.data && ROOT_BY_NAME.has(reg.name) && reg.name !== topRegionName() ? reg : null;
+}
+function setHoverRegion(reg) { if (reg !== hoverRegion) { hoverRegion = reg; drawMap(); } }
+function regionHover(e, x, y, target) {
+  const reg = selectableRegionAt(x, y);
+  setHoverRegion(reg);
+  target.style.cursor = reg ? "pointer" : "";
+  if (!reg) { hideTip(); return; }
+  const n = ROOT_COUNT.get(ROOT_BY_NAME.get(reg.name)) || 0;
+  const t = $("tip");
+  t.replaceChildren(el("div", { class: "v", text: reg.name }),
+    el("div", { class: "muted", text: `${n.toLocaleString()} ${n === 1 ? PROBLEM : PROBLEMS} · click to view` }));
+  t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px";
+  t.style.top = (e.clientY + 14 + h > innerHeight ? e.clientY - h - 10 : e.clientY + 14) + "px";
+}
+function drawRegions(ctx, w, h) {
+  if (!LMAP || !REGIONS.length) return;
+  const b = LMAP.getBounds(), cur = topRegionName();
+  const W = b.getWest(), E = b.getEast(), S_ = b.getSouth(), Nn = b.getNorth();
+  const trace = (reg) => {
+    ctx.beginPath();
+    for (const ring of reg.rings) ring.forEach(([lon, lat], j) => {
+      const p = LMAP.latLngToContainerPoint([lat, lon]);
+      if (j) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+    });
+  };
+  ctx.lineJoin = "round";
+  let curReg = null;
+  for (const reg of REGIONS) {
+    const [x0, y0, x1, y1] = reg.bbox;
+    if (x1 < W || x0 > E || y1 < S_ || y0 > Nn) continue;
+    trace(reg);
+    if (reg === hoverRegion) { ctx.fillStyle = css("--wash"); ctx.fill("evenodd"); }
+    ctx.lineWidth = 1; ctx.strokeStyle = css("--axis"); ctx.stroke();
+    if (reg.name === cur) curReg = reg;
+  }
+  // the region you're in, and the one under the pointer, outlined on top
+  for (const [reg, col, lw] of [[curReg, "--text-secondary", 2], [hoverRegion, "--text-primary", 1.5]]) {
+    if (!reg) continue;
+    trace(reg); ctx.lineWidth = lw; ctx.strokeStyle = css(col); ctx.stroke();
+  }
 }
 
 function showTip(x, y, i) {
@@ -836,7 +1049,7 @@ function showTip(x, y, i) {
     el("div", { class: "v" }, el("span", { class: "key", style: `background:${colorOf(C.soft[i])}` }),
       document.createTextNode(`${fmtSoft(C.soft[i])} ± ${C.sd[i].toFixed(1)}`)),
     el("div", { text: C.name[i] }),
-    el("div", { class: "muted", text: `${C.grade[i]} → climbs like ${fmtClimbsLike(C.model[i])} · ${C.n[i]} climbers` }),
+    el("div", { class: "muted", text: `${fmtListed(i)} → climbs like ${fmtClimbsLike(C.model[i])} · ${C.n[i]} climbers` }),
     el("div", { class: "muted", text: `${C.loc[i].split(" > ").slice(1).join(" > ")}, ${D.states[C.state[i]]}` }),
     misgraded(i) ? el("div", { class: "muted", text: "⚑ possible grade error" }) : "");
   t.style.display = "block";
@@ -950,6 +1163,7 @@ function drawScatter() {
 // ---------- map
 // ---------- map: Leaflet basemap (Esri gray canvas tiles; no API key needed, works from file://) with our
 // canvas drawn on top. Base tiles and place-name labels are separate layers so labels stay readable.
+let MAP_BACK = null;
 let LMAP = null, TILES = null, tilesDark = null, mapOrder = null, mapOrderFor = null;
 const isDark = () => {
   const t = document.documentElement.getAttribute("data-theme");
@@ -963,6 +1177,21 @@ function initMap() {
   LMAP = L.map("leaf", { zoomAnimation: false, minZoom: 2, maxZoom: 16, worldCopyJump: true, dragging: !coarse })
     .setView([39, -97], 4);
   LMAP.on("move zoom resize", () => drawMap());
+  // "back to everything": shown once you've picked an area (by clicking the map, the areas list or search)
+  const Back = L.Control.extend({
+    options: { position: "topright" },
+    onAdd() {
+      const b = L.DomUtil.create("button", "leaflet-bar map-back");
+      b.type = "button";
+      b.textContent = `← All of ${REGION}`;
+      b.title = `Back to all of ${REGION}`;
+      L.DomEvent.disableClickPropagation(b);
+      L.DomEvent.on(b, "click", (e) => { L.DomEvent.stop(e); hideTip(); setScope(-1); });
+      return b;
+    },
+  });
+  MAP_BACK = new Back().addTo(LMAP).getContainer();
+  MAP_BACK.hidden = S.scope < 0;
   setTiles();
 }
 function setTiles() {
@@ -1010,12 +1239,16 @@ function drawMap() {
   };
   HIT.map = null; HIT.mapAreas = null;
   if (!LMAP) { msg("Map library failed to load"); return; }
+  if (MAP_BACK) MAP_BACK.hidden = S.scope < 0;
   const P = (lat, lon) => { const p = LMAP.latLngToContainerPoint([lat, lon]); return [p.x, p.y]; };
   const onScreen = (x, y, m) => x > -m && y > -m && x < w + m && y < h + m;
   const surface = css("--surface-1");
+  drawRegions(ctx, w, h);
   $("mapcap").textContent = S.mapMode === "areas"
     ? `${BY_DEST ? (SPORT ? "Crags in" : "Bouldering destinations in") : "Sub-areas of"} ${scopeName()}: bubble at the ${PROBLEMS}' centroid, size = number of ${PROBLEMS}, color = mean softness. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} to drill in. ${PAN_HINT}`
     : `${PROBLEM_C} locations (parent-area coordinates). Strongest signals drawn on top. ${PAN_HINT}`;
+  if (REGIONS.length) $("mapcap").textContent += ` ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} another ${REGION.includes("Canada") ? "state or province" : "state"} to switch to it`
+    + (S.mapMode !== "areas" && LMAP && LMAP.getZoom() <= REGION_FIRST_ZOOM ? ` (zoom in to pick a ${PROBLEM}).` : ".");
   if (S.mapMode === "areas") {
     const bub = AREAS.filter((a) => a.lat && a.lon).map((a) => { const [x, y] = P(a.lat, a.lon); return { a, x, y }; });
     const maxN = Math.max(1, ...bub.map((b) => b.a.members.length));
@@ -1107,7 +1340,7 @@ function renderTable() {
     const tr = el("tr", { tabindex: "0", class: i === S.sel ? "sel" : "" },
       el("td", { class: "wrap" }, el("span", { class: "swatch", style: `background:${colorOf(C.soft[i])}` }), document.createTextNode(C.name[i]),
         misgraded(i) ? el("span", { class: "flag", title: "Off by 3+ grades with tight uncertainty; the listed grade may simply be wrong", text: "⚑ possible grade error" }) : ""),
-      el("td", { text: C.grade[i] }),
+      el("td", { text: fmtListed(i) }),
       el("td", { class: "num", text: fmtClimbsLike(C.model[i]) }),
       el("td", { class: "num muted", text: fmtVotes(i), title: hasVotes(i) ? `mean of ${C.nv[i]} grade votes on Mountain Project` : "no grade votes collected" }),
       el("td", { class: "num", text: `${fmtSoft(C.soft[i])} ± ${C.sd[i].toFixed(1)}` }),
@@ -1140,8 +1373,8 @@ function renderAreas(thead, tbody) {
       el("td", { class: "num", text: r.members.length }),
       el("td", { class: "num", text: `${fmtSoft(r.mean)} ± ${(1.96 * r.se).toFixed(1)}` }),
       el("td", { class: "num", text: r.nsub || "–" }),
-      el("td", { class: "wrap", text: `${C.name[r.best]} (${C.grade[r.best]}, ${fmtSoft(C.soft[r.best])})` }),
-      el("td", { class: "wrap", text: `${C.name[r.worst]} (${C.grade[r.worst]}, ${fmtSoft(C.soft[r.worst])})` }));
+      el("td", { class: "wrap", text: `${C.name[r.best]} (${fmtListed(r.best)}, ${fmtSoft(C.soft[r.best])})` }),
+      el("td", { class: "wrap", text: `${C.name[r.worst]} (${fmtListed(r.worst)}, ${fmtSoft(C.soft[r.worst])})` }));
     const go = () => { setScope(r.node); window.scrollTo({ top: 0, behavior: "smooth" }); };
     tr.addEventListener("click", go);
     tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
@@ -1173,8 +1406,8 @@ function voteNote(i) {
   const vd = dir(vgap), md = dir(C.soft[i]);
   const agree = vd === md || (vd === "about right" && Math.abs(C.soft[i]) < 0.5);
   const txt = vd === "about right"
-    ? `Voters mostly agree with the listed ${C.grade[i]}. `
-    : `Voters lean ${vd} than the listed ${C.grade[i]} (average ${fmtModel(C.vm[i])}). `;
+    ? `Voters mostly agree with the listed ${fmtListed(i)}. `
+    : `Voters lean ${vd} than the listed ${fmtListed(i)} (average ${fmtModel(C.vm[i])}). `;
   return el("p", { class: "muted", style: "margin:4px 0 10px" }, document.createTextNode(txt + (agree
     ? "That matches the tick data."
     : "The tick data points the other way; votes count in the estimate, but voters tend to stay close to the listed grade, so ticks weigh more.")));
@@ -1221,19 +1454,19 @@ function renderDetail() {
   box.replaceChildren(
     el("div", { class: "detail-head" },
       el("div", {}, el("h2", { text: C.name[i] }),
-        el("p", { class: "cap", text: `${C.grade[i]} · ${C.loc[i]} · ${D.states[C.state[i]]}` })),
+        el("p", { class: "cap", text: `${fmtListed(i)} · ${C.loc[i]} · ${D.states[C.state[i]]}` })),
       el("div", {}, mpLink(i, "Open on Mountain Project ↗"), document.createTextNode("  "),
         el("button", { text: "Close", onclick: () => { S.sel = -1; writeHash(); redrawAll(); } }))),
     el("div", { class: "tiles" },
       tile("Softness", `${fmtSoft(C.soft[i])}`, `± ${C.sd[i].toFixed(1)} · ${softWords(C.soft[i])}`),
-      tile("Climbs like", fmtClimbsLike(C.model[i]), `graded ${C.grade[i]}`),
+      tile("Climbs like", fmtClimbsLike(C.model[i]), `graded ${fmtListed(i)}`),
       tile("Voters say", hasVotes(i) ? fmtModel(C.vm[i]) : "–",
         hasVotes(i) ? `mean of ${C.nv[i]} grade votes` : "no grade votes collected"),
       tile("Climbers", C.n[i].toLocaleString()),
       tile("Flash rate", C.flash[i] == null ? "–" : Math.round(C.flash[i] * 100) + "%", "of labeled ticks"),
       tile("Stars", C.stars[i] == null ? "–" : C.stars[i].toFixed(1), "/ 4")),
     misgraded(i) ? el("p", { class: "callout" }, el("b", { text: "⚑ Possible grade error. " }),
-      document.createTextNode(`Listed ${C.grade[i]}, but who sends and flashes it says it climbs like ${fmtClimbsLike(C.model[i])}, `
+      document.createTextNode(`Listed ${fmtListed(i)}, but who sends and flashes it says it climbs like ${fmtClimbsLike(C.model[i])}, `
         + `a gap far beyond normal grading disagreement (about 1–1.5 grades). The Mountain Project grade may be a typo, `
         + `a joke grade, or a different line; check the grade votes and comments.`)) : "",
     highEnd(i) && !misgraded(i) ? el("p", { class: "callout" }, el("b", { text: `Above ${SPORT ? "5.13d" : "V10"}, treat the exact number as approximate. ` }),

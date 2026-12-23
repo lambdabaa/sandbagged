@@ -52,11 +52,13 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
 th { color: var(--text-secondary); font-weight: 500; }
 td.num, th.num { text-align: right; }
+select { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 8px; }
 details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
 .note { color: var(--text-secondary); font-size: 13px; max-width: 900px; margin: 8px 0 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
 .legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.tooltip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface-1); border: 1px solid var(--border);
+.tooltip { position: fixed; pointer-events: none; z-index: 2000; background: var(--surface-1); border: 1px solid var(--border);
   border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; min-width: 170px; }
 .tooltip .row { display: flex; justify-content: space-between; gap: 14px; }
 /* shared top navigation (explorer + insights) */
@@ -67,6 +69,23 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
 .topnav a[aria-current=page] { color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
 .topnav .brand { color: var(--text-primary); font-weight: 700; margin-right: 8px; }
 @media (max-width: 640px) { .viz-root { padding: 14px 12px 32px; } svg.chart { height: 320px; } .card { padding: 14px 12px; } }
+/* sticky in-page section links (secnav.js) */
+.secnav { position: sticky; top: 0; z-index: 1100; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  background: var(--page); margin: 0 -28px 16px; padding: 8px 28px; border-bottom: 1px solid var(--border); }
+.secnav::-webkit-scrollbar { display: none; }
+.secnav a { flex: none; font-size: 13px; color: var(--text-secondary); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid transparent; }
+.secnav a:hover { color: var(--text-primary); }
+.secnav a[aria-current=true] { color: var(--text-primary); background: var(--wash); border-color: var(--border); font-weight: 600; }
+.secnav a[hidden] { display: none; }
+.card, .grid2, .tabs { scroll-margin-top: 56px; }
+@media (max-width: 640px) { .secnav { margin: 0 -12px 12px; padding: 8px 12px; } }
+/* grade system toggle (grades.js) */
+.topnav .gradesys { margin-left: auto; display: inline-flex; gap: 2px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+.topnav .gradesys button { font: inherit; font-size: 12px; color: var(--text-secondary); background: none; border: 0; border-radius: 6px;
+  padding: 2px 8px; cursor: pointer; box-shadow: none; font-size: 16px; line-height: 1.2; opacity: 0.45; }
+.topnav .gradesys button:hover { opacity: 0.8; }
+.topnav .gradesys button[aria-pressed=true] { color: var(--text-primary); background: var(--wash); font-weight: 600; opacity: 1; }
 </style>
 </head>
 <body>
@@ -76,6 +95,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     <a href="index.html" id="navBoulder">Bouldering</a>
     <a href="index.html?d=sport" id="navSport">Sport</a>
     <a href="insights.html" id="navInsights">Insights</a>
+    <span data-grade-toggle></span>
   </nav>
   <header>
     <div>
@@ -84,6 +104,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
         <a href="index.html">the explorer</a>.</p>
     </div>
   </header>
+  <nav class="secnav" id="secnav" aria-label="Sections on this page"></nav>
 
   <section class="card" id="equiv">
     <h2>What's a V-grade worth on a rope?</h2>
@@ -121,9 +142,63 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
       pinned down to within half a grade (90% confidence).</p>
     <details><summary>Show as a table</summary><table id="grTable"></table></details>
   </section>
+  <section class="card" id="season">
+    <h2>When do climbers send their hardest?</h2>
+    <p class="cap">How often climbers hit a <i>season high</i> (a send at or above everything else they sent within six
+      months either side) in each month, compared with what their own activity that month predicts. Above 1×, people
+      send harder than usual; below, it's mostly mileage. Bouldering only.</p>
+    <div class="controls"><label><span class="ctl-label">Where</span><select id="seArea"></select></label></div>
+    <svg class="chart" id="seChart" role="img" aria-label="Season-high index by month; the table below lists the same values"></svg>
+    <div class="legend" id="seLegend"></div>
+    <p class="note" id="seNote"></p>
+    <p class="note">Each climber is compared with themselves, so who climbs when (and road trips) doesn't drive the
+      curve: if month didn't matter, a climber's season high would be equally likely to land on any day they logged.
+      Months are shown when known to within ±20% (90% confidence); places when at least 8 months are (the explorer shows every destination, gaps and all).</p>
+    <details><summary>Show as a table</summary><table id="seTable"></table></details>
+  </section>
+
+  <section class="card" id="flash">
+    <h2>How often do climbers flash?</h2>
+    <p class="cap">Of the climbs someone sends, the share they flashed (sport: onsighted or flashed), by how far below
+      their hardest send that year the climb is.</p>
+    <div class="controls">
+      <span class="seg" id="flDisc"><button data-v="boulder" aria-pressed="true">Bouldering</button><button data-v="sport" aria-pressed="false">Sport</button></span>
+      <label><span class="ctl-label">Hardest send that year</span><select id="flMax"></select></label>
+    </div>
+    <svg class="chart" id="flChart" role="img" aria-label="Flash share by grade below the climber's max; the table below lists the same values"></svg>
+    <p class="note">Counts climbers who log flashes at all (some never use the label). Sport grades are grouped by number
+      (5.11a–d together) because Mountain Project files a plain “5.11” as 5.11a. A share is shown when known to within
+      ±5 points (90% confidence).</p>
+    <details><summary>Show as a table</summary><table id="flTable"></table></details>
+  </section>
+
+  <section class="card" id="nextgrade">
+    <h2>How long does the next grade take?</h2>
+    <p class="cap">Time from a climber's first send of a grade to their first send of the next one. Bars span the middle
+      half of climbers (25th–75th percentile); the dot is the median.</p>
+    <div class="controls">
+      <span class="seg" id="ngDisc"><button data-v="boulder" aria-pressed="true">Bouldering</button><button data-v="sport" aria-pressed="false">Sport</button></span>
+    </div>
+    <svg class="chart" id="ngChart" role="img" aria-label="Years to the next grade for each step; the table below lists the same values"></svg>
+    <div class="legend" id="ngLegend"></div>
+    <p class="note">Climbers who stop logging before making a step still count for as long as we saw them
+      (Kaplan–Meier), so quitters don't make steps look faster. A step counts only if the climber logged something
+      before first sending the lower grade, so years of climbing before joining Mountain Project don't look like
+      instant progress. Sport steps use whole number grades (5.11 → 5.12). An arrowhead means fewer than 75% of climbers
+      ever make that step; “under half”, fewer than 50%.</p>
+    <details><summary>Show as a table</summary><table id="ngTable"></table></details>
+  </section>
+
+  <section class="card" id="popular">
+    <h2>Are soft problems more popular?</h2>
+    <p class="note" id="poText" style="max-width: 760px; font-size: 14px; color: var(--text-primary)"></p>
+  </section>
   <div class="tooltip" id="tip" role="tooltip"></div>
 </div>
 <script src="insights_data.js"></script>
+<script src="season.js"></script>
+<script src="secnav.js"></script>
+<script src="grades.js"></script>
 <script>
 document.getElementById("navInsights").setAttribute("aria-current", "page");
 const I = window.INSIGHTS, $ = (id) => document.getElementById(id);
@@ -132,8 +207,10 @@ const NS = "http://www.w3.org/2000/svg";
 const mk = (svg, tag, attrs, text) => { const e = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; svg.append(e); return e; };
 // grades: boulder in V units, sport in letter units (5.10a = 0, 5.11a = 4, 5.9 = -1)
-const ydsName = (g) => { const r = Math.round(g); return r < 0 ? `5.${10 + r}` : `5.${10 + Math.floor(r / 4)}${"abcd"[r % 4]}`; };
-const vName = (g) => (g < -0.5 ? "VB" : Math.abs(g - Math.round(g)) < 0.13 ? `V${Math.round(g)}` : `V${g.toFixed(1)}`);
+// names follow the US / FR toggle (grades.js); in US mode boulder values off a whole grade show one decimal
+const ydsName = (g) => Grades.name(g, true);
+const vName = (g) => (Grades.fr ? Grades.name(g, false)
+  : g < -0.5 ? "VB" : Math.abs(g - Math.round(g)) < 0.13 ? `V${Math.round(g)}` : `V${g.toFixed(1)}`);
 const gradeName = (g, sport) => (sport ? ydsName(g) : vName(g));
 const GROUP_LABEL = { all: "Everyone", balanced: "Balanced", boulder: "Boulderers", sport: "Sport climbers" };
 const S = { eqMetric: "send", eqGroup: "all", grDisc: "boulder", grMetric: "send", grMeas: "hardest" };
@@ -164,6 +241,24 @@ function tip(e, rows) {
   t.style.top = (e.clientY + 14 + th > innerHeight ? e.clientY - th - 10 : e.clientY + 14) + "px";
 }
 const hideTip = () => { $("tip").style.display = "none"; };
+// Mouse: hover shows, leaving hides. Touch/pen have no hover: a tap shows (a sideways drag scrubs where the
+// element allows it via touch-action), and a tap anywhere else hides. Touch fires pointerleave right after the
+// finger lifts, so leave only hides for a mouse.
+let activeHide = null;
+function bindTip(el, show, hide = hideTip) {
+  el.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.buttons) show(e); });
+  el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    e.stopPropagation();
+    if (activeHide && activeHide !== hide) activeHide();
+    activeHide = hide;
+    show(e);
+  });
+}
+document.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" && activeHide) { activeHide(); activeHide = null; }
+});
 
 // ---------- grade equivalence
 function drawEquiv() {
@@ -182,7 +277,7 @@ function drawEquiv() {
     mk(svg, "line", { x1: m.l, x2: w - m.r, y1: Y(s), y2: Y(s), stroke: css("--grid") });
     mk(svg, "text", { x: m.l - 8, y: Y(s) + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, ydsName(s));
   }
-  for (let v = Math.ceil(x0); v <= x1; v += narrow ? 2 : 1) mk(svg, "text", { x: X(v), y: h - m.b + 18, "text-anchor": "middle", fill: tc, "font-size": 12 }, `V${v}`);
+  for (let v = Math.ceil(x0); v <= x1; v += narrow ? 2 : 1) mk(svg, "text", { x: X(v), y: h - m.b + 18, "text-anchor": "middle", fill: tc, "font-size": 12 }, vName(v));
   mk(svg, "text", { x: (m.l + w - m.r) / 2, y: h - 4, "text-anchor": "middle", fill: tc, "font-size": 12 }, S.eqMetric === "send" ? "Boulder max (V grade)" : "Boulder flash max (V grade)");
   // context: the other perspectives, thin gray, labelled at their right end
   const ends = [];
@@ -200,9 +295,8 @@ function drawEquiv() {
     for (const r of cur) {
       mk(svg, "circle", { cx: X(r.v), cy: Y(r.sport), r: 4.5, fill: css("--series-1"), stroke: css("--surface-1"), "stroke-width": 2 });
       const hit = mk(svg, "circle", { cx: X(r.v), cy: Y(r.sport), r: 14, fill: "transparent" });
-      hit.addEventListener("pointermove", (e) => tip(e, [[`V${r.v}`, `≈ ${ydsName(r.sport)}`, true], ["90% interval", `${ydsName(r.lo)} – ${ydsName(r.hi)}`],
+      bindTip(hit, (e) => tip(e, [[vName(r.v), `≈ ${ydsName(r.sport)}`, true], ["90% interval", `${ydsName(r.lo)} – ${ydsName(r.hi)}`],
         ["Percentile", `${r.pct.toFixed(0)}th`], ["Climbers at or above", r.n_at_or_above.toLocaleString()]]));
-      hit.addEventListener("pointerleave", hideTip);
     }
     const last = cur.at(-1); ends.push({ y: Y(last.sport), x: X(last.v), text: GROUP_LABEL[S.eqGroup], color: css("--text-primary"), bold: true });
   }
@@ -223,7 +317,7 @@ function drawEquiv() {
   const hr = t.insertRow(); for (const [s, c] of [["V grade", ""], ...Object.keys(all).map((g) => [GROUP_LABEL[g], "num"])]) { const th = document.createElement("th"); th.textContent = s; th.className = c; hr.append(th); }
   const allV = [...new Set(vs)].sort((a, b) => a - b);
   for (const v of allV) {
-    const tr = t.insertRow(); tr.insertCell().textContent = `V${v}`;
+    const tr = t.insertRow(); tr.insertCell().textContent = vName(v);
     for (const g of Object.keys(all)) { const r = rowsOf(g).find((x) => x.v === v); const td = tr.insertCell(); td.className = "num";
       td.textContent = r ? `${ydsName(r.sport)} (${ydsName(r.lo)}–${ydsName(r.hi)})` : "–"; }
   }
@@ -264,7 +358,8 @@ function drawGrowth() {
   // crosshair + tooltip
   const cross = mk(svg, "line", { x1: 0, x2: 0, y1: m.t, y2: h - m.b, stroke: css("--axis"), "stroke-width": 1, visibility: "hidden" });
   const hit = mk(svg, "rect", { x: m.l, y: m.t, width: w - m.l - m.r, height: h - m.t - m.b, fill: "transparent" });
-  hit.addEventListener("pointermove", (e) => {
+  hit.style.touchAction = "pan-y";  // vertical swipes still scroll the page; sideways drags scrub the years
+  bindTip(hit, (e) => {
     const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (w / r.width);
     const t = Math.max(1, Math.min(tMax, Math.round(1 + (px - m.l) / ((w - m.l - m.r) / Math.max(1, tMax - 1)))));
     const b = B.find((x) => x.t === t), ty = T.find((x) => x.t === t); if (!b) return;
@@ -272,8 +367,7 @@ function drawGrowth() {
     tip(e, [[`Year ${t}`, `${b.n.toLocaleString()} climbers`, true], ["90th", gradeName(b.p[4], sport)], ["75th", gradeName(b.p[3], sport)],
       ["Median", gradeName(b.p[2], sport)], ["25th", gradeName(b.p[1], sport)], ["10th", gradeName(b.p[0], sport)],
       ...(ty ? [["Typical progression", gradeName(ty.v, sport)]] : [])]);
-  });
-  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+  }, () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
   $("grLegend").replaceChildren();
   const lg = (draw, text) => { const s = document.createElement("span"); s.append(draw, document.createTextNode(text)); $("grLegend").append(s); };
   const sw = (color, op, dash) => { const x = document.createElement("span"); x.className = "sw"; x.style.background = dash ? "none" : color;
@@ -292,12 +386,139 @@ function drawGrowth() {
   }
 }
 
+// ---------- shared helpers for the newer sections
+const stepName = (n, sport) => (sport ? Grades.sportStep(n) : Grades.name(n, false));   // whole-grade steps
+const pct = (x) => `${Math.round(100 * x)}%`;
+const fmtYears = (y) => (y == null ? "not reached" : y < 1 ? `${Math.max(1, Math.round(y * 12))} mo` : `${y.toFixed(1)} yr`);
+function table(id, head, rows) {
+  const t = $(id); t.replaceChildren();
+  const hr = t.insertRow(); head.forEach(([s, c]) => { const th = document.createElement("th"); th.textContent = s; th.className = c || ""; hr.append(th); });
+  for (const r of rows) { const tr = t.insertRow(); r.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (head[i][1]) td.className = head[i][1]; }); }
+}
+function legend(id, items) {
+  $(id).replaceChildren();
+  for (const [color, text, op = 1, kind] of items) {
+    const s = document.createElement("span"), sw = document.createElement("span"); sw.className = "sw";
+    if (kind === "line") { sw.style.height = "0"; sw.style.borderTop = `2px solid ${color}`; sw.style.verticalAlign = "3px"; }
+    else if (kind === "whisker") { sw.style.width = "2px"; sw.style.height = "12px"; sw.style.background = color; sw.style.margin = "0 10px 0 6px"; }
+    else { sw.style.background = color; sw.style.opacity = op; }
+    s.append(sw, document.createTextNode(text)); $(id).append(s);
+  }
+}
+
+// ---------- sending season (chart drawing shared with the explorer: season.js)
+function drawSeason() {
+  const minM = (I.settings || {}).season_min_months || 8;
+  const A = (I.season || []).filter((a) => a.kind === "all" || a.m.filter(Boolean).length >= minM);
+  if (!A.length) { $("season").hidden = true; return; }
+  const sel = $("seArea");
+  if (!sel.options.length) {
+    const groups = { all: sel, state: null, dest: null };
+    for (const [k, lab] of [["state", "States"], ["dest", "Destinations"]])
+      if (A.some((a) => a.kind === k)) { groups[k] = document.createElement("optgroup"); groups[k].label = lab; sel.append(groups[k]); }
+    for (const a of A) (groups[a.kind] || sel).append(new Option(a.name, a.name));
+    sel.onchange = () => { S.seArea = sel.value; drawSeason(); };
+  }
+  const nat = A.find((a) => a.kind === "all") || A[0], cur = A.find((a) => a.name === S.seArea) || nat;
+  sel.value = cur.name;
+  SeasonChart.draw($("seChart"), cur, nat, { css, bind: (el, rows) => bindTip(el, (e) => tip(e, rows)) });
+  legend("seLegend", [[css("--series-1"), cur.name], [css("--text-primary"), "90% interval", 0.55, "whisker"],
+    ...(cur !== nat ? [[css("--context"), nat.name, 1, "line"]] : [])]);
+  $("seNote").textContent = SeasonChart.summary(cur, nat);
+  table("seTable", SeasonChart.TABLE_HEAD, SeasonChart.tableRows(cur));
+}
+
+// ---------- flash share
+const FL_DEFAULT = { boulder: 6, sport: 2 };   // V6 / 5.12: common, mid-range starting points
+function drawFlash() {
+  const sport = S.flDisc === "sport", R = (I.flash || {})[S.flDisc] || [];
+  if (!R.length) { $("flash").hidden = true; return; }
+  const sel = $("flMax");
+  if (sel.dataset.disc !== S.flDisc) {
+    sel.replaceChildren(); for (const r of R) sel.add(new Option(stepName(r.max, sport), r.max));
+    sel.dataset.disc = S.flDisc; sel.onchange = () => { S.flMax[S.flDisc] = +sel.value; drawFlash(); };
+  }
+  let r = R.find((x) => x.max === S.flMax[S.flDisc]) || R.find((x) => x.max === FL_DEFAULT[S.flDisc]) || R[Math.floor(R.length / 2)];
+  S.flMax[S.flDisc] = r.max; sel.value = r.max;
+  const cells = r.cells.map((c, k) => ({ c, k, name: stepName(r.max - k, sport) })).filter((x) => x.c);
+  const svg = $("flChart"), { w, h } = frame(svg), narrow = w < 520;
+  const m = { l: 44, r: 12, t: 22, b: 44 }, tc = css("--text-secondary"), c1 = css("--series-1");
+  const y1 = Math.min(1, Math.ceil(Math.max(...cells.map((x) => x.c[0])) * 10 + 1) / 10);
+  const bw = (w - m.l - m.r) / Math.max(4, cells.length), X = (i) => m.l + bw * (i + 0.5), Y = (v) => m.t + (1 - v / y1) * (h - m.t - m.b);
+  for (let v = 0; v <= y1 + 1e-9; v += y1 > 0.5 ? 0.2 : 0.1) {
+    mk(svg, "line", { x1: m.l, x2: w - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? css("--axis") : css("--grid") });
+    mk(svg, "text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, pct(v));
+  }
+  const barW = Math.min(56, bw * 0.55);
+  cells.forEach(({ c, k, name }, i) => {
+    mk(svg, "rect", { x: X(i) - barW / 2, y: Y(c[0]), width: barW, height: Math.max(1, Y(0) - Y(c[0])), fill: c1, rx: 3 });
+    mk(svg, "text", { x: X(i), y: Y(c[0]) - 6, "text-anchor": "middle", fill: css("--text-primary"), "font-size": 12, "font-weight": 600 }, pct(c[0]));
+    mk(svg, "text", { x: X(i), y: h - m.b + 18, "text-anchor": "middle", fill: tc, "font-size": 12 }, name);
+    mk(svg, "text", { x: X(i), y: h - m.b + 33, "text-anchor": "middle", fill: tc, "font-size": 11 }, k === 0 ? (narrow ? "max" : "your max") : narrow ? `−${k}` : `${k} below`);
+    const hit = mk(svg, "rect", { x: X(i) - bw / 2, y: m.t, width: bw, height: h - m.t - m.b, fill: "transparent" });
+    bindTip(hit, (e) => tip(e, [[`${name} for a ${stepName(r.max, sport)} climber`, "", true], [sport ? "Onsighted or flashed" : "Flashed", pct(c[0])], ["Sends counted", c[1].toLocaleString()]]));
+  });
+  const maxK = Math.max(...R.map((x) => x.cells.length));
+  table("flTable", [["Hardest send that year"], ...Array.from({ length: maxK }, (_, k) => [k === 0 ? "At max" : `${k} below`, "num"])],
+    R.map((x) => [stepName(x.max, sport), ...x.cells.map((c) => (c ? pct(c[0]) : "–"))]));
+}
+
+// ---------- time to the next grade
+function drawNext() {
+  const sport = S.ngDisc === "sport", R = (I.nextgrade || {})[S.ngDisc] || [];
+  if (!R.length) { $("nextgrade").hidden = true; return; }
+  const svg = $("ngChart"), rowH = 30;
+  svg.style.height = `${R.length * rowH + 56}px`;
+  const { w, h } = frame(svg), narrow = w < 520;
+  const m = { l: narrow ? 92 : 110, r: narrow ? 20 : 86, t: 8, b: 40 }, tc = css("--text-secondary"), c1 = css("--series-1");
+  const xMin = 0.1, xMax = 25, X = (y) => m.l + (Math.log(Math.max(xMin, Math.min(xMax, y))) - Math.log(xMin)) / (Math.log(xMax) - Math.log(xMin)) * (w - m.l - m.r);
+  for (const [v, lab] of [[0.25, "3 mo"], [0.5, "6 mo"], [1, "1 yr"], [2, "2 yr"], [5, "5 yr"], [10, "10 yr"], [20, "20 yr"]]) {
+    if (narrow && (v === 0.25 || v === 10)) continue;
+    mk(svg, "line", { x1: X(v), x2: X(v), y1: m.t, y2: h - m.b, stroke: css("--grid") });
+    mk(svg, "text", { x: X(v), y: h - m.b + 18, "text-anchor": "middle", fill: tc, "font-size": 12 }, lab);
+  }
+  mk(svg, "text", { x: (m.l + w - m.r) / 2, y: h - 4, "text-anchor": "middle", fill: tc, "font-size": 12 }, narrow ? "Years to the next grade (log scale)" : "Years from first send of a grade to first send of the next (log scale)");
+  R.forEach((r, i) => {
+    const y = m.t + rowH * (i + 0.5), step = `${stepName(r.from, sport)} → ${stepName(r.from + 1, sport)}`;
+    mk(svg, "text", { x: m.l - 10, y: y + 4, "text-anchor": "end", fill: css("--text-primary"), "font-size": 12 }, step);
+    const a = X(r.q25 ?? xMax), b = X(r.q75 ?? xMax);
+    mk(svg, "line", { x1: a, x2: b, y1: y, y2: y, stroke: c1, "stroke-width": 8, "stroke-opacity": 0.35, "stroke-linecap": "round" });
+    // the bar runs off the chart when fewer than 75% ever make the step: arrowhead at the clipped end
+    if (r.q75 == null) mk(svg, "path", { d: `M${b - 1},${y - 6} L${b + 7},${y} L${b - 1},${y + 6} Z`, fill: c1, "fill-opacity": 0.6 });
+    if (r.q50 != null) mk(svg, "circle", { cx: X(r.q50), cy: y, r: 5.5, fill: c1, stroke: css("--surface-1"), "stroke-width": 2 });
+    if (!narrow) mk(svg, "text", { x: w - m.r + 14, y: y + 4, fill: tc, "font-size": 12 }, r.q50 != null ? fmtYears(r.q50) : "under half");
+    const hit = mk(svg, "rect", { x: 0, y: y - rowH / 2, width: w, height: rowH, fill: "transparent" });
+    bindTip(hit, (e) => tip(e, [[step, "", true], ["Median", fmtYears(r.q50)], ["Middle half", `${fmtYears(r.q25)} – ${fmtYears(r.q75)}`],
+      ["Made it within 1 / 2 / 5 yr", `${pct(r.w1)} / ${pct(r.w2)} / ${pct(r.w5)}`], ["Climbers", r.n.toLocaleString()]]));
+  });
+  legend("ngLegend", [[c1, "Median", 1], [c1, "Middle half of climbers (25th–75th)", 0.35]]);
+  table("ngTable", [["Step"], ["Median", "num"], ["25th–75th", "num"], ["Within 1 yr", "num"], ["2 yr", "num"], ["5 yr", "num"], ["Climbers", "num"]],
+    R.map((r) => [`${stepName(r.from, sport)} → ${stepName(r.from + 1, sport)}`, fmtYears(r.q50), `${fmtYears(r.q25)} – ${fmtYears(r.q75)}`, pct(r.w1), pct(r.w2), pct(r.w5), r.n.toLocaleString()]));
+}
+
+// ---------- popularity
+function drawPopularity() {
+  const P = I.popularity;
+  if (!P) { $("popular").hidden = true; return; }
+  $("poText").textContent = `Not noticeably. Among problems of the same grade in the same destination, softness and traffic are ` +
+    `essentially unrelated (rank correlation ${P.rho_soft_pop >= 0 ? "+" : "−"}${Math.abs(P.rho_soft_pop).toFixed(2)} across ${P.n.toLocaleString()} problems): ` +
+    `the most sandbagged fifth draws ${P.sandbag_vs_soft_traffic.toFixed(2)}× the climbers of the softest fifth. Stars matter far more ` +
+    `(correlation with traffic +${P.rho_stars_pop.toFixed(2)}). One twist: sandbagged problems collect more stars, ${P.sandbag_vs_soft_stars.toFixed(2)} ` +
+    `more on average than the softest fifth, which fits the old saying that the classics are stiff.`;
+}
+
+S.seArea = "All US"; S.flDisc = "boulder"; S.flMax = {}; S.ngDisc = "boulder";
 seg("eqMetric", "eqMetric", drawEquiv); seg("eqGroup", "eqGroup", drawEquiv);
 seg("grDisc", "grDisc", drawGrowth); seg("grMetric", "grMetric", drawGrowth); seg("grMeas", "grMeas", drawGrowth);
-const redraw = () => { drawEquiv(); drawGrowth(); };
+seg("flDisc", "flDisc", drawFlash); seg("ngDisc", "ngDisc", drawNext);
+const redraw = () => { drawEquiv(); drawGrowth(); drawSeason(); drawFlash(); drawNext(); drawPopularity(); };
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redraw, 120); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
 redraw();
+Grades.mountToggle(null);
+Grades.onchange = redraw;
+SectionNav($("secnav"), [["equiv", "Grade equivalence"], ["growth", "Progression"], ["season", "Sending season"],
+  ["flash", "Flash odds"], ["nextgrade", "Next grade"], ["popular", "Popularity"]], { useHash: true });
 </script>
 </body>
 </html>
