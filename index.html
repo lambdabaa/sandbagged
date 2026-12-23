@@ -529,7 +529,7 @@ function initTypeahead() {
   const pick = (o) => {
     input.value = ""; close();
     if (o.area !== undefined) { setScope(o.area); return; }
-    if (S.scope >= 0 && !inScope(o.prob)) setScope(-1);
+    if (S.scope >= 0 && !inScope(o.prob)) { S.scope = -1; update(); }  // one history entry, added by select()
     select(o.prob);
   };
   const render = () => {
@@ -1140,12 +1140,17 @@ function renderAreas(thead, tbody) {
 }
 
 // ---------- detail
-function select(i) {
+function select(i, push = true) {
   S.sel = i;
-  writeHash();
+  writeHash(push);
+  showSelection(i, true);
+}
+function showSelection(i, scroll) {
   if (LMAP && i >= 0 && C.lat[i] && !LMAP.getBounds().pad(-0.05).contains([C.lat[i], C.lon[i]]))
     LMAP.panTo([C.lat[i], C.lon[i]], { animate: false });  // bring an off-screen selection into view
-  drawScatter(); drawMap(); renderTable(); renderDetail(); $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  drawScatter(); drawMap(); renderTable(); renderDetail();
+  if (scroll) $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 // Explain how the grade votes relate to the tick-based estimate (votes count, but only a little:
 // voters stay close to the listed grade, moving ~12% of the way toward how a problem climbs).
 function voteNote(i) {
@@ -1284,14 +1289,30 @@ if (SPORT) {
 attachHover($("scatter"), "scatter");
 initMap();
 attachHover($("map"), "map", $("mapWrap"));
-function writeHash() {
+// URL state: #area=...&id=... (plus ?d=sport). Navigation (area, selected problem) adds a history entry so
+// Back/Forward step through it; popstate restores the state. Filters aren't in the URL.
+let RESTORING = false;
+function writeHash(push = true) {
+  if (RESTORING) return;
   const p = new URLSearchParams();
   if (S.scope >= 0) p.set("area", pathOf(S.scope).map((k) => NAME[k]).join(" > "));
   if (S.sel >= 0) p.set("id", C.id[S.sel]);
   const h = p.toString();
-  history.replaceState(null, "", h ? "#" + h : location.pathname);
+  const url = location.pathname + location.search + (h ? "#" + h : "");  // keep ?d=sport
+  if (url === location.pathname + location.search + location.hash) return;
+  if (push) history.pushState(null, "", url); else history.replaceState(null, "", url);
 }
+window.addEventListener("popstate", () => {
+  RESTORING = true;
+  try {
+    const i = readHash();
+    S.sel = i >= 0 ? i : -1; hoverArea = -1; hover = -1; hideTip();
+    update();
+    if (S.sel >= 0) showSelection(S.sel, false);
+  } finally { RESTORING = false; }
+});
 function readHash() {
+  S.scope = -1;
   const p = new URLSearchParams(location.hash.slice(1));
   const a = p.get("area");
   if (a) {
@@ -1308,7 +1329,7 @@ function readHash() {
 if (D.public) $("quoteNote").remove();  // the published build has no quoted note text
 const sel0 = readHash();
 update();
-if (sel0 >= 0) select(sel0);
+if (sel0 >= 0) select(sel0, false);  // initial load: don't add a history entry
 </script>
 </body>
 </html>
