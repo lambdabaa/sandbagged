@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX59SHBD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My logbook · Soft &amp; sandbagged</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.04);
+  --series-1: #257de0; --context: #b5b5b5;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+    --series-1: #338ced; --context: #5e5e5e;
+  }
+  body { background: #0b0b0b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f9f9f9; }
+.viz-root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--text-primary);
+  min-height: 100vh; padding: 24px 28px 48px; font-size: 14px; line-height: 1.45; }
+a { color: var(--series-1); }
+h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+.sub, .cap, .muted { color: var(--text-secondary); }
+.sub { margin: 0; max-width: 880px; }
+.cap { margin: 0 0 10px; font-size: 13px; max-width: 900px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0 6px; }
+.seg { display: inline-flex; gap: 4px; }
+button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+button:hover { background: var(--wash); }
+button[aria-pressed=true] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+.ctl-label { font-size: 12px; color: var(--text-secondary); margin-right: 4px; }
+svg.chart { width: 100%; height: 400px; display: block; }
+svg text { font-family: inherit; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-secondary); font-weight: 500; }
+td.num, th.num { text-align: right; }
+select { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 8px; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+.note { color: var(--text-secondary); font-size: 13px; max-width: 900px; margin: 8px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+.legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tooltip { position: fixed; pointer-events: none; z-index: 2000; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; min-width: 170px; }
+.tooltip .row { display: flex; justify-content: space-between; gap: 14px; }
+/* shared top navigation (explorer + insights) */
+.topnav { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; margin: -6px 0 18px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border); font-size: 14px; }
+.topnav a { color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
+.topnav a:hover { color: var(--text-primary); }
+.topnav a[aria-current=page] { color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+.topnav .brand { color: var(--text-primary); font-weight: 700; margin-right: 8px; }
+@media (max-width: 640px) { .viz-root { padding: 14px 12px 32px; } svg.chart { height: 320px; } .card { padding: 14px 12px; } }
+/* sticky in-page section links (secnav.js) */
+.secnav { position: sticky; top: 0; z-index: 1100; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  background: var(--page); margin: 0 -28px 16px; padding: 8px 28px; border-bottom: 1px solid var(--border); }
+.secnav::-webkit-scrollbar { display: none; }
+.secnav a { flex: none; font-size: 13px; color: var(--text-secondary); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid transparent; }
+.secnav a:hover { color: var(--text-primary); }
+.secnav a[aria-current=true] { color: var(--text-primary); background: var(--wash); border-color: var(--border); font-weight: 600; }
+.secnav a[hidden] { display: none; }
+.card, .grid2, .tabs { scroll-margin-top: 56px; }
+@media (max-width: 640px) { .secnav { margin: 0 -12px 12px; padding: 8px 12px; } }
+/* grade system toggle (grades.js) */
+.topnav .gradesys { margin-left: auto; display: inline-flex; gap: 2px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+.topnav .gradesys button { font: inherit; font-size: 12px; color: var(--text-secondary); background: none; border: 0; border-radius: 6px;
+  padding: 2px 8px; cursor: pointer; box-shadow: none; font-size: 16px; line-height: 1.2; opacity: 0.45; }
+.topnav .gradesys button:hover { opacity: 0.8; }
+.topnav .gradesys button[aria-pressed=true] { color: var(--text-primary); background: var(--wash); font-weight: 600; opacity: 1; }
+/* site footer */
+.sitefoot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-secondary);
+  display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.sitefoot a { color: var(--text-secondary); }
+.sitefoot a:hover { color: var(--text-primary); }
+.sitefoot .maker { display: inline-flex; align-items: center; gap: 6px; }
+.sitefoot a.icon { display: inline-flex; padding: 2px; border-radius: 4px; }
+.sitefoot a.icon svg { display: block; }
+.muted { color: var(--text-secondary); }
+.drop { border: 2px dashed var(--border); border-radius: 12px; padding: 28px 16px; text-align: center; background: var(--surface-1);
+  transition: border-color .15s, background .15s; }
+.drop.over { border-color: var(--series-1); background: var(--wash); }
+.drop p { margin: 6px 0; }
+.drop .big { font-size: 16px; font-weight: 600; }
+.drop button { margin: 6px 4px 0; }
+.status { margin: 10px 0 0; font-size: 13px; color: var(--text-secondary); min-height: 1.4em; }
+.status.err { color: #c0392b; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.tile .k { font-size: 12px; color: var(--text-secondary); }
+.tile .v { font-size: 22px; font-weight: 650; margin-top: 2px; }
+.tile .s { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.lb-table td.num, .lb-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.lb-table a { color: var(--text-primary); }
+.soft { color: var(--soft-ink); } .stiff { color: var(--stiff-ink); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.more { margin-top: 8px; }
+.discbar { margin: 0 0 14px; }
+.viz-root { --soft-ink: #1f6fc5; --stiff-ink: #b3541e; --listed: #b5b5b5; }
+@media (prefers-color-scheme: dark) { .viz-root { --soft-ink: #6aa9f0; --stiff-ink: #e08a55; --listed: #5e5e5e; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <nav class="topnav" aria-label="Site">
+    <a class="brand" href="index.html">Sandbagged</a>
+    <a href="index.html" id="navBoulder">Bouldering</a>
+    <a href="index.html?d=sport" id="navSport">Sport</a>
+    <a href="insights.html" id="navInsights">Insights</a>
+    <a href="logbook.html" id="navLogbook" aria-current="page">My logbook</a>
+    <a href="datasets.html" id="navDatasets">Datasets</a>
+    <span data-grade-toggle></span>
+  </nav>
+  <header>
+    <div>
+      <h1>My logbook</h1>
+      <p class="sub">See which of your sends were soft or sandbagged, how your grade steps compare, and what to try next.
+        Your file is read in your browser and never uploaded.</p>
+    </div>
+  </header>
+
+  <section class="card" id="load">
+    <div class="drop" id="drop">
+      <p class="big">Drop your Mountain Project tick export here</p>
+      <p>On Mountain Project, open your profile's <b>Ticks</b> tab and choose <b>Export CSV</b>.</p>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <button id="pick">Choose file…</button><button id="example">Try an example logbook</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <div id="results" hidden>
+    <div class="discbar"><span class="seg" id="disc"></span></div>
+    <div class="tiles" id="tiles"></div>
+
+    <section class="card" id="pyramid">
+      <h2>Your pyramid, re-graded</h2>
+      <p class="cap" id="pyCap"></p>
+      <svg class="chart" id="pyChart" role="img" aria-label="Sends per grade: as listed and as they climbed"></svg>
+      <div class="legend" id="pyLegend"></div>
+    </section>
+
+    <section class="card" id="sends">
+      <h2>Your sends, softest to stiffest</h2>
+      <p class="cap">Softness is the listed grade minus how hard the problem climbs for the climbers who've tried it.
+        Positive = soft, negative = sandbagged.</p>
+      <div class="controls"><span class="seg" id="sendSort"><button data-v="soft" aria-pressed="true">Softest first</button><button data-v="stiff" aria-pressed="false">Stiffest first</button><button data-v="date" aria-pressed="false">Newest first</button></span></div>
+      <table class="lb-table" id="sendTable"></table>
+      <button class="more" id="sendMore" hidden>Show all</button>
+    </section>
+
+    <section class="card" id="steps">
+      <h2>Your grade steps</h2>
+      <p class="cap">How long each step took you, next to the typical range for climbers on Mountain Project (the middle
+        half). Measured two ways: first send of each grade, and your top-5 average (the mean of your five hardest sends
+        so far). Steps before your first logged tick aren't counted.</p>
+      <table class="lb-table" id="stepTable"></table>
+      <p class="note">Typical ranges come from <a href="insights.html#nextgrade">How long does the next grade take?</a>
+        Every pace is normal; these just show where yours sits.</p>
+    </section>
+
+    <section class="card" id="try">
+      <h2>What to try next</h2>
+      <p class="cap" id="tryCap"></p>
+      <div class="two">
+        <div><h3 id="trySoftH"></h3><table class="lb-table" id="trySoft"></table></div>
+        <div><h3 id="tryStiffH"></h3><table class="lb-table" id="tryStiff"></table></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="sitefoot">
+    <span>© 2026 Sandbagged</span>
+    <span class="maker"><a href="https://lambdabaa.com">lambdabaa.com</a>
+      <a class="icon" href="https://github.com/lambdabaa" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="icon" href="https://www.instagram.com/longarmstrong11/" aria-label="Instagram @longarmstrong11" title="Instagram @longarmstrong11"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></span>
+    <span>Tick data from Mountain Project; not affiliated with Mountain Project</span>
+  </footer>
+  <div class="tooltip" id="tip" role="tooltip"></div>
+</div>
+<script src="insights_data.js"></script>
+<script src="grades.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "text") e.textContent = v; else if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  e.append(...kids); return e;
+};
+const NS = "http://www.w3.org/2000/svg";
+const mk = (svg, tag, attrs, text) => { const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; svg.append(e); return e; };
+const css = (v) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(v).trim();   // theme vars live on .viz-root
+const I = window.INSIGHTS || {};
+const MIN_CLIMBERS = 5;                 // same default as the explorer's "min climbers" filter
+
+// ---------- CSV (RFC 4180: quoted fields, doubled quotes, newlines inside quotes)
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows.filter((r) => r.some((x) => x.trim() !== ""));
+}
+
+// Mountain Project export -> [{id, date, style, lead, type}]
+function readTicks(text) {
+  const rows = parseCSV(text.replace(/^\uFEFF/, ""));
+  if (rows.length < 2) throw new Error("That file looks empty.");
+  const head = rows[0].map((h) => h.trim().toLowerCase());
+  const col = (n) => head.indexOf(n);
+  const iD = col("date"), iU = col("url"), iS = col("style"), iL = col("lead style"), iT = col("route type");
+  if (iD < 0 || iU < 0) throw new Error("This doesn't look like a Mountain Project tick export (no Date / URL columns).");
+  const out = [];
+  for (const r of rows.slice(1)) {
+    const m = /\/route\/(\d+)/.exec(r[iU] || ""), d = new Date((r[iD] || "").trim() + "T12:00:00Z");
+    if (!m || isNaN(d)) continue;
+    out.push({ id: +m[1], date: d, style: (r[iS] || "").trim(), lead: (r[iL] || "").trim(), type: (r[iT] || "").trim() });
+  }
+  if (!out.length) throw new Error("No ticks with a Mountain Project route link were found in that file.");
+  return out;
+}
+// what counts as a send: boulders = Send / Flash; sport = led without falling (as in the model)
+const isSend = (t, sport) => sport ? t.style === "Lead" && t.lead !== "Fell/Hung" && t.lead !== ""
+  : t.style === "Send" || t.style === "Flash";
+
+// ---------- data (each discipline's file is ~16 MB, so only load what the logbook needs)
+const CACHE = {};
+function loadData(file) {
+  if (CACHE[file]) return CACHE[file];
+  return (CACHE[file] = new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = file;
+    s.onload = () => { const D = window.DATA; delete window.DATA; res(D); };
+    s.onerror = () => rej(new Error(`Couldn't load ${file}.`));
+    document.head.append(s);
+  }));
+}
+
+// ---------- per-discipline analysis
+const DISC = {};          // "boulder" | "sport" -> analysis
+let CUR = null, SORT = "soft", SHOW_ALL = false;
+
+function analyze(D, ticks, sport) {
+  const C = D.cols, idx = new Map(C.id.map((id, i) => [id, i]));
+  const firstTick = ticks.reduce((a, t) => (t.date < a ? t.date : a), ticks[0].date);
+  // first send of each problem
+  const seen = new Map();
+  for (const t of ticks.filter((t) => isSend(t, sport)).sort((a, b) => a.date - b.date)) {
+    const i = idx.get(t.id);
+    if (i === undefined || seen.has(i)) continue;
+    seen.set(i, { i, date: t.date, flash: t.style === "Flash" || t.lead === "Flash" || t.lead === "Onsight" });
+  }
+  const sends = [...seen.values()];
+  const modeled = sends.filter((s) => C.n[s.i] >= MIN_CLIMBERS);
+  // typical send: softness averaged over everyone's sends (each problem weighted by its climbers)
+  let sw = 0, w = 0;
+  for (let i = 0; i < C.id.length; i++) if (C.n[i] >= MIN_CLIMBERS) { sw += C.soft[i] * C.n[i]; w += C.n[i]; }
+  return { D, C, sport, ticks, firstTick, sends, modeled, typical: sw / w, sentIds: new Set(sends.map((s) => s.i)) };
+}
+
+// ---------- rendering helpers
+const gName = (g) => Grades.name(g, CUR.sport);
+const listed = (i) => (Grades.fr ? Grades.name(CUR.C.g[i], CUR.sport) : CUR.C.grade[i]);
+const unit = () => (CUR.sport ? "letter grade" : "grade");
+const fmtSoft = (s) => (s > 0 ? "+" : s < 0 ? "−" : "") + Math.abs(s).toFixed(1);
+const softClass = (s) => (s >= 0.3 * (CUR.sport ? 2 : 1) ? "soft" : s <= -0.3 * (CUR.sport ? 2 : 1) ? "stiff" : "");
+const fmtDate = (d) => d.toISOString().slice(0, 10);
+const yrs = (y) => (y == null ? "–" : y < 1 ? `${Math.max(1, Math.round(y * 12))} mo` : `${y.toFixed(1)} yr`);
+const explorer = (i) => `index.html${CUR.sport ? "?d=sport" : ""}#id=${CUR.C.id[i]}`;
+const nameCell = (i) => el("td", {}, el("a", { href: explorer(i), text: CUR.C.name[i] }),
+  el("div", { class: "muted", style: "font-size:12px", text: CUR.C.loc[i].split(" > ").slice(-2).join(" · ") }));
+function table(t, head, rows) {
+  t.replaceChildren(el("tr", {}, ...head.map(([h, c]) => el("th", { class: c || "", text: h }))), ...rows);
+}
+function tile(k, v, s, cls) { return el("div", { class: "tile" }, el("div", { class: "k", text: k }), el("div", { class: "v " + (cls || ""), text: v }), el("div", { class: "s", text: s || "" })); }
+
+function renderTiles() {
+  const A = CUR, C = A.C, M = A.modeled;
+  const avg = M.reduce((a, s) => a + C.soft[s.i], 0) / (M.length || 1);
+  const softest = M.reduce((a, s) => (a == null || C.soft[s.i] > C.soft[a.i] ? s : a), null);
+  const stiffest = M.reduce((a, s) => (a == null || C.soft[s.i] < C.soft[a.i] ? s : a), null);
+  const kinds = A.sport ? "routes" : "problems";
+  $("tiles").replaceChildren(
+    tile("Sends matched", `${M.length}`, `${A.sends.length} ${kinds} found in the data; ${M.length} with ${MIN_CLIMBERS}+ climbers`),
+    tile("Average softness of your sends", M.length ? fmtSoft(avg) : "–", M.length ? `${unit()}s · a typical climber's send is ${fmtSoft(A.typical)}` : "", M.length ? softClass(avg - A.typical) : ""),
+    softest ? tile("Softest send", C.name[softest.i], `${listed(softest.i)} · climbs like ${gName(C.model[softest.i])}`) : tile("Softest send", "–"),
+    stiffest ? tile("Stiffest send", C.name[stiffest.i], `${listed(stiffest.i)} · climbs like ${gName(C.model[stiffest.i])}`) : tile("Stiffest send", "–"));
+}
+
+// pyramid: sends per grade as listed vs as they climbed (model), whole grades (sport: letters)
+function renderPyramid() {
+  const A = CUR, C = A.C, M = A.modeled, svg = $("pyChart");
+  svg.replaceChildren();
+  if (!M.length) { $("pyCap").textContent = "No matched sends yet."; return; }
+  const L = new Map(), R = new Map(), r = (g) => Math.round(g);
+  for (const s of M) { L.set(r(C.g[s.i]), (L.get(r(C.g[s.i])) || 0) + 1); R.set(r(C.model[s.i]), (R.get(r(C.model[s.i])) || 0) + 1); }
+  const keys = [...new Set([...L.keys(), ...R.keys()])], lo = Math.min(...keys), hi = Math.max(...keys);
+  const grades = []; for (let g = lo; g <= hi; g++) grades.push(g);
+  const up = M.filter((s) => r(C.model[s.i]) > r(C.g[s.i])).length, down = M.filter((s) => r(C.model[s.i]) < r(C.g[s.i])).length;
+  $("pyCap").textContent = `Each send counted at its listed grade and at the grade it actually climbs like. ${down} of your ${M.length} ` +
+    `sends climb at least a ${unit()} easier than listed; ${up} climb at least a ${unit()} harder.`;
+  const h = 260; svg.style.height = h + "px";
+  const w = svg.getBoundingClientRect().width || 700, m = { l: 34, r: 8, t: 10, b: 34 };
+  const max = Math.max(...L.values(), ...R.values()), bw = (w - m.l - m.r) / grades.length;
+  const Y = (v) => h - m.b - (v / max) * (h - m.t - m.b);
+  for (const v of [0, Math.ceil(max / 2), max]) {
+    mk(svg, "line", { x1: m.l, x2: w - m.r, y1: Y(v), y2: Y(v), stroke: css("--grid") });
+    mk(svg, "text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end", fill: css("--text-secondary"), "font-size": 11 }, v);
+  }
+  const tip = $("tip");
+  grades.forEach((g, k) => {
+    const x = m.l + k * bw, gap = 2, half = Math.max(2, (bw - 3 * gap) / 2);
+    const lv = L.get(g) || 0, rv = R.get(g) || 0;
+    if (lv) mk(svg, "rect", { x: x + gap, y: Y(lv), width: half, height: Y(0) - Y(lv), rx: 3, fill: css("--listed") });
+    if (rv) mk(svg, "rect", { x: x + 2 * gap + half, y: Y(rv), width: half, height: Y(0) - Y(rv), rx: 3, fill: css("--series-1") });
+    if (bw > 26 || k % 2 === 0) mk(svg, "text", { x: x + bw / 2, y: h - m.b + 16, "text-anchor": "middle", fill: css("--text-secondary"), "font-size": 11 }, gName(g));
+    const hit = mk(svg, "rect", { x, y: m.t, width: bw, height: h - m.t - m.b, fill: "transparent" });
+    const show = (e) => { tip.replaceChildren(el("b", { text: gName(g) }), el("div", { text: `Listed: ${lv} sends` }), el("div", { text: `Climbs like: ${rv} sends` }));
+      tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 180) + "px"; tip.style.top = e.clientY + 14 + "px"; };
+    hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show);
+    hit.addEventListener("pointerleave", () => (tip.style.display = "none"));
+  });
+  const sw = (c, t) => el("span", {}, el("span", { class: "sw", style: `background:${c}` }), document.createTextNode(t));
+  $("pyLegend").replaceChildren(sw(css("--listed"), "Listed grade"), sw(css("--series-1"), "Climbs like"));
+}
+
+function renderSends() {
+  const A = CUR, C = A.C;
+  const rows = A.modeled.slice().sort(SORT === "soft" ? (a, b) => C.soft[b.i] - C.soft[a.i]
+    : SORT === "stiff" ? (a, b) => C.soft[a.i] - C.soft[b.i] : (a, b) => b.date - a.date);
+  const shown = SHOW_ALL ? rows : rows.slice(0, 15);
+  table($("sendTable"), [["Problem"], ["Listed"], ["Climbs like"], ["Softness", "num"], ["Climbers", "num"], ["Sent", "num"]],
+    shown.map((s) => el("tr", {}, nameCell(s.i), el("td", { text: listed(s.i) }), el("td", { text: gName(C.model[s.i]) }),
+      el("td", { class: "num " + softClass(C.soft[s.i]), text: fmtSoft(C.soft[s.i]) }), el("td", { class: "num", text: C.n[s.i] }),
+      el("td", { class: "num", text: fmtDate(s.date) + (s.flash ? (A.sport ? " · onsight/flash" : " · flash") : "") }))));
+  $("sendMore").hidden = rows.length <= 15 || SHOW_ALL;
+  $("sendMore").textContent = `Show all ${rows.length}`;
+}
+
+// grade steps: first send of each grade, and top-5 average reaching each grade
+function renderSteps() {
+  const A = CUR, C = A.C, sport = A.sport;
+  const bucket = (g) => (sport ? Math.floor(g / 4) : Math.floor(g));
+  const thr = (n) => (sport ? 4 * n : n);
+  const stepName = (n) => (sport ? Grades.sportStep(n) : Grades.name(n, false));
+  const sends = A.sends.slice().sort((a, b) => a.date - b.date);
+  const first = new Map(), reach = new Map(), below = new Set(), top = [];
+  let best = null;
+  for (const s of sends) {
+    const b = bucket(C.g[s.i]);
+    for (let n = best == null ? b : best + 1; n <= b; n++) if (!first.has(n)) first.set(n, s.date);
+    best = best == null ? b : Math.max(best, b);
+    top.push(C.g[s.i]); top.sort((x, y) => y - x); if (top.length > 5) top.pop();
+    if (top.length === 5) {
+      const avg = top.reduce((a, x) => a + x, 0) / 5;
+      for (let n = -2; n <= 17; n++) { if (avg >= thr(n)) { if (!reach.has(n)) reach.set(n, s.date); } else if (!reach.has(n)) below.add(n); }
+    }
+  }
+  const last = A.ticks.reduce((a, t) => (t.date > a ? t.date : a), A.firstTick);
+  const Y = (a, b) => (b - a) / (365.25 * 864e5);
+  const typ = (key, n) => ((I[key] || {})[sport ? "sport" : "boulder"] || []).find((r) => r.from === n);
+  function verdict(t, r, made) {
+    if (!r) return "";
+    if (!made) return r.q75 != null && t > r.q75 ? "still going: longer than most take" : "still going: within the typical range";
+    return r.q25 != null && t < r.q25 ? "quicker than typical" : r.q75 != null && t > r.q75 ? "slower than typical" : "within the typical range";
+  }
+  const range = (r) => (r ? `${yrs(r.q25)} – ${r.q75 == null ? "not reached" : yrs(r.q75)}` : "–");
+  const rows = [];
+  const ns = [...new Set([...first.keys()])].sort((a, b) => a - b);
+  for (const n of ns) {
+    if (!(first.get(n) > A.firstTick)) continue;              // seen below this grade first (as in the analysis)
+    const r1 = typ("nextgrade", n); if (!r1) continue;
+    const made1 = first.has(n + 1), t1 = Y(first.get(n), made1 ? first.get(n + 1) : last);
+    let c5 = "–", v5 = "";
+    const r5 = typ("nextgrade_top5", n);
+    if (reach.has(n) && below.has(n) && r5) {
+      const made5 = reach.has(n + 1), t5 = Y(reach.get(n), made5 ? reach.get(n + 1) : last);
+      c5 = made5 ? yrs(t5) : `not yet (${yrs(t5)} so far)`; v5 = verdict(t5, r5, made5);
+    }
+    rows.push(el("tr", {}, el("td", { text: `${stepName(n)} → ${stepName(n + 1)}` }),
+      el("td", {}, document.createTextNode(made1 ? yrs(t1) : `not yet (${yrs(t1)} so far)`), el("div", { class: "muted", style: "font-size:12px", text: verdict(t1, r1, made1) })),
+      el("td", { class: "muted", text: range(r1) }),
+      el("td", {}, document.createTextNode(c5), el("div", { class: "muted", style: "font-size:12px", text: v5 })),
+      el("td", { class: "muted", text: range(r5) })));
+  }
+  if (!rows.length) rows.push(el("tr", {}, el("td", { colspan: 5, class: "muted", text: "Not enough logged history yet to time a grade step." })));
+  table($("stepTable"), [["Step"], ["You (first send)"], ["Typical"], ["You (top-5 average)"], ["Typical"]], rows);
+}
+
+// suggestions: unsent problems in places you climb, near your current level
+function renderTry() {
+  const A = CUR, C = A.C, sport = A.sport, step = sport ? 2 : 1;
+  const sends = A.modeled.slice().sort((a, b) => b.date - a.date);
+  if (!sends.length) { $("tryCap").textContent = "Log a few sends to get suggestions."; $("trySoft").replaceChildren(); $("tryStiff").replaceChildren(); $("trySoftH").textContent = $("tryStiffH").textContent = ""; return; }
+  const recent = sends.filter((s) => s.date >= new Date(sends[0].date - 365 * 864e5));
+  const top = recent.map((s) => C.g[s.i]).sort((a, b) => b - a).slice(0, 5);
+  const level = top.reduce((a, x) => a + x, 0) / top.length;
+  const here = Math.round(level), next = here + step;
+  const dests = new Set(sends.map((s) => C.dest[s.i]).filter((d) => d >= 0)), states = new Set(sends.map((s) => C.state[s.i]));
+  const near = (i) => (dests.size ? dests.has(C.dest[i]) : states.has(C.state[i]));
+  const where = dests.size ? A.D.dests.filter((d) => dests.has(d[0])).map((d) => d[1]).slice(0, 4).join(", ") + (dests.size > 4 ? "…" : "")
+    : [...states].map((s) => A.D.states[s]).join(", ");
+  const misgraded = (i) => Math.abs(C.soft[i]) >= 3 * step && Math.abs(C.soft[i]) - 2 * C.sd[i] >= 2 * step;
+  const cand = (g) => { const out = []; for (let i = 0; i < C.id.length; i++)
+    if (Math.round(C.g[i]) === g && C.n[i] >= MIN_CLIMBERS && !A.sentIds.has(i) && near(i) && !misgraded(i)) out.push(i); return out; };
+  const soft = cand(next).filter((i) => C.soft[i] - C.sd[i] > 0).sort((a, b) => C.soft[b] - C.soft[a]).slice(0, 8);
+  const stiff = cand(here).filter((i) => C.soft[i] + C.sd[i] < 0).sort((a, b) => C.soft[a] - C.soft[b]).slice(0, 8);
+  $("tryCap").textContent = `Your recent top-5 average is about ${gName(level)}. Unsent ${sport ? "routes" : "problems"} in ${where}:`;
+  $("trySoftH").textContent = `Soft ${gName(next)}s: good bets for a new grade`;
+  $("tryStiffH").textContent = `Sandbagged ${gName(here)}s: a real test at your grade`;
+  const rowsOf = (list) => list.length ? list.map((i) => el("tr", {}, nameCell(i), el("td", { text: gName(C.model[i]) }),
+    el("td", { class: "num " + softClass(C.soft[i]), text: fmtSoft(C.soft[i]) }))) : [el("tr", {}, el("td", { class: "muted", text: "Nothing clear-cut nearby." }))];
+  table($("trySoft"), [["Problem"], ["Climbs like"], ["Softness", "num"]], rowsOf(soft));
+  table($("tryStiff"), [["Problem"], ["Climbs like"], ["Softness", "num"]], rowsOf(stiff));
+}
+
+function render() {
+  if (!CUR) return;
+  renderTiles(); renderPyramid(); renderSends(); renderSteps(); renderTry();
+}
+function pickDisc(k) {
+  CUR = DISC[k]; SHOW_ALL = false;
+  for (const b of $("disc").children) b.setAttribute("aria-pressed", b.dataset.v === k);
+  render();
+}
+
+async function run(text, label) {
+  const st = $("status"); st.className = "status";
+  try {
+    const ticks = readTicks(text);
+    const hasB = ticks.some((t) => /boulder/i.test(t.type)), hasS = ticks.some((t) => /sport/i.test(t.type));
+    if (!hasB && !hasS) throw new Error("No boulder or sport ticks found in that file.");
+    st.textContent = `Read ${ticks.length.toLocaleString()} ticks from ${label}. Loading the data…`;
+    for (const k in DISC) delete DISC[k];
+    if (hasB) DISC.boulder = analyze(await loadData("data.js"), ticks.filter((t) => /boulder/i.test(t.type)), false);
+    if (hasS) DISC.sport = analyze(await loadData("data_sport.js"), ticks.filter((t) => /sport/i.test(t.type)), true);
+    const keys = Object.keys(DISC);
+    $("disc").replaceChildren(...keys.map((k) => el("button", { "data-v": k, "aria-pressed": "false", text: k === "boulder" ? "Bouldering" : "Sport", onclick: () => pickDisc(k) })));
+    $("disc").hidden = keys.length < 2;
+    $("results").hidden = false;
+    pickDisc(keys[0]);
+    st.textContent = `Read ${ticks.length.toLocaleString()} ticks from ${label}.`;
+  } catch (e) { st.className = "status err"; st.textContent = e.message; }
+}
+function readFile(f) { const r = new FileReader(); r.onload = () => run(r.result, f.name); r.readAsText(f); }
+
+$("pick").onclick = () => $("file").click();
+$("file").onchange = (e) => e.target.files[0] && readFile(e.target.files[0]);
+$("example").onclick = async () => {
+  $("status").textContent = "Loading the example…";
+  try { const r = await fetch("data/example_ticks.csv"); if (!r.ok) throw new Error(); run(await r.text(), "an example logbook (made-up climber)"); }
+  catch (e) { $("status").className = "status err"; $("status").textContent = "Couldn't load the example (open the page from a web server, not a file)."; }
+};
+const drop = $("drop");
+["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]));
+for (const b of $("sendSort").children) b.onclick = () => { SORT = b.dataset.v; for (const x of $("sendSort").children) x.setAttribute("aria-pressed", x === b); renderSends(); };
+$("sendMore").onclick = () => { SHOW_ALL = true; renderSends(); };
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => CUR && renderPyramid(), 120); });
+Grades.mountToggle(null);
+Grades.onchange = render;
+</script>
+</body>
+</html>
