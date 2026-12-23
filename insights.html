@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX59SHBD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights · Soft &amp; sandbagged</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.04);
+  --series-1: #257de0; --context: #b5b5b5;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+    --series-1: #338ced; --context: #5e5e5e;
+  }
+  body { background: #0b0b0b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f9f9f9; }
+.viz-root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--text-primary);
+  min-height: 100vh; padding: 24px 28px 48px; font-size: 14px; line-height: 1.45; }
+a { color: var(--series-1); }
+h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+.sub, .cap, .muted { color: var(--text-secondary); }
+.sub { margin: 0; max-width: 880px; }
+.cap { margin: 0 0 10px; font-size: 13px; max-width: 900px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0 6px; }
+.seg { display: inline-flex; gap: 4px; }
+button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+button:hover { background: var(--wash); }
+button[aria-pressed=true] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+.ctl-label { font-size: 12px; color: var(--text-secondary); margin-right: 4px; }
+svg.chart { width: 100%; height: 400px; display: block; }
+svg text { font-family: inherit; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-secondary); font-weight: 500; }
+td.num, th.num { text-align: right; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+.note { color: var(--text-secondary); font-size: 13px; max-width: 900px; margin: 8px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+.legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tooltip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; min-width: 170px; }
+.tooltip .row { display: flex; justify-content: space-between; gap: 14px; }
+/* shared top navigation (explorer + insights) */
+.topnav { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; margin: -6px 0 18px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border); font-size: 14px; }
+.topnav a { color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
+.topnav a:hover { color: var(--text-primary); }
+.topnav a[aria-current=page] { color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+.topnav .brand { color: var(--text-primary); font-weight: 700; margin-right: 8px; }
+@media (max-width: 640px) { .viz-root { padding: 14px 12px 32px; } svg.chart { height: 320px; } .card { padding: 14px 12px; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <nav class="topnav" aria-label="Site">
+    <a class="brand" href="index.html">Sandbagged</a>
+    <a href="index.html" id="navBoulder">Bouldering</a>
+    <a href="index.html?d=sport" id="navSport">Sport</a>
+    <a href="insights.html" id="navInsights">Insights</a>
+  </nav>
+  <header>
+    <div>
+      <h1>Insights</h1>
+      <p class="sub">What Mountain Project tick data says about climbing grades and progress, from the same data behind
+        <a href="index.html">the explorer</a>.</p>
+    </div>
+  </header>
+
+  <section class="card" id="equiv">
+    <h2>What's a V-grade worth on a rope?</h2>
+    <p class="cap">Boulder and sport grades lined up by percentile among climbers who log both. If V5 is the
+      median boulder max among these climbers, its equivalent is their median sport max. Shaded: 90% interval.</p>
+    <div class="controls">
+      <span><span class="ctl-label">Compare</span><span class="seg" id="eqMetric">
+        <button data-v="send" aria-pressed="true">Max send ↔ redpoint</button><button data-v="flash" aria-pressed="false">Flash ↔ onsight/flash</button></span></span>
+      <span><span class="ctl-label">From the perspective of</span><span class="seg" id="eqGroup">
+        <button data-v="all" aria-pressed="true">Everyone</button><button data-v="balanced" aria-pressed="false">Balanced climbers</button><button data-v="boulder" aria-pressed="false">Boulderers</button><button data-v="sport" aria-pressed="false">Sport climbers</button></span></span>
+    </div>
+    <svg class="chart" id="eqChart" role="img" aria-label="Sport grade equivalent of each V grade; the table below lists the same values"></svg>
+    <div class="legend" id="eqLegend"></div>
+    <p class="note" id="eqNote"></p>
+    <details><summary>Show as a table</summary><table id="eqTable"></table></details>
+  </section>
+
+  <section class="card" id="growth">
+    <h2>How climbers progress, year by year</h2>
+    <p class="cap">Each climber's hardest send in their 1st, 2nd, 3rd… year of logging on Mountain Project, like a
+      pediatric growth chart. Bands show the middle 50% and 80% of climbers still logging that year.</p>
+    <div class="controls">
+      <span class="seg" id="grDisc"><button data-v="boulder" aria-pressed="true">Bouldering</button><button data-v="sport" aria-pressed="false">Sport</button></span>
+      <span class="seg" id="grMetric"><button data-v="send" aria-pressed="true">Send / redpoint</button><button data-v="flash" aria-pressed="false">Flash / onsight</button></span>
+      <span class="seg" id="grMeas"><button data-v="hardest" aria-pressed="true">Hardest</button><button data-v="second" aria-pressed="false">2nd-hardest</button></span>
+    </div>
+    <svg class="chart" id="grChart" role="img" aria-label="Growth chart of max grade by year of logging; the table below lists the same values"></svg>
+    <div class="legend" id="grLegend"></div>
+    <p class="note"><b>Two lines, two questions.</b> The solid median describes climbers <i>still logging</i> that year,
+      and people who stop logging tend to be the ones who improved less, so later years flatter the typical climber.
+      The dashed <i>typical progression</i> follows the same climbers from one year to the next (average change,
+      chained from the year-1 median), which is a better guide to what a climber starting out can expect.</p>
+    <p class="note">Counts climbers with 3+ logged sends in total; years start at a climber's first logged tick, not
+      their first year climbing. Shows the first 10 years of logging; a chart ends earlier if its percentiles can no longer be
+      pinned down to within half a grade (90% confidence).</p>
+    <details><summary>Show as a table</summary><table id="grTable"></table></details>
+  </section>
+  <div class="tooltip" id="tip" role="tooltip"></div>
+</div>
+<script src="insights_data.js"></script>
+<script>
+document.getElementById("navInsights").setAttribute("aria-current", "page");
+const I = window.INSIGHTS, $ = (id) => document.getElementById(id);
+const css = (n) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const mk = (svg, tag, attrs, text) => { const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; svg.append(e); return e; };
+// grades: boulder in V units, sport in letter units (5.10a = 0, 5.11a = 4, 5.9 = -1)
+const ydsName = (g) => { const r = Math.round(g); return r < 0 ? `5.${10 + r}` : `5.${10 + Math.floor(r / 4)}${"abcd"[r % 4]}`; };
+const vName = (g) => (g < -0.5 ? "VB" : Math.abs(g - Math.round(g)) < 0.13 ? `V${Math.round(g)}` : `V${g.toFixed(1)}`);
+const gradeName = (g, sport) => (sport ? ydsName(g) : vName(g));
+const GROUP_LABEL = { all: "Everyone", balanced: "Balanced", boulder: "Boulderers", sport: "Sport climbers" };
+const S = { eqMetric: "send", eqGroup: "all", grDisc: "boulder", grMetric: "send", grMeas: "hardest" };
+
+function seg(id, key, draw) {
+  $(id).querySelectorAll("button").forEach((b) => b.onclick = () => {
+    S[key] = b.dataset.v;
+    $(id).querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    draw();
+  });
+}
+function frame(svg) {
+  svg.replaceChildren();
+  const w = svg.getBoundingClientRect().width || 800, h = svg.getBoundingClientRect().height || 400;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  return { w, h };
+}
+function tip(e, rows) {
+  const t = $("tip"); t.replaceChildren();
+  for (const [k, v, strong] of rows) {
+    const r = document.createElement("div"); r.className = "row";
+    const a = document.createElement("span"); a.textContent = k; if (strong) a.style.fontWeight = 600;
+    const b = document.createElement("span"); b.textContent = v; r.append(a, b); t.append(r);
+  }
+  t.style.display = "block";
+  const tw = t.offsetWidth, th = t.offsetHeight;
+  t.style.left = Math.min(e.clientX + 14, innerWidth - tw - 8) + "px";
+  t.style.top = (e.clientY + 14 + th > innerHeight ? e.clientY - th - 10 : e.clientY + 14) + "px";
+}
+const hideTip = () => { $("tip").style.display = "none"; };
+
+// ---------- grade equivalence
+function drawEquiv() {
+  const svg = $("eqChart"), { w, h } = frame(svg), all = I.equivalence[S.eqMetric];
+  const narrow = w < 520;  // phones: less room for end labels, sparser ticks
+  const m = { l: 48, r: narrow ? 84 : 118, t: 14, b: 36 };
+  const rowsOf = (g) => all[g].rows;
+  const cur = rowsOf(S.eqGroup);
+  const vs = Object.values(all).flatMap((g) => g.rows.map((r) => r.v));
+  const ys = Object.values(all).flatMap((g) => g.rows.flatMap((r) => [r.lo, r.hi]));
+  const x0 = Math.min(...vs) - 0.5, x1 = Math.max(...vs) + 0.5;
+  const y0 = Math.floor(Math.min(...ys)) - 1, y1 = Math.ceil(Math.max(...ys)) + 1;
+  const X = (v) => m.l + (v - x0) / (x1 - x0) * (w - m.l - m.r), Y = (s) => m.t + (y1 - s) / (y1 - y0) * (h - m.t - m.b);
+  const tc = css("--text-secondary");
+  for (let s = Math.ceil(y0 / 2) * 2; s <= y1; s += 2) {
+    mk(svg, "line", { x1: m.l, x2: w - m.r, y1: Y(s), y2: Y(s), stroke: css("--grid") });
+    mk(svg, "text", { x: m.l - 8, y: Y(s) + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, ydsName(s));
+  }
+  for (let v = Math.ceil(x0); v <= x1; v += narrow ? 2 : 1) mk(svg, "text", { x: X(v), y: h - m.b + 18, "text-anchor": "middle", fill: tc, "font-size": 12 }, `V${v}`);
+  mk(svg, "text", { x: (m.l + w - m.r) / 2, y: h - 4, "text-anchor": "middle", fill: tc, "font-size": 12 }, S.eqMetric === "send" ? "Boulder max (V grade)" : "Boulder flash max (V grade)");
+  // context: the other perspectives, thin gray, labelled at their right end
+  const ends = [];
+  for (const g of Object.keys(all)) {
+    if (g === S.eqGroup || !rowsOf(g).length) continue;
+    const pts = rowsOf(g).map((r) => `${X(r.v)},${Y(r.sport)}`).join(" ");
+    mk(svg, "polyline", { points: pts, fill: "none", stroke: css("--context"), "stroke-width": 1.5 });
+    const last = rowsOf(g).at(-1); ends.push({ y: Y(last.sport), x: X(last.v), text: GROUP_LABEL[g], color: tc });
+  }
+  // selected perspective: 90% band + line + dots
+  if (cur.length) {
+    const band = cur.map((r) => `${X(r.v)},${Y(r.hi)}`).concat(cur.slice().reverse().map((r) => `${X(r.v)},${Y(r.lo)}`)).join(" ");
+    mk(svg, "polygon", { points: band, fill: css("--series-1"), "fill-opacity": 0.16 });
+    mk(svg, "polyline", { points: cur.map((r) => `${X(r.v)},${Y(r.sport)}`).join(" "), fill: "none", stroke: css("--series-1"), "stroke-width": 2.5 });
+    for (const r of cur) {
+      mk(svg, "circle", { cx: X(r.v), cy: Y(r.sport), r: 4.5, fill: css("--series-1"), stroke: css("--surface-1"), "stroke-width": 2 });
+      const hit = mk(svg, "circle", { cx: X(r.v), cy: Y(r.sport), r: 14, fill: "transparent" });
+      hit.addEventListener("pointermove", (e) => tip(e, [[`V${r.v}`, `≈ ${ydsName(r.sport)}`, true], ["90% interval", `${ydsName(r.lo)} – ${ydsName(r.hi)}`],
+        ["Percentile", `${r.pct.toFixed(0)}th`], ["Climbers at or above", r.n_at_or_above.toLocaleString()]]));
+      hit.addEventListener("pointerleave", hideTip);
+    }
+    const last = cur.at(-1); ends.push({ y: Y(last.sport), x: X(last.v), text: GROUP_LABEL[S.eqGroup], color: css("--text-primary"), bold: true });
+  }
+  // direct labels at line ends, nudged apart vertically
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  for (const e of ends) mk(svg, "text", { x: e.x + 10, y: e.y + 4, fill: e.color, "font-size": 12, "font-weight": e.bold ? 600 : 400 }, e.text);
+  $("eqLegend").replaceChildren();
+  const lg = (color, text, op = 1) => { const s = document.createElement("span"); const sw = document.createElement("span");
+    sw.className = "sw"; sw.style.background = color; sw.style.opacity = op; s.append(sw, document.createTextNode(text)); $("eqLegend").append(s); };
+  lg(css("--series-1"), `${GROUP_LABEL[S.eqGroup]} (${all[S.eqGroup].n.toLocaleString()} climbers)`); lg(css("--series-1"), "90% interval", 0.25); lg(css("--context"), "Other perspectives");
+  const v10 = (g) => (rowsOf(g).find((r) => r.v === 10) || {}).sport;
+  $("eqNote").textContent = S.eqMetric === "send" && v10("boulder") != null && v10("sport") != null
+    ? `Why perspectives differ: most people's second discipline is their weaker one. Measured from boulderers, V10 ≈ ${ydsName(v10("boulder"))}; from sport climbers, ≈ ${ydsName(v10("sport"))}. Balanced climbers sit in between (${ydsName(v10("balanced") ?? v10("all"))}), which is probably the fairest equivalence.`
+    : "Why perspectives differ: most people's second discipline is their weaker one, so each group's equivalence leans toward its own discipline.";
+  // table
+  const t = $("eqTable"); t.replaceChildren();
+  const hr = t.insertRow(); for (const [s, c] of [["V grade", ""], ...Object.keys(all).map((g) => [GROUP_LABEL[g], "num"])]) { const th = document.createElement("th"); th.textContent = s; th.className = c; hr.append(th); }
+  const allV = [...new Set(vs)].sort((a, b) => a - b);
+  for (const v of allV) {
+    const tr = t.insertRow(); tr.insertCell().textContent = `V${v}`;
+    for (const g of Object.keys(all)) { const r = rowsOf(g).find((x) => x.v === v); const td = tr.insertCell(); td.className = "num";
+      td.textContent = r ? `${ydsName(r.sport)} (${ydsName(r.lo)}–${ydsName(r.hi)})` : "–"; }
+  }
+}
+
+// ---------- growth chart
+function drawGrowth() {
+  const svg = $("grChart"), { w, h } = frame(svg), sport = S.grDisc === "sport";
+  const G = I.growth[S.grDisc][S.grMetric][S.grMeas], B = G.bands, T = G.typical;
+  const narrow = w < 520;
+  const m = { l: 48, r: narrow ? 72 : 150, t: 14, b: 36 };
+  const tMax = B.at(-1).t, vals = B.flatMap((b) => b.p).concat(T.map((x) => x.v));
+  const step = sport ? 2 : 1;
+  const y0 = Math.floor(Math.min(...vals) / step) * step - step, y1 = Math.ceil(Math.max(...vals) / step) * step + step;
+  const X = (t) => m.l + (t - 1) / Math.max(1, tMax - 1) * (w - m.l - m.r), Y = (v) => m.t + (y1 - v) / (y1 - y0) * (h - m.t - m.b);
+  const tc = css("--text-secondary"), c1 = css("--series-1");
+  for (let v = y0; v <= y1; v += step) {
+    mk(svg, "line", { x1: m.l, x2: w - m.r, y1: Y(v), y2: Y(v), stroke: css("--grid") });
+    mk(svg, "text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, gradeName(v, sport));
+  }
+  const tStep = tMax > 12 || narrow ? (narrow && tMax > 12 ? 4 : 2) : 1;
+  for (let t = 1; t <= tMax; t += tStep) mk(svg, "text", { x: X(t), y: h - m.b + 18, "text-anchor": "middle", fill: tc, "font-size": 12 }, t);
+  mk(svg, "text", { x: (m.l + w - m.r) / 2, y: h - 4, "text-anchor": "middle", fill: tc, "font-size": 12 }, "Year of logging on Mountain Project");
+  const area = (lo, hi) => B.map((b) => `${X(b.t)},${Y(b.p[hi])}`).concat(B.slice().reverse().map((b) => `${X(b.t)},${Y(b.p[lo])}`)).join(" ");
+  mk(svg, "polygon", { points: area(0, 4), fill: c1, "fill-opacity": 0.12 });
+  mk(svg, "polygon", { points: area(1, 3), fill: c1, "fill-opacity": 0.22 });
+  mk(svg, "polyline", { points: B.map((b) => `${X(b.t)},${Y(b.p[2])}`).join(" "), fill: "none", stroke: c1, "stroke-width": 2.5 });
+  if (T.length > 1) mk(svg, "polyline", { points: T.map((x) => `${X(x.t)},${Y(x.v)}`).join(" "), fill: "none", stroke: css("--text-primary"), "stroke-width": 2, "stroke-dasharray": "6 4" });
+  // direct labels at the right end
+  const lastB = B.at(-1), lab = [
+    { y: Y(lastB.p[4]), text: narrow ? "90th" : "90th percentile", color: tc }, { y: Y(lastB.p[3]), text: "75th", color: tc },
+    { y: Y(lastB.p[2]), text: narrow ? "Median" : "Median (still logging)", color: c1, bold: true }, { y: Y(lastB.p[1]), text: "25th", color: tc },
+    { y: Y(lastB.p[0]), text: "10th", color: tc }];
+  if (T.length) lab.push({ y: Y(T.at(-1).v), text: narrow ? "Typical" : "Typical progression", color: css("--text-primary"), bold: true, x: X(T.at(-1).t) });
+  lab.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 14) lab[i].y = lab[i - 1].y + 14;
+  for (const l of lab) mk(svg, "text", { x: (l.x ?? X(tMax)) + 10, y: l.y + 4, fill: l.color, "font-size": 12, "font-weight": l.bold ? 600 : 400 }, l.text);
+  // crosshair + tooltip
+  const cross = mk(svg, "line", { x1: 0, x2: 0, y1: m.t, y2: h - m.b, stroke: css("--axis"), "stroke-width": 1, visibility: "hidden" });
+  const hit = mk(svg, "rect", { x: m.l, y: m.t, width: w - m.l - m.r, height: h - m.t - m.b, fill: "transparent" });
+  hit.addEventListener("pointermove", (e) => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (w / r.width);
+    const t = Math.max(1, Math.min(tMax, Math.round(1 + (px - m.l) / ((w - m.l - m.r) / Math.max(1, tMax - 1)))));
+    const b = B.find((x) => x.t === t), ty = T.find((x) => x.t === t); if (!b) return;
+    cross.setAttribute("x1", X(t)); cross.setAttribute("x2", X(t)); cross.setAttribute("visibility", "visible");
+    tip(e, [[`Year ${t}`, `${b.n.toLocaleString()} climbers`, true], ["90th", gradeName(b.p[4], sport)], ["75th", gradeName(b.p[3], sport)],
+      ["Median", gradeName(b.p[2], sport)], ["25th", gradeName(b.p[1], sport)], ["10th", gradeName(b.p[0], sport)],
+      ...(ty ? [["Typical progression", gradeName(ty.v, sport)]] : [])]);
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+  $("grLegend").replaceChildren();
+  const lg = (draw, text) => { const s = document.createElement("span"); s.append(draw, document.createTextNode(text)); $("grLegend").append(s); };
+  const sw = (color, op, dash) => { const x = document.createElement("span"); x.className = "sw"; x.style.background = dash ? "none" : color;
+    x.style.opacity = op; if (dash) { x.style.borderTop = `2px dashed ${color}`; x.style.height = "0"; x.style.verticalAlign = "3px"; } return x; };
+  lg(sw(c1, 0.25), "Middle 80% (10th–90th)"); lg(sw(c1, 0.45), "Middle 50%"); lg(sw(c1, 1), "Median of climbers still logging");
+  lg(sw(css("--text-primary"), 1, true), "Typical progression (same climbers year to year)");
+  // table
+  const t = $("grTable"); t.replaceChildren();
+  const hr = t.insertRow(); for (const [s, c] of [["Year", ""], ["Climbers", "num"], ["10th", "num"], ["25th", "num"], ["Median", "num"], ["75th", "num"], ["90th", "num"], ["Typical", "num"]]) {
+    const th = document.createElement("th"); th.textContent = s; th.className = c; hr.append(th); }
+  for (const b of B) {
+    const tr = t.insertRow(); tr.insertCell().textContent = b.t;
+    const add = (v) => { const td = tr.insertCell(); td.className = "num"; td.textContent = v; };
+    add(b.n.toLocaleString()); b.p.forEach((v) => add(gradeName(v, sport)));
+    const ty = T.find((x) => x.t === b.t); add(ty ? gradeName(ty.v, sport) : "–");
+  }
+}
+
+seg("eqMetric", "eqMetric", drawEquiv); seg("eqGroup", "eqGroup", drawEquiv);
+seg("grDisc", "grDisc", drawGrowth); seg("grMetric", "grMetric", drawGrowth); seg("grMeas", "grMeas", drawGrowth);
+const redraw = () => { drawEquiv(); drawGrowth(); };
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redraw, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+redraw();
+</script>
+</body>
+</html>
