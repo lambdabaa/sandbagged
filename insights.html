@@ -199,6 +199,23 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     <details><summary>Show as a table</summary><table id="ngTable"></table></details>
   </section>
 
+  <section class="card" id="reached">
+    <h2>Who’s reached each grade?</h2>
+    <p class="cap">The share of climbers whose hardest send is at a grade or harder, and the share with five or more sends
+      at that grade or harder.</p>
+    <div class="controls">
+      <span class="seg" id="rcDisc"><button data-v="boulder" aria-pressed="true">Bouldering</button><button data-v="sport" aria-pressed="false">Sport</button></span>
+      <span class="seg" id="rcMin"><button data-v="1" aria-pressed="true">Everyone</button><button data-v="20" aria-pressed="false">20+ logged sends</button><button data-v="100" aria-pressed="false">100+ logged sends</button></span>
+    </div>
+    <svg class="chart" id="rcChart" role="img" aria-label="Share of climbers who have reached each grade; the table below lists the same values"></svg>
+    <div class="legend" id="rcLegend"></div>
+    <p class="note">Many people log only a few ticks, so “Everyone” mostly reflects how much people log, especially the
+      five-sends line. The shares keep rising as the cutoff goes up, because people who log more have usually been
+      climbing longer. No cutoff is the right one, so pick the group you want to compare with. Outdoor sends on
+      Mountain Project, listed grades; sport uses whole number grades (5.11 = 5.11a–d).</p>
+    <details><summary>Show as a table</summary><table id="rcTable"></table></details>
+  </section>
+
   <section class="card" id="popular">
     <h2>Are soft problems more popular?</h2>
     <p class="note" id="poText" style="max-width: 760px; font-size: 14px; color: var(--text-primary)"></p>
@@ -513,6 +530,36 @@ function drawNext() {
     R.map((r) => [`${stepName(r.from, sport)} → ${stepName(r.from + 1, sport)}`, fmtYears(r.q50), `${fmtYears(r.q25)} – ${fmtYears(r.q75)}`, pct(r.w1), pct(r.w2), pct(r.w5), r.n.toLocaleString()]));
 }
 
+// ---------- who's reached each grade
+function drawReached() {
+  const sport = S.rcDisc === "sport", G = ((I.reached || {})[S.rcDisc] || {})[S.rcMin];
+  if (!G) { $("reached").hidden = true; return; }
+  const R = G.rows.filter((r) => r.max_n > 0), svg = $("rcChart");
+  svg.style.height = "320px";
+  const { w, h } = frame(svg), narrow = w < 520;
+  const m = { l: 44, r: 12, t: 12, b: 34 }, tc = css("--text-secondary"), c1 = css("--series-1"), c2 = css("--text-primary");
+  const X = (k) => m.l + (R.length < 2 ? 0 : k / (R.length - 1)) * (w - m.l - m.r), Y = (p) => h - m.b - p * (h - m.t - m.b);
+  for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+    mk(svg, "line", { x1: m.l, x2: w - m.r, y1: Y(p), y2: Y(p), stroke: css("--grid") });
+    mk(svg, "text", { x: m.l - 8, y: Y(p) + 4, "text-anchor": "end", fill: tc, "font-size": 12 }, `${p * 100}%`);
+  }
+  R.forEach((r, k) => { if (!narrow || k % 2 === 0) mk(svg, "text", { x: X(k), y: h - m.b + 18, "text-anchor": "middle", fill: tc, "font-size": 12 }, stepName(r.g, sport)); });
+  for (const [key, color] of [["five", c2], ["max", c1]]) {
+    mk(svg, "path", { d: R.map((r, k) => `${k ? "L" : "M"}${X(k)},${Y(r[key])}`).join(""), fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" });
+    R.forEach((r, k) => mk(svg, "circle", { cx: X(k), cy: Y(r[key]), r: 4, fill: color, stroke: css("--surface-1"), "stroke-width": 2 }));
+  }
+  const fmt = (p) => (p >= 0.1 ? pct(p) : p >= 0.001 ? `${(100 * p).toFixed(1)}%` : p > 0 ? "<0.1%" : "0%");
+  const step = R.length > 1 ? X(1) - X(0) : w;
+  R.forEach((r, k) => {
+    const hit = mk(svg, "rect", { x: X(k) - step / 2, y: m.t, width: step, height: h - m.t - m.b, fill: "transparent" });
+    bindTip(hit, (e) => tip(e, [[stepName(r.g, sport), "", true], ["Hardest send at this grade or harder", `${fmt(r.max)} (${r.max_n.toLocaleString()})`],
+      ["5+ sends at this grade or harder", `${fmt(r.five)} (${r.five_n.toLocaleString()})`], ["Climbers in this group", G.n.toLocaleString()]]));
+  });
+  legend("rcLegend", [[c1, "Hardest send at this grade or harder", 1, "line"], [c2, "5+ sends at this grade or harder", 1, "line"]]);
+  table("rcTable", [["Grade"], ["Hardest send ≥ grade", "num"], ["5+ sends ≥ grade", "num"]],
+    R.map((r) => [stepName(r.g, sport), `${fmt(r.max)} (${r.max_n.toLocaleString()})`, `${fmt(r.five)} (${r.five_n.toLocaleString()})`]));
+}
+
 // ---------- popularity
 function drawPopularity() {
   const P = I.popularity;
@@ -525,17 +572,19 @@ function drawPopularity() {
 }
 
 S.seArea = "All US"; S.flDisc = "boulder"; S.flMax = {}; S.ngDisc = "boulder";
+S.rcDisc = "boulder"; S.rcMin = "1";
 seg("eqMetric", "eqMetric", drawEquiv); seg("eqGroup", "eqGroup", drawEquiv);
 seg("grDisc", "grDisc", drawGrowth); seg("grMetric", "grMetric", drawGrowth); seg("grMeas", "grMeas", drawGrowth);
 seg("flDisc", "flDisc", drawFlash); seg("ngDisc", "ngDisc", drawNext);
-const redraw = () => { drawEquiv(); drawGrowth(); drawSeason(); drawFlash(); drawNext(); drawPopularity(); };
+seg("rcDisc", "rcDisc", drawReached); seg("rcMin", "rcMin", drawReached);
+const redraw = () => { drawEquiv(); drawGrowth(); drawSeason(); drawFlash(); drawNext(); drawReached(); drawPopularity(); };
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redraw, 120); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
 redraw();
 Grades.mountToggle(null);
 Grades.onchange = redraw;
 SectionNav($("secnav"), [["equiv", "Grade equivalence"], ["growth", "Progression"], ["season", "Sending season"],
-  ["flash", "Flash odds"], ["nextgrade", "Next grade"], ["popular", "Popularity"]], { useHash: true });
+  ["flash", "Flash odds"], ["nextgrade", "Next grade"], ["reached", "Who’s reached"], ["popular", "Popularity"]], { useHash: true });
 </script>
 </body>
 </html>
