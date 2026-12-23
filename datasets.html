@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX59SHBD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasets · Soft &amp; sandbagged</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.04);
+  --series-1: #257de0; --context: #b5b5b5;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+    --series-1: #338ced; --context: #5e5e5e;
+  }
+  body { background: #0b0b0b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f9f9f9; }
+.viz-root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--text-primary);
+  min-height: 100vh; padding: 24px 28px 48px; font-size: 14px; line-height: 1.45; }
+a { color: var(--series-1); }
+h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+.sub, .cap, .muted { color: var(--text-secondary); }
+.sub { margin: 0; max-width: 880px; }
+.cap { margin: 0 0 10px; font-size: 13px; max-width: 900px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0 6px; }
+.seg { display: inline-flex; gap: 4px; }
+button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+button:hover { background: var(--wash); }
+button[aria-pressed=true] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+.ctl-label { font-size: 12px; color: var(--text-secondary); margin-right: 4px; }
+svg.chart { width: 100%; height: 400px; display: block; }
+svg text { font-family: inherit; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-secondary); font-weight: 500; }
+td.num, th.num { text-align: right; }
+select { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 8px; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+.note { color: var(--text-secondary); font-size: 13px; max-width: 900px; margin: 8px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+.legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.tooltip { position: fixed; pointer-events: none; z-index: 2000; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; min-width: 170px; }
+.tooltip .row { display: flex; justify-content: space-between; gap: 14px; }
+/* shared top navigation (explorer + insights) */
+.topnav { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; margin: -6px 0 18px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border); font-size: 14px; }
+.topnav a { color: var(--text-secondary); text-decoration: none; padding: 4px 0; }
+.topnav a:hover { color: var(--text-primary); }
+.topnav a[aria-current=page] { color: var(--text-primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--text-primary); }
+.topnav .brand { color: var(--text-primary); font-weight: 700; margin-right: 8px; }
+@media (max-width: 640px) { .viz-root { padding: 14px 12px 32px; } svg.chart { height: 320px; } .card { padding: 14px 12px; } }
+/* sticky in-page section links (secnav.js) */
+.secnav { position: sticky; top: 0; z-index: 1100; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  background: var(--page); margin: 0 -28px 16px; padding: 8px 28px; border-bottom: 1px solid var(--border); }
+.secnav::-webkit-scrollbar { display: none; }
+.secnav a { flex: none; font-size: 13px; color: var(--text-secondary); text-decoration: none; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid transparent; }
+.secnav a:hover { color: var(--text-primary); }
+.secnav a[aria-current=true] { color: var(--text-primary); background: var(--wash); border-color: var(--border); font-weight: 600; }
+.secnav a[hidden] { display: none; }
+.card, .grid2, .tabs { scroll-margin-top: 56px; }
+@media (max-width: 640px) { .secnav { margin: 0 -12px 12px; padding: 8px 12px; } }
+/* grade system toggle (grades.js) */
+.topnav .gradesys { margin-left: auto; display: inline-flex; gap: 2px; border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+.topnav .gradesys button { font: inherit; font-size: 12px; color: var(--text-secondary); background: none; border: 0; border-radius: 6px;
+  padding: 2px 8px; cursor: pointer; box-shadow: none; font-size: 16px; line-height: 1.2; opacity: 0.45; }
+.topnav .gradesys button:hover { opacity: 0.8; }
+.topnav .gradesys button[aria-pressed=true] { color: var(--text-primary); background: var(--wash); font-weight: 600; opacity: 1; }
+/* site footer */
+.sitefoot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-secondary);
+  display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.sitefoot a { color: var(--text-secondary); }
+.sitefoot a:hover { color: var(--text-primary); }
+.sitefoot .maker { display: inline-flex; align-items: center; gap: 6px; }
+.sitefoot a.icon { display: inline-flex; padding: 2px; border-radius: 4px; }
+.sitefoot a.icon svg { display: block; }
+.dl { display: inline-block; margin: 4px 0 12px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+  color: var(--text-primary); text-decoration: none; font-weight: 600; background: var(--wash); }
+.dls { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.dls .dl { margin: 0; }
+.dl:hover { border-color: var(--text-secondary); }
+code { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <nav class="topnav" aria-label="Site">
+    <a class="brand" href="index.html">Sandbagged</a>
+    <a href="index.html" id="navBoulder">Bouldering</a>
+    <a href="index.html?d=sport" id="navSport">Sport</a>
+    <a href="insights.html" id="navInsights">Insights</a>
+    <a href="datasets.html" id="navDatasets" aria-current="page">Datasets</a>
+  </nav>
+  <header>
+    <div>
+      <h1>Datasets</h1>
+      <p class="sub">The data behind the site's analyses, free to download, with notebooks that reproduce them. Nothing
+        here identifies a climber: no names, ids, routes, dates or places, and no individual tick histories.</p>
+    </div>
+  </header>
+
+  <section class="card" id="nextgrade">
+    <h2>Time to the next grade</h2>
+    <p class="cap">How long climbers take to go from one grade to the next, for bouldering and sport. This is the data
+      behind <a href="insights.html#nextgrade">How long does the next grade take?</a> and reproduces it exactly.</p>
+    <div class="dls">
+      <a class="dl" href="data/next_grade_records.csv" download>Records (CSV, 9.6 MB)</a>
+      <a class="dl" href="data/next_grade.html">Notebook (view)</a>
+      <a class="dl" href="data/next_grade.ipynb" download>Notebook (.ipynb)</a>
+      <a class="dl" href="https://colab.research.google.com/github/lambdabaa/sandbagged/blob/main/data/next_grade.ipynb">Open in Colab</a>
+    </div>
+    <p class="note" style="color: var(--text-primary)"><b>Records:</b> one row per climber per grade step, 293,947 rows.
+      Each row is only the step, how many days it took, and whether the climber made it or was still trying at their
+      last tick. There are no names, ids, routes, dates or places, and rows are sorted by step and duration, so you
+      can't tell which rows belong to the same climber.</p>
+    <table>
+      <tr><th>Column</th><th>Meaning</th></tr>
+      <tr><td><code>discipline</code></td><td>boulder or sport (sport uses number grades: 5.11 = 5.11a–d)</td></tr>
+      <tr><td><code>measure</code></td><td>first_send: level = hardest grade sent so far · top5_average: level = mean of the five hardest sends so far</td></tr>
+      <tr><td><code>from_grade / to_grade</code></td><td>The step</td></tr>
+      <tr><td><code>days</code></td><td>Days from reaching from_grade to reaching to_grade, or to the climber's last tick if they haven't</td></tr>
+      <tr><td><code>made_step</code></td><td>1 = reached to_grade · 0 = still trying as of their last tick</td></tr>
+    </table>
+    <p class="note">The notebook loads the records, runs Kaplan–Meier from scratch and rebuilds the site's tables and
+      charts. A climber counts for a step only if they were seen below the lower grade first. Steps are included once
+      100+ climbers have made them. The sport top-5 5.9 → 5.10 step is left out: most climbers' first five logged
+      sport sends already average above 5.9, so the few left in that row are an unusual subset. Prefer just the
+      numbers? <a href="data/next_grade_steps.csv" download>Summary table (CSV, 31 rows)</a>.</p>
+    <p class="note">Free to use with a link back to Sandbagged (lambdabaa.com/sandbagged).</p>
+  </section>
+
+  <footer class="sitefoot">
+    <span>© 2026 Sandbagged</span>
+    <span class="maker"><a href="https://lambdabaa.com">lambdabaa.com</a>
+      <a class="icon" href="https://github.com/lambdabaa" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="icon" href="https://www.instagram.com/longarmstrong11/" aria-label="Instagram @longarmstrong11" title="Instagram @longarmstrong11"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></span>
+    <span>Tick data from Mountain Project; not affiliated with Mountain Project</span>
+  </footer>
+</div>
+</body>
+</html>
