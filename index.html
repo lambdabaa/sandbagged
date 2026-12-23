@@ -388,7 +388,8 @@ const label = (k) => (DEST_LABEL.has(k) ? DEST_LABEL.get(k)[0] : NAME[k]);
 const labelFull = (k) => (DEST_LABEL.has(k) && DEST_LABEL.get(k)[1] ? `${DEST_LABEL.get(k)[0]}, ${DEST_LABEL.get(k)[1]}` : label(k));
 const inDestination = (k) => k >= 0 && pathOf(k).some((x) => DEST_LABEL.has(x));
 let BY_DEST = true, AREA_OMIT = 0;
-const scopeName = () => (S.scope < 0 ? "the US" : label(S.scope));
+const REGION = D.region || "US";  // "US & Canada" once Canadian data is in
+const scopeName = () => (S.scope < 0 ? `the ${REGION}` : label(S.scope));
 const jitter = (i) => (((C.id[i] * 2654435761) >>> 0) % 1000 / 1000 - 0.5) * 0.36;
 const css = (name) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(name).trim();
 
@@ -651,7 +652,7 @@ function renderCrumbs() {
   chain.forEach((k, j) => {
     if (j) nav.append(el("span", { class: "sepc", text: "›", "aria-hidden": "true" }));
     const cur = j === chain.length - 1;
-    const b = el("button", { text: k < 0 ? "All US" : label(k) });
+    const b = el("button", { text: k < 0 ? `All ${REGION}` : label(k) });
     if (cur) b.setAttribute("aria-current", "page"); else b.onclick = () => setScope(k);
     nav.append(b);
   });
@@ -1085,8 +1086,8 @@ function renderTable() {
   thead.replaceChildren(); tbody.replaceChildren();
   $("table").dataset.tab = S.tab;  // phone CSS hides secondary columns per tab
   if (S.tab === "areas") return renderAreas(thead, tbody);
-  const cols = [["Problem", ""], ["Grade", ""], ["Climbs like", "num"], ["Voters say", "num"], ["Softness", "num"],
-                ["Climbers", "num"], ["Flash %", "num"], ["Stars", "num"], ["Area", ""], ["State", ""], ["", ""]];
+  const cols = [[PROBLEM_C, ""], ["Grade", ""], ["Climbs like", "num"], ["Voters say", "num"], ["Softness", "num"],
+                ["Climbers", "num"], ["Flash %", "num"], ["Stars", "num"], ["Area", ""], [REGION.includes("Canada") ? "State / province" : "State", ""], ["", ""]];
   thead.append(el("tr", {}, ...cols.map(([t, c]) => el("th", { class: c, text: t, scope: "col" }))));
   const rows = sortProblems();
   for (const i of rows.slice(0, S.limit)) {
