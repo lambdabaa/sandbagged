@@ -219,6 +219,16 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
   padding: 2px 8px; cursor: pointer; box-shadow: none; font-size: 16px; line-height: 1.2; opacity: 0.45; }
 .topnav .gradesys button:hover { opacity: 0.8; }
 .topnav .gradesys button[aria-pressed=true] { color: var(--text-primary); background: var(--wash); font-weight: 600; opacity: 1; }
+/* site footer */
+.sitefoot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-secondary);
+  display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.sitefoot a { color: var(--text-secondary); }
+.sitefoot a:hover { color: var(--text-primary); }
+.sitefoot .maker { display: inline-flex; align-items: center; gap: 6px; }
+.sitefoot a.icon { display: inline-flex; padding: 2px; border-radius: 4px; }
+.sitefoot a.icon svg { display: block; }
+[data-fr-note] { display: none; }
+.grades-fr [data-fr-note] { display: inline; }
 </style>
 </head>
 <body>
@@ -236,10 +246,10 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
       <h1 data-disc="sport">Soft &amp; sandbagged sport routes</h1>
       <p class="sub" data-disc="boulder">Difficulty estimated from who sends, flashes, and fails each problem on Mountain Project,
         compared with its consensus grade. <b>Softness</b> is in V grades: +1 means it climbs about a grade
-        easier than typical problems of its grade; −1 means a grade stiffer.</p>
+        easier than typical problems of its grade; −1 means a grade stiffer.<span data-fr-note> Font names are shown; softness is still measured in V grades.</span></p>
       <p class="sub" data-disc="sport">Difficulty estimated from who onsights, flashes, redpoints, and falls on each sport route on
         Mountain Project, compared with its consensus grade. <b>Softness</b> is in letter grades: +1 means it climbs
-        about one letter easier than typical routes of its grade (a 5.11b that climbs like a 5.11a); −1 means a letter stiffer.</p>
+        about one letter easier than typical routes of its grade (a <span data-grs="5">5.11b</span> that climbs like a <span data-grs="4">5.11a</span>); −1 means a letter stiffer.<span data-fr-note> French names are shown; softness is still measured in YDS letters.</span></p>
       <p class="sub" id="meta"></p>
       <p class="prelim" id="prelim" role="status" hidden><span aria-hidden="true">⚠️ </span><b>Preliminary.</b> Grade votes and climbers' notes are still being added,
         so numbers may shift in the next update.</p>
@@ -324,11 +334,11 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
   <p class="note"><b>How it works.</b> A statistical model gives every climber an ability (allowed to change
     year to year) and every problem a difficulty, fitted to who sends, flashes, and fails what. It also learns
     how hard a typical problem of each grade is; “climbs like” is the grade whose typical difficulty matches
-    this problem, and softness is the listed grade minus that. “Solid V7 (+0.1)” is within 0.2 of
-    a typical V7; “hard V7 (+0.3)” is harder than typical but still closer to V7 than V8. The number in
+    this problem, and softness is the listed grade minus that. “Solid <span data-gr="7">V7</span> (+0.1)” is within 0.2 of
+    a typical <span data-gr="7">V7</span>; “hard <span data-gr="7">V7</span> (+0.3)” is harder than typical but still closer to <span data-gr="7">V7</span> than <span data-gr="8">V8</span>. The number in
     brackets is how far from a typical problem of that grade. Grading disagreement of about a grade either way
     is normal at every level; ⚑ marks problems off by far more than that, which often means the listed grade
-    is simply wrong. Above V10 the spacing between grades is assumed rather than measured, so exact values there
+    is simply wrong. Above <span data-gr="10">V10</span> the spacing between grades is assumed rather than measured, so exact values there
     are approximate.</p>
   <p class="note"><b>What climbers say.</b> Tick notes were read by a language model (GLM 5.3) that labels each
     one soft, stiff, right on, or no opinion, and flags reach, broken holds and beta. Easier variations (stand
@@ -339,7 +349,7 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
   <p class="note"><b>Grade votes.</b> For problems with at least 10 climbers, climbers' own grade votes are
     part of the estimate too. Voters stay close to the listed grade: on average they move only about a seventh
     of the way toward how a problem actually climbs, so even hundreds of votes nudge the estimate by a fraction of a
-    grade. Votes far from everything else (a V17 on a V3, a V-easy on a V10) are treated as likely jokes and count for little. “Voters say” shows their average (number of votes in brackets) next to the model's “climbs like”.</p>
+    grade. Votes far from everything else (a <span data-gr="17">V17</span> on a <span data-gr="3">V3</span>, a <span data-gr="-1">V-easy</span> on a <span data-gr="10">V10</span>) are treated as likely jokes and count for little. “Voters say” shows their average (number of votes in brackets) next to the model's “climbs like”.</p>
   <p class="note">“Softest” / “Most sandbagged” rank conservatively: softness shrunk toward zero by one
     standard deviation, so problems with little data don't dominate. Unlabeled ticks are treated as sends;
     repeat ticks in later years don't count as failed flashes. Tick data skews toward people who log ticks, and
@@ -350,8 +360,8 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
     year to year) and every route a difficulty, fitted to lead outcomes: onsight, flash (first try with beta),
     redpoint, and falls. An onsight counts as a stronger result than a flash. It also learns how hard a typical route
     of each grade is; “climbs like” is the grade whose typical difficulty matches this route, and softness is the
-    listed grade minus that, in letter grades (5.9 to 5.10a counts as one letter). “Solid 5.11b” is within 0.2 of a letter
-    of a typical 5.11b; the number in brackets is how far from typical, in letter grades. ⚑ marks routes off by far more than
+    listed grade minus that, in letter grades (<span data-grs="-1">5.9</span> to <span data-grs="0">5.10a</span> counts as one letter). “Solid <span data-grs="5">5.11b</span>” is within 0.2 of a letter
+    of a typical <span data-grs="5">5.11b</span>; the number in brackets is how far from typical, in letter grades. ⚑ marks routes off by far more than
     normal grading disagreement, which often means the listed grade is simply wrong. Toprope and follow ticks
     aren't used: they say little about leading difficulty.</p>
   <p class="note"><b>What climbers say.</b> Tick notes were read by a language model (GLM 5.3) that labels each
@@ -369,6 +379,14 @@ html.sport [data-disc=boulder], html:not(.sport) [data-disc=sport] { display: no
     Fontainebleau and French sport grades, using the common conversion tables (V4 = 6B, V7 = 7A+, 5.11a = 6c,
     5.12a = 7a+, 5.13b = 8a). Mountain Project's grades are converted for display only; the model and softness are
     always worked out in V grades and YDS letters, so softness numbers and the bracketed numbers stay in those units.</p>
+  <footer class="sitefoot">
+    <span>© 2026 Sandbagged</span>
+    <span class="maker"><a href="https://lambdabaa.com">lambdabaa.com</a>
+      <a class="icon" href="https://github.com/lambdabaa" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="icon" href="https://www.instagram.com/longarmstrong11/" aria-label="Instagram @longarmstrong11" title="Instagram @longarmstrong11"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a></span>
+    <span>Tick data from Mountain Project; not affiliated with Mountain Project</span>
+    <span>State and province boundaries: Natural Earth</span>
+  </footer>
   <div class="tooltip" id="tip" role="tooltip"></div>
 </div>
 

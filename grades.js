@@ -36,7 +36,19 @@
       G.system = sys;
       try { localStorage.setItem(KEY, sys); } catch (e) { /* private mode */ }
       document.querySelectorAll("[data-grade-sys]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.gradeSys === sys));
+      G.renderText();
       (G.onchange || (() => {}))();
+    },
+    // example grades written into page text: <span data-gr="7">V7</span> (boulder) or <span data-grs="5">5.11b</span>
+    // (sport, YDS letters). US mode restores the original wording ("V-easy" stays "V-easy"); FR shows the French
+    // name. Elements with data-fr-note show only in FR mode (via the grades-fr class on <html>).
+    renderText(root = document) {
+      document.documentElement.classList.toggle("grades-fr", G.fr);
+      root.querySelectorAll("[data-gr], [data-grs]").forEach((el) => {
+        if (el.dataset.us == null) el.dataset.us = el.textContent;
+        const sport = el.hasAttribute("data-grs");
+        el.textContent = G.fr ? G.name(+(sport ? el.dataset.grs : el.dataset.gr), sport) : el.dataset.us;
+      });
     },
     // a whole grade (axis ticks, filters, steps): V7 / 7A+, 5.11b / 6c+
     name(g, sport) { return G.fr ? nearest(g, sport ? FRENCH : FONT)[0] : sport ? yds(g) : vee(g); },
@@ -73,4 +85,7 @@
     },
   };
   window.Grades = G;
+  // apply the saved choice to page text as soon as the page is parsed
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => G.renderText());
+  else G.renderText();
 })();
