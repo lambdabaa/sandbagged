@@ -35,6 +35,7 @@ a { color: var(--series-1); }
 h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
 h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
 .sub, .cap, .muted { color: var(--text-secondary); }
+.exnote { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--wash); border: 1px solid var(--border); font-size: 14px; }
 .sub { margin: 0; max-width: 880px; }
 .cap { margin: 0 0 10px; font-size: 13px; max-width: 900px; }
 header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -141,7 +142,8 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
   <section class="card" id="load">
     <div class="drop" id="drop">
       <p class="big">Drop your Mountain Project tick export here</p>
-      <p>On Mountain Project, open your profile's <b>Ticks</b> tab and choose <b>Export CSV</b>.</p>
+      <p>To get it: on the <b>browser version</b> of Mountain Project (not the app), open your profile, then
+        <b>Ticks</b> › <b>View All</b> › <b>Export CSV</b>.</p>
       <input type="file" id="file" accept=".csv,text/csv" hidden>
       <button id="pick">Choose file…</button><button id="example">See an example (the author's logbook)</button>
     </div>
@@ -149,6 +151,8 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
   </section>
 
   <div id="results" hidden>
+    <p class="exnote" id="exNote" hidden>You're looking at <b>the site author's own logbook</b>, shared as an example
+      (notes and personal ratings removed). <a href="#" id="exOwn">Use your own export</a> to see yours.</p>
     <div class="discbar"><span class="seg" id="disc"></span></div>
     <div class="tiles" id="tiles"></div>
 
@@ -160,10 +164,10 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
     </section>
 
     <section class="card" id="sends">
-      <h2>Your sends, softest to stiffest</h2>
+      <h2>Your sends</h2>
       <p class="cap">Softness is the listed grade minus how hard the problem climbs for the climbers who've tried it.
         Positive = soft, negative = sandbagged.</p>
-      <div class="controls"><span class="seg" id="sendSort"><button data-v="soft" aria-pressed="true">Softest first</button><button data-v="stiff" aria-pressed="false">Stiffest first</button><button data-v="date" aria-pressed="false">Newest first</button></span></div>
+      <div class="controls"><span class="seg" id="sendSort"><button data-v="soft" aria-pressed="true">Softest first</button><button data-v="stiff" aria-pressed="false">Stiffest first</button><button data-v="listed" aria-pressed="false">Listed grade</button><button data-v="like" aria-pressed="false">Climbs like</button><button data-v="date" aria-pressed="false">Newest first</button></span></div>
       <table class="lb-table" id="sendTable"></table>
       <button class="more" id="sendMore" hidden>Show all</button>
     </section>
@@ -355,8 +359,15 @@ function renderPyramid() {
 
 function renderSends() {
   const A = CUR, C = A.C;
-  const rows = A.modeled.slice().sort(SORT === "soft" ? (a, b) => C.soft[b.i] - C.soft[a.i]
-    : SORT === "stiff" ? (a, b) => C.soft[a.i] - C.soft[b.i] : (a, b) => b.date - a.date);
+  // grade sorts are hardest first; ties fall back to softness so the order is stable and meaningful
+  const SORTS = {
+    soft: (a, b) => C.soft[b.i] - C.soft[a.i],
+    stiff: (a, b) => C.soft[a.i] - C.soft[b.i],
+    listed: (a, b) => C.g[b.i] - C.g[a.i] || C.soft[a.i] - C.soft[b.i],
+    like: (a, b) => C.model[b.i] - C.model[a.i],
+    date: (a, b) => b.date - a.date,
+  };
+  const rows = A.modeled.slice().sort(SORTS[SORT]);
   const shown = SHOW_ALL ? rows : rows.slice(0, 15);
   table($("sendTable"), [["Problem"], ["Listed"], ["Climbs like"], ["Softness", "num"], ["Climbers", "num"], ["Sent", "num"]],
     shown.map((s) => el("tr", {}, nameCell(s.i), el("td", { text: listed(s.i) }), el("td", { text: gName(C.model[s.i]) }),
@@ -454,7 +465,7 @@ function pickDisc(k) {
   render();
 }
 
-async function run(text, label) {
+async function run(text, label, isExample = false) {
   const st = $("status"); st.className = "status";
   try {
     const ticks = readTicks(text);
@@ -471,6 +482,7 @@ async function run(text, label) {
     $("disc").replaceChildren(...keys.map((k) => el("button", { "data-v": k, "aria-pressed": "false", text: k === "boulder" ? "Bouldering" : "Sport", onclick: () => pickDisc(k) })));
     $("disc").hidden = keys.length < 2;
     $("results").hidden = false;
+    $("exNote").hidden = !isExample;
     pickDisc(keys[0]);
     st.textContent = `Read ${ticks.length.toLocaleString()} ticks from ${label}.`;
   } catch (e) { st.className = "status err"; st.textContent = e.message; }
@@ -487,10 +499,16 @@ $("file").onchange = (e) => e.target.files[0] && readFile(e.target.files[0]);
 async function runExample() {
   $("status").className = "status"; $("status").textContent = "Loading the example…";
   if (location.hash !== "#example") history.replaceState(null, "", "#example");
-  try { const r = await fetch("data/example_ticks.csv"); if (!r.ok) throw new Error(); await run(await r.text(), "the site author's logbook (example)"); }
+  try {
+    // loaded as a script (not fetch) so the example also works when the page is opened from a file
+    if (!window.EXAMPLE_TICKS) await new Promise((res, rej) => { const sc = document.createElement("script");
+      sc.src = "data/example_ticks.js"; sc.onload = res; sc.onerror = rej; document.head.append(sc); });
+    await run(window.EXAMPLE_TICKS, "the site author's logbook (example)", true);
+  }
   catch (e) { $("status").className = "status err"; $("status").textContent = "Couldn't load the example logbook. Please try again."; }
 }
 $("example").onclick = runExample;
+$("exOwn").onclick = (e) => { e.preventDefault(); $("load").scrollIntoView({ behavior: "smooth" }); $("file").click(); };
 if (location.hash === "#example") runExample();
 const drop = $("drop");
 ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
