@@ -268,8 +268,9 @@ function readTicks(text) {
   if (!out.length) throw new Error("No ticks with a Mountain Project route link were found in that file.");
   return out;
 }
-// what counts as a send: boulders = Send / Flash; sport = led without falling (as in the model)
-const isSend = (t, sport) => sport ? t.style === "Lead" && t.lead !== "Fell/Hung" && t.lead !== ""
+// what counts as a send, as in the published analysis: boulders = Send / Flash; sport = a lead that isn't Fell/Hung
+// (a lead with no style recorded counts: leaving those out moves the published step times by 0.3 yr or less)
+const isSend = (t, sport) => sport ? t.style === "Lead" && t.lead !== "Fell/Hung"
   : t.style === "Send" || t.style === "Flash";
 
 // ---------- data (each discipline's file is ~16 MB, so only load what the logbook needs)
