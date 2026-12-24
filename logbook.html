@@ -112,6 +112,10 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
 .lb-table td.num, .lb-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .lb-table a { color: var(--text-primary); }
 .soft { color: var(--soft-ink); } .stiff { color: var(--stiff-ink); }
+.lvl h3 { margin: 0 0 4px; font-size: 14px; color: var(--text-secondary); font-weight: 600; }
+.lvl-big { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.lvl-line { margin-top: 10px; font-size: 14px; }
+.lvl-line .k { font-size: 12px; color: var(--text-secondary); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
 .more { margin-top: 8px; }
@@ -155,6 +159,17 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
       (notes and personal ratings removed). <a href="#" id="exOwn">Use your own export</a> to see yours.</p>
     <div class="discbar"><span class="seg" id="disc"></span></div>
     <div class="tiles" id="tiles"></div>
+
+    <section class="card" id="level">
+      <h2>Your level</h2>
+      <div class="two" id="levelGrid"></div>
+      <p class="note">“Time to get there” starts at your first logged tick here, which may be after you started climbing.
+        Time comparisons only include climbers who've been logging at least as long as you took, so nobody's progress is
+        guessed. They're a more dedicated group than everyone, which is why their share can be higher than “how common”.
+        How common a level is: share of climbers on Mountain Project, everyone and those with 20+ logged sends
+        (<a href="insights.html#reached">Who’s reached each grade?</a>).</p>
+    </section>
+
 
     <section class="card" id="pyramid">
       <h2>Your pyramid, re-graded</h2>
@@ -325,12 +340,14 @@ function renderPyramid() {
   const A = CUR, C = A.C, M = A.modeled, svg = $("pyChart");
   svg.replaceChildren();
   if (!M.length) { $("pyCap").textContent = "No matched sends yet."; return; }
-  const L = new Map(), R = new Map(), r = (g) => Math.round(g);
-  for (const s of M) { L.set(r(C.g[s.i]), (L.get(r(C.g[s.i])) || 0) + 1); R.set(r(C.model[s.i]), (R.get(r(C.model[s.i])) || 0) + 1); }
+  // listed split grades (V8-9 = 8.5) count at the lower grade, as everywhere else in the analysis (a V8-9 isn't a
+  // V9 send); "climbs like" is a continuous estimate, so it goes to the nearest grade
+  const L = new Map(), R = new Map(), r = (g) => Math.round(g), down = (g) => Math.floor(g + 1e-9);
+  for (const s of M) { L.set(down(C.g[s.i]), (L.get(down(C.g[s.i])) || 0) + 1); R.set(r(C.model[s.i]), (R.get(r(C.model[s.i])) || 0) + 1); }
   const keys = [...new Set([...L.keys(), ...R.keys()])], lo = Math.min(...keys), hi = Math.max(...keys);
   const grades = []; for (let g = lo; g <= hi; g++) grades.push(g);
-  const up = M.filter((s) => r(C.model[s.i]) > r(C.g[s.i])).length, down = M.filter((s) => r(C.model[s.i]) < r(C.g[s.i])).length;
-  $("pyCap").textContent = `Each send counted at its listed grade and at the grade it actually climbs like. ${down} of your ${M.length} ` +
+  const up = M.filter((s) => C.soft[s.i] <= -1).length, easier = M.filter((s) => C.soft[s.i] >= 1).length;   // a whole grade (sport: letter) or more
+  $("pyCap").textContent = `Each send counted at its listed grade and at the grade it actually climbs like. ${easier} of your ${M.length} ` +
     `sends climb at least a ${unit()} easier than listed; ${up} climb at least a ${unit()} harder.`;
   const h = 260; svg.style.height = h + "px";
   const w = svg.getBoundingClientRect().width || 700, m = { l: 34, r: 8, t: 10, b: 34 };
@@ -455,9 +472,72 @@ function renderTry() {
   table($("tryStiff"), [["Problem"], ["Climbs like"], ["Softness", "num"]], rowsOf(stiff));
 }
 
+// ---------- your level: hardest send and top-5 average, time from first logged tick, how common
+function renderLevel() {
+  const A = CUR, C = A.C, sport = A.sport, disc = sport ? "sport" : "boulder";
+  const bucket = (g) => (sport ? Math.floor(g / 4) : Math.floor(g));
+  const thr = (n) => (sport ? 4 * n : n);
+  const stepName = (n) => (sport ? Grades.sportStep(n) : Grades.name(n, false));
+  const sends = A.sends.slice().sort((a, b) => a.date - b.date);
+  if (!sends.length) { $("level").hidden = true; return; }
+  $("level").hidden = false;
+  // hardest send (earliest send at the top listed grade) and the first date at that whole grade
+  let best = sends[0];
+  for (const s of sends) if (C.g[s.i] > C.g[best.i]) best = s;
+  const gMax = bucket(C.g[best.i]), dMax = sends.find((s) => bucket(C.g[s.i]) >= gMax).date;
+  // top-5 average after each send; first date it reached each whole grade, and whether it was seen below it first
+  const top = [], reach = new Map(), below = new Set();
+  for (const s of sends) {
+    top.push(s.i); top.sort((x, y) => C.g[y] - C.g[x]); if (top.length > 5) top.pop();
+    if (top.length < 5) continue;
+    const avg = top.reduce((a, i) => a + C.g[i], 0) / 5;
+    for (let n = -2; n <= 17; n++) { if (avg >= thr(n)) { if (!reach.has(n)) reach.set(n, s.date); } else if (!reach.has(n)) below.add(n); }
+  }
+  const avg5 = top.length === 5 ? top.reduce((a, i) => a + C.g[i], 0) / 5 : null, lvl5 = avg5 == null ? null : bucket(avg5);
+  const Y = (d) => (d - A.firstTick) / (365.25 * 864e5);
+  const FS = (I.from_start || {})[disc] || {}, RC = (I.reached || {})[disc] || {};
+  const typ = (key, g) => (FS[key] || {})[String(g)];
+  const share = (grp, g, key) => ((RC[grp] || {}).rows || []).find((r) => r.g === g)?.[key];
+  const fmtP = (p) => (p == null ? "–" : p >= 0.1 ? `${Math.round(100 * p)}%` : p >= 0.001 ? `${(100 * p).toFixed(1)}%` : "under 0.1%");
+  const line = (k, v, sub) => el("div", { class: "lvl-line" }, el("div", { class: "k", text: k }), el("div", { text: v }), sub ? el("div", { class: "muted", style: "font-size:12px", text: sub }) : "");
+  // share of climbers (logging before they reached the grade) who got there within your time; a share reads better
+  // than the median, which lands far out for grades most climbers never reach
+  // observed share: of climbers followed at least as long as you took (who started below the grade), how many got
+  // there within that time; nothing projected for people who stopped logging
+  const shareBy = (r, t) => { if (!r || !r.obs) return null; const k = t / FS.step;
+    if (k > r.obs.length - 1) return undefined; const i = Math.floor(k), f = k - i;
+    return i + 1 < r.obs.length ? r.obs[i] * (1 - f) + r.obs[i + 1] * f : r.obs[i]; };
+  function timing(d, seenBelow, r, what) {
+    if (!seenBelow) return line("Time to get there", "Not timed: your log starts at this level.");
+    const t = Y(d), p = shareBy(r, t);
+    const sub = p === null ? "" : p === undefined ? "Too few climbers have logged that long to compare."
+      : `Of climbers who've been logging at least ${yrs(t)} and started below it, about ${fmtP(p)} ${what} within that time.`;
+    return line("Time to get there", `${yrs(t)} after your first logged tick (${fmtDate(d)})`, sub);
+  }
+  const panels = [];
+  panels.push(el("div", { class: "lvl" }, el("h3", { text: "Hardest send" }),
+    el("div", { class: "lvl-big", text: listed(best.i) }),
+    el("div", { class: "muted", style: "font-size:13px;margin-bottom:8px" }, el("a", { href: explorer(best.i), text: C.name[best.i] }), document.createTextNode(` · ${fmtDate(best.date)}`)),
+    timing(dMax, dMax > A.firstTick, typ("first_send", gMax), `had sent ${stepName(gMax)}`),
+    line("How common", `Of everyone who's logged a send, about ${fmtP(share("1", gMax, "max"))} have sent ${stepName(gMax)} or harder`,
+      share("20", gMax, "max") != null ? `${fmtP(share("20", gMax, "max"))} of those with 20+ logged sends` : "")));
+  if (avg5 == null) {
+    panels.push(el("div", { class: "lvl" }, el("h3", { text: "Top-5 average" }), el("div", { class: "muted", text: "Log five sends to see your top-5 average." })));
+  } else {
+    const d5 = reach.get(lvl5);
+    panels.push(el("div", { class: "lvl" }, el("h3", { text: "Top-5 average" }),
+      el("div", { class: "lvl-big", text: sport ? Grades.name(avg5, true) : Grades.fr ? Grades.name(avg5, false) : `V${avg5.toFixed(1)}` }),
+      el("div", { class: "muted", style: "font-size:13px;margin-bottom:8px", text: `Mean of your five hardest sends: ${top.map((i) => listed(i)).join(", ")}` }),
+      timing(d5, below.has(lvl5), typ("top5_average", lvl5), `had a ${stepName(lvl5)} top-5 average`),
+      line("How common", `Of everyone who's logged a send, about ${fmtP(share("1", lvl5, "top5"))} have a top-5 average of ${stepName(lvl5)} or harder`,
+        share("20", lvl5, "top5") != null ? `${fmtP(share("20", lvl5, "top5"))} of those with 20+ logged sends` : "")));
+  }
+  $("levelGrid").replaceChildren(...panels);
+}
+
 function render() {
   if (!CUR) return;
-  renderTiles(); renderPyramid(); renderSends(); renderSteps(); renderTry();
+  renderTiles(); renderLevel(); renderPyramid(); renderSends(); renderSteps(); renderTry();
 }
 function pickDisc(k) {
   CUR = DISC[k]; SHOW_ALL = false;
