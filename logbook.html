@@ -166,7 +166,7 @@ details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px
       <p class="note">“Time to get there” starts at your first logged tick here, which may be after you started climbing.
         Time comparisons only include climbers who've been logging at least as long as you took, so nobody's progress is
         guessed. They're a more dedicated group than everyone, which is why their share can be higher than “how common”.
-        How common a level is: share of climbers on Mountain Project, everyone and those with 20+ logged sends
+        Sport levels are letter grades; a plain “5.12” with no letter counts as 5.12b/c. How common a level is: share of climbers on Mountain Project, everyone and those with 20+ logged sends
         (<a href="insights.html#reached">Who’s reached each grade?</a>).</p>
     </section>
 
@@ -474,10 +474,10 @@ function renderTry() {
 
 // ---------- your level: hardest send and top-5 average, time from first logged tick, how common
 function renderLevel() {
-  const A = CUR, C = A.C, sport = A.sport, disc = sport ? "sport" : "boulder";
-  const bucket = (g) => (sport ? Math.floor(g / 4) : Math.floor(g));
-  const thr = (n) => (sport ? 4 * n : n);
-  const stepName = (n) => (sport ? Grades.sportStep(n) : Grades.name(n, false));
+  // levels are single grades: V grades, or sport *letter* grades (5.13a, 5.13b; number grades are too wide here)
+  const A = CUR, C = A.C, sport = A.sport, disc = sport ? "sport_letters" : "boulder";
+  const bucket = (g) => Math.floor(g + 1e-9), thr = (n) => n;
+  const stepName = (n) => Grades.name(n, sport);
   const sends = A.sends.slice().sort((a, b) => a.date - b.date);
   if (!sends.length) { $("level").hidden = true; return; }
   $("level").hidden = false;
@@ -526,7 +526,7 @@ function renderLevel() {
   } else {
     const d5 = reach.get(lvl5);
     panels.push(el("div", { class: "lvl" }, el("h3", { text: "Top-5 average" }),
-      el("div", { class: "lvl-big", text: sport ? Grades.name(avg5, true) : Grades.fr ? Grades.name(avg5, false) : `V${avg5.toFixed(1)}` }),
+      el("div", { class: "lvl-big", text: sport ? stepName(lvl5) : Grades.fr ? Grades.name(avg5, false) : `V${avg5.toFixed(1)}` }),
       el("div", { class: "muted", style: "font-size:13px;margin-bottom:8px", text: `Mean of your five hardest sends: ${top.map((i) => listed(i)).join(", ")}` }),
       timing(d5, below.has(lvl5), typ("top5_average", lvl5), `had a ${stepName(lvl5)} top-5 average`),
       line("How common", `Of everyone who's logged a send, about ${fmtP(share("1", lvl5, "top5"))} have a top-5 average of ${stepName(lvl5)} or harder`,
